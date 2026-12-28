@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlv-report_20261228",
+  "title": "三仓精简　JLC56 至 JLC60",
+  "status": "有结构化结果",
+  "methodology_sha256": "768c03a8a4b0b9128283897f39e38b3c08ee085d4c1270a2c8277953e8cbd0f4",
+  "method_sources": {
+    "协议 · protocol.json": "30bfe7cfbf8b0a332ee88a7a693e5a1bdf9ef579de662fdb94b8a04eae13774a",
+    "结果内记录 · results.json": "2b353d0bbfb7a1baadc480bf78d87e8dc9e8cbe9b627ca5b40b3757c593d403a"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "30bfe7cfbf8b0a332ee88a7a693e5a1bdf9ef579de662fdb94b8a04eae13774a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "30bfe7cfbf8b0a332ee88a7a693e5a1bdf9ef579de662fdb94b8a04eae13774a",
+    "report.md": "76e2e775cbcffa64bf06e921f70374b7511a143971c0ab9d958a0862fe6f0825",
+    "results.json": "10235f10653534acb662b13a1746b753b6ef5383aef31299fa67eb0c15929034",
+    "state.json": "3595f53c1dbd36de21ce40235d8a40ce3ca02265cdbbac91cb7d3b2d33efdfa6"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

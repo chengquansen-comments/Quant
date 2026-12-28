@@ -1,0 +1,15 @@
+﻿case,cost,calls,skipped,evaluated,arrays,identical,navMax
+normal,main,6590,2897,3693,20,20,0.0
+normal,stress,6551,2902,3649,20,20,0.0
+single,main,6746,2932,3814,20,20,0.0
+single,stress,6732,2930,3802,20,20,0.0
+stuck,main,6595,2894,3701,20,20,0.0
+stuck,stress,6623,2898,3725,20,20,0.0
+half,main,6648,2508,4140,20,20,0.0
+half,stress,6495,2522,3973,20,20,0.0
+half3,main,6466,2911,3555,20,20,0.0
+half3,stress,6487,2900,3587,20,20,0.0
+exOil,main,6590,2895,3695,20,20,0.0
+exOil,stress,6551,2904,3647,20,20,0.0
+native,main,411,189,222,7,7,0.0
+native,stress,411,189,222,7,7,0.0

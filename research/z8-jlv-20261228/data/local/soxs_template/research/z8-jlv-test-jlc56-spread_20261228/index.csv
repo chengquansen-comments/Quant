@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLC56-spread,main,single,single-main-JLC56-spread.npz
+JLC56-spread,stress,single,single-stress-JLC56-spread.npz
+JLC56-spread,main,stuck,stuck-main-JLC56-spread.npz
+JLC56-spread,stress,stuck,stuck-stress-JLC56-spread.npz
+JLC56-spread,main,half,half-main-JLC56-spread.npz
+JLC56-spread,stress,half,half-stress-JLC56-spread.npz
+JLC56-spread,main,half3,half3-main-JLC56-spread.npz
+JLC56-spread,stress,half3,half3-stress-JLC56-spread.npz
+JLC56-spread,main,exOil,exOil-main-JLC56-spread.npz
+JLC56-spread,stress,exOil,exOil-stress-JLC56-spread.npz
+JLC56-spread,main,native,native-main-JLC56-spread.npz
+JLC56-spread,stress,native,native-stress-JLC56-spread.npz

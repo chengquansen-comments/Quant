@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlv-coin_20261228",
+  "title": "z8-jlv-coin_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "c301780db4b7c4a5d9aa5eadec4720d30a370aa8f7aea35da07ac7ac5db14eef",
+  "method_sources": {
+    "协议 · protocol.json": "8a5793d01d5e447fa10c5c966765529b2ccd13904348a8ad47971708994e7247",
+    "结果内记录 · results.json": "5cdf98429917170fa9eff0ca3804606fb3cb44272d6174979fdcc768dffadcb5"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "8a5793d01d5e447fa10c5c966765529b2ccd13904348a8ad47971708994e7247"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "8a5793d01d5e447fa10c5c966765529b2ccd13904348a8ad47971708994e7247",
+    "results.json": "4a979837674502a3ef5366c174ff2f6462e4db1a59f150f5d4887317488073f4"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

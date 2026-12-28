@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLC56-cool,main,single,single-main-JLC56-cool.npz
+JLC56-cool,stress,single,single-stress-JLC56-cool.npz
+JLC56-cool,main,stuck,stuck-main-JLC56-cool.npz
+JLC56-cool,stress,stuck,stuck-stress-JLC56-cool.npz
+JLC56-cool,main,half,half-main-JLC56-cool.npz
+JLC56-cool,stress,half,half-stress-JLC56-cool.npz
+JLC56-cool,main,half3,half3-main-JLC56-cool.npz
+JLC56-cool,stress,half3,half3-stress-JLC56-cool.npz
+JLC56-cool,main,exOil,exOil-main-JLC56-cool.npz
+JLC56-cool,stress,exOil,exOil-stress-JLC56-cool.npz
+JLC56-cool,main,native,native-main-JLC56-cool.npz
+JLC56-cool,stress,native,native-stress-JLC56-cool.npz

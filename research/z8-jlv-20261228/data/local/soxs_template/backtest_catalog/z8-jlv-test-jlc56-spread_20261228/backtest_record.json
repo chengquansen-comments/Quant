@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlv-test-jlc56-spread_20261228",
+  "title": "z8-jlv-test-jlc56-spread_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "8e146bba9afc49e22344a7112f6f22d1b3edb405febc3c9de4f43f614f94b346",
+  "method_sources": {
+    "协议 · protocol.json": "110d2e1c86313fc686e35f0b6ec37204d10b331a9583ee7c76971f643bd5e8c4",
+    "结果内记录 · results.json": "0042a69188397d1583178b2400670626d009d1cc35ead8b98fd6468ce6576e9c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "110d2e1c86313fc686e35f0b6ec37204d10b331a9583ee7c76971f643bd5e8c4"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "110d2e1c86313fc686e35f0b6ec37204d10b331a9583ee7c76971f643bd5e8c4",
+    "results.json": "19fa9b118bd743ca7d2c80c544046da95042f7263415a4a9a63d4651d482c389"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLC58,main,single,single-main-JLC58.npz
+JLC58,stress,single,single-stress-JLC58.npz
+JLC58,main,stuck,stuck-main-JLC58.npz
+JLC58,stress,stuck,stuck-stress-JLC58.npz
+JLC58,main,half,half-main-JLC58.npz
+JLC58,stress,half,half-stress-JLC58.npz
+JLC58,main,half3,half3-main-JLC58.npz
+JLC58,stress,half3,half3-stress-JLC58.npz
+JLC58,main,exOil,exOil-main-JLC58.npz
+JLC58,stress,exOil,exOil-stress-JLC58.npz
+JLC58,main,native,native-main-JLC58.npz
+JLC58,stress,native,native-stress-JLC58.npz

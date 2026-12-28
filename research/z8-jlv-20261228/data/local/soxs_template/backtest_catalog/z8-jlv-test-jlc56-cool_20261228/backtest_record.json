@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlv-test-jlc56-cool_20261228",
+  "title": "z8-jlv-test-jlc56-cool_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "aaa1e2f40a453174bf04fe229fc6f8767abbc67093d288869d010f0358882d1d",
+  "method_sources": {
+    "协议 · protocol.json": "0a2c87f868f7309754b13444d7490cf0d4b2d9386985cb0545e758baaec53abf",
+    "结果内记录 · results.json": "a2507079d1c36a37f82d54931cd6bc4bff2e6ccdd5849d7c7a2e4f12b1a70351"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0a2c87f868f7309754b13444d7490cf0d4b2d9386985cb0545e758baaec53abf"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0a2c87f868f7309754b13444d7490cf0d4b2d9386985cb0545e758baaec53abf",
+    "results.json": "f1cfbc0f4837eddfcb64db44d04b0672e0d020399396663a149f78935a577498"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlv-parity_20261228",
+  "title": "z8-jlv-parity_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "7c1a3b15c84ea1bd86bee1f21a198445b124e57d6ecee4348476db5ac6cac264",
+  "method_sources": {
+    "协议 · protocol.json": "651fbfc2daf42b5f26faeb0a5b26727ed1d7d772380e22b84885730b2f924f48",
+    "结果内记录 · results.json": "c972b12323aa09c878a8d1e6968505a351906e8ea0fd246de846dad46f96d139"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "651fbfc2daf42b5f26faeb0a5b26727ed1d7d772380e22b84885730b2f924f48"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "651fbfc2daf42b5f26faeb0a5b26727ed1d7d772380e22b84885730b2f924f48",
+    "results.json": "f6f2fa57a9b1769c4815682a2953462b371434d5a06c5fae86684b89b5e5ede2"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

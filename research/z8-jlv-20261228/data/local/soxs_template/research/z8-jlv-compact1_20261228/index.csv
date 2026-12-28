@@ -1,0 +1,15 @@
+﻿key,cost,case,file
+JLC60-P252,main,normal,normal-main-JLC60-P252.npz
+JLC60-P252,stress,normal,normal-stress-JLC60-P252.npz
+JLC60-PB252,main,normal,normal-main-JLC60-PB252.npz
+JLC60-PB252,stress,normal,normal-stress-JLC60-PB252.npz
+JLC60-Q,main,normal,normal-main-JLC60-Q.npz
+JLC60-Q,stress,normal,normal-stress-JLC60-Q.npz
+JLC60-QB,main,normal,normal-main-JLC60-QB.npz
+JLC60-QB,stress,normal,normal-stress-JLC60-QB.npz
+JLC60-Q351,main,normal,normal-main-JLC60-Q351.npz
+JLC60-Q351,stress,normal,normal-stress-JLC60-Q351.npz
+JLC60-X252,main,normal,normal-main-JLC60-X252.npz
+JLC60-X252,stress,normal,normal-stress-JLC60-X252.npz
+JLC60-XB252,main,normal,normal-main-JLC60-XB252.npz
+JLC60-XB252,stress,normal,normal-stress-JLC60-XB252.npz

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlv-withdraw-jlc57_20261228",
+  "title": "z8-jlv-withdraw-jlc57_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "3a5bc411bd60df1661b78aa958cebcfe5a0044abfa5cf46c2572236c95ae36d4",
+  "method_sources": {
+    "协议 · protocol.json": "c8d487c11e77d83307f73962206e2cc9232a08bd36fa05b5be6f78dcd0f3e6af",
+    "结果内记录 · results.json": "17ea8308a33b1c8d23fac11ef85fd74ceb7d686195150c3ba1c6601cb3bc9795"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c8d487c11e77d83307f73962206e2cc9232a08bd36fa05b5be6f78dcd0f3e6af"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c8d487c11e77d83307f73962206e2cc9232a08bd36fa05b5be6f78dcd0f3e6af",
+    "results.json": "66a5036b0c49b4abdf514824137f4bb2f4dab3b51a2e398bb945c2b12764eeea"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
