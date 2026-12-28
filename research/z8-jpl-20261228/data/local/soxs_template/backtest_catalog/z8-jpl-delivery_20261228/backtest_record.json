@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jpl-delivery_20261228",
+  "title": "JYP06 精简实验 · 结构和信号能否同时减半",
+  "status": "有结构化结果",
+  "methodology_sha256": "3689eb7c547dfc22683405f29b24b83c592e5e9f2cdd92af0c1a330f6d9f5f48",
+  "method_sources": {
+    "协议 · protocol.json": "1952001b836490cca5774011de33614aa95f02c20bea377c22aa07c68630c9c2",
+    "结果内记录 · results.json": "01a11ce6350c8e122d65bbf9c99313f81c4c492ce54c68c838d4189ab94adde9"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "1952001b836490cca5774011de33614aa95f02c20bea377c22aa07c68630c9c2"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "1952001b836490cca5774011de33614aa95f02c20bea377c22aa07c68630c9c2",
+    "report.md": "27655b4c43ec314c1e8bf829f56302c464d199711fa2f75baa11a7c8359e2df2",
+    "results.json": "4c5c630e47d6f9fae37372bc5f2d96e770f3a8e9d4df608f6f5633e2a5478337",
+    "state.json": "fdfeee7d5085f213ccecb58e80b12a42c09624806086d8c96a823b444f51efe3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

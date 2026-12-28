@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jpl-half_20261228",
+  "title": "z8-jpl-half_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "25d66838472bd4bd2642abea71cd9a077e61f3d4d4b012d0cd920e33c300158f",
+  "method_sources": {
+    "协议 · protocol.json": "7f7da10565504d3bb3044d6c56a5767d3ab124d7875d6f4553d5cd545c85a5cb",
+    "结果内记录 · results.json": "37e818a874b755f57ab88c7ef8e096ae08431977d9668ef017828fa0b745f881"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7f7da10565504d3bb3044d6c56a5767d3ab124d7875d6f4553d5cd545c85a5cb"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7f7da10565504d3bb3044d6c56a5767d3ab124d7875d6f4553d5cd545c85a5cb",
+    "results.json": "978015fd1e79a7b9a93fc6dd6651f4ef71e5a0835d21aca5452b077f7584bcc0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

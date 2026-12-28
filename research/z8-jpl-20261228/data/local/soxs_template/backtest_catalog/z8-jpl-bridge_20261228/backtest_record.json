@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jpl-bridge_20261228",
+  "title": "z8-jpl-bridge_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "b48b137949fc43695014328b0cb57d2608180590aeb0befa1668b1f06724d8fb",
+  "method_sources": {
+    "协议 · protocol.json": "63b4072dcc0441f048941ac85c5f299ad37ab1515af82e28c7ea75e312714df5",
+    "结果内记录 · results.json": "d6d2e8ebacb6bc3b1bcca20bac1c9d091a4fb022f384c90d816c1b75afa88c79"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "63b4072dcc0441f048941ac85c5f299ad37ab1515af82e28c7ea75e312714df5"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "63b4072dcc0441f048941ac85c5f299ad37ab1515af82e28c7ea75e312714df5",
+    "results.json": "9dddc40afd684a58418d161f66f5258680fb94fa7ae6c981ac0dc8407129a6a0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

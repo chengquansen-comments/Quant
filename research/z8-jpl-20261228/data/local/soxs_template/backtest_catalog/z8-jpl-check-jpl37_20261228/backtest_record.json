@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jpl-check-jpl37_20261228",
+  "title": "z8-jpl-check-jpl37_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "e341d489b3c6b2f1dd034cd9dea6f3046225f82426cb1d73bbb14eefe257fe4f",
+  "method_sources": {
+    "协议 · protocol.json": "02e50d4774f0fe36bf6df656d44165297a4bb28d1565148d1199e17b88d6a2eb",
+    "结果内记录 · results.json": "5199107c8c8da17c52c0f4d3b2353e51f39d94f76ab32cf928f29fffaae81858"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "02e50d4774f0fe36bf6df656d44165297a4bb28d1565148d1199e17b88d6a2eb"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "02e50d4774f0fe36bf6df656d44165297a4bb28d1565148d1199e17b88d6a2eb",
+    "results.json": "80f760b2bfec1677582e3d569c87e3018ae22d2b54ab7b72798dffb180cc7771"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

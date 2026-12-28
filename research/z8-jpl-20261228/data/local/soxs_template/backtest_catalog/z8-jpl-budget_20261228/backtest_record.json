@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jpl-budget_20261228",
+  "title": "z8-jpl-budget_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "ddba5bb7207be03749981a540a028ea90439b609bdc6708285a9c74e5c764753",
+  "method_sources": {
+    "协议 · protocol.json": "0363af3d9c67ca7cca9cc26bf37e4edfd967a182b77afeba2fe4e37b0d8b8ed2",
+    "结果内记录 · results.json": "ef620a376fc4cd054ef7b6f9c2d53499fc725b27c36b81ea41458709d02ff453"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0363af3d9c67ca7cca9cc26bf37e4edfd967a182b77afeba2fe4e37b0d8b8ed2"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0363af3d9c67ca7cca9cc26bf37e4edfd967a182b77afeba2fe4e37b0d8b8ed2",
+    "results.json": "5329eba847b0f18b2c5b5af8f3f6642045e1b62bc66b88ebddbf0d83f0e2fb6b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

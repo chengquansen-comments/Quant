@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jpl-screen-r1_20261228",
+  "title": "z8-jpl-screen-r1_20261228",
+  "status": "原档记录失败",
+  "methodology_sha256": "ba09e8d7307a522fe1f889d23685005e3603d180fa9a2cc5c15adf3bef9b267e",
+  "method_sources": {
+    "协议 · protocol.json": "ad4c34515b64eb5512dd07bffc15acd1d506e2322785c746a66947f1b1578a42"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ad4c34515b64eb5512dd07bffc15acd1d506e2322785c746a66947f1b1578a42"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "a88539f117dbe01c671bb924c33b2b69ca3c2e2574747770d521bc144eb1d028",
+    "protocol.json": "ad4c34515b64eb5512dd07bffc15acd1d506e2322785c746a66947f1b1578a42"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
