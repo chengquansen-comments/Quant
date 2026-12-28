@@ -1,0 +1,87 @@
+{
+  "baseline": "z2@1.3.0",
+  "entry_point": "tools.soxs_template.z3_official",
+  "evidence": {
+    "data/local/soxs_template/research/z1-independent-falsification_20261129T131809_284244Z/v7_input_export.json": "8bbe514cfec1f69e28e3340e92624e2acd44a9ed55c7c0359acd1f2da9d84317",
+    "data/local/soxs_template/research/z2-baseline-transfer-audit_20261219/ledger.json": "3dc56096174bd7ea100336348c909eda6a5f0371287793adf8201a441f19be07",
+    "data/local/soxs_template/research/z2-baseline-transfer-audit_20261219/protocol.json": "ce49cfffb5f7a903935babca8aeaf8d2bcba04b0dfcf280e0dcf8bf5a72d95d5",
+    "data/local/soxs_template/research/z2-baseline-transfer-audit_20261219/results.json": "7d40eef0d7deff0952861d4d3d2a9fcb50a9c15f7a4b2bb7c3fb4fdbd84f7e17",
+    "data/local/soxs_template/research/z2-joint-order-replay_20261211/v7_order_inputs.json": "6da8f14a22d5efd9bd5b9ed2341d3ecb6c934fbb4ad62274f99b3ea37f875378",
+    "data/local/soxs_template/research/z3-73-20-official_20261220/checkpoint.json": "7aea0a517ed0a645183d44ee5a44907e7a8c8193e4a84bcb5f364fe33d8f4dde",
+    "data/local/soxs_template/research/z3-budget-targets_20261219/ledger.json": "d9d94160a58dcb5ef73edd24f9bda26616d3adcf6f97b0ba57aa8206fd43b583",
+    "data/local/soxs_template/research/z3-budget-targets_20261219/protocol.json": "35538c15b502699cfe8126040f68cea550127fbf3b779cf967a42b0551b22b7b",
+    "data/local/soxs_template/research/z3-budget-targets_20261219/results.json": "358d6cc541d143537f3157febda18cb6a15e76a16ef025ff090b8db8ee249e13",
+    "data/local/soxs_template/research/z3-dual-inputs_20261220/complete.json": "192edf03149c369241d3bf160f2f14067962f12a4630118fb73f733ddc96131a",
+    "data/local/soxs_template/research/z3-factorial-77-audit_20261220/ledger.json": "9f38aefea8c738666714f6053a0e6e52b0fa47238a29761eb1b3f5f9ad25eb99",
+    "data/local/soxs_template/research/z3-factorial-77-audit_20261220/protocol.json": "b4aad0e4f43b77a898f8d5e1e0d31910e7e054551e2a48a65469c309b6748a3f",
+    "data/local/soxs_template/research/z3-factorial-77-audit_20261220/results.json": "68f3324865f38778c7e49d63799d19da596bc9d4b65496a112e2a6bd4580046e",
+    "data/local/soxs_template/research/z3-factorial-77_20261220/ledger.json": "492672f0381b00b88234be4dd80494af42df99b764076eaaa5cc3c6d53565abb",
+    "data/local/soxs_template/research/z3-factorial-77_20261220/protocol.json": "7dd6010a47235d42070844cc195e3000ab6509c95b9b17dc1758ab0dd0a6e556",
+    "data/local/soxs_template/research/z3-factorial-77_20261220/results.json": "497920331ca65dac51fb3fb6ad01e169a83b08538033c4bd070bd30573a11342",
+    "data/local/soxs_template/research/z3-ledger-signals_20261219/signal.json": "090f331527b97180459c226cca47e52097570c6fc3f4aafe497aa2057b944620",
+    "data/local/soxs_template/research/z3-marginal-budget_20261220/ledger.json": "cbf766d4c7d8ca471be2c507152b3e4b095a38260a9b6ace703a1701b2290943",
+    "data/local/soxs_template/research/z3-marginal-budget_20261220/protocol.json": "7142a96bf3ee8aa1eb8a4250f52ee1181163b6458b8c94b557098870ffda6dc7",
+    "data/local/soxs_template/research/z3-marginal-budget_20261220/results.json": "9dd300bc1ed772b981afc02dec045e0d0046b009d41cdaf89f58db1f7bbd47ba",
+    "data/local/soxs_template/research/z3-pm-tiers_20261219/tiers.json": "1073d2d75065db5ec8d8fe5066e5e115416250e2f342661120e84b57a14e88cb",
+    "data/local/soxs_template/research/z3-quantity-inputs_20261219/marks.json": "6f7787b554bef1fadbc20219c79437e5f65f490f6bcd5e2fc8bba331e112f00f",
+    "data/local/soxs_template/research/z3-sleeves-verified_20261219/ledger.json": "addb51affa23605295147f816b9e3683526f785fd8b6ad631438202ebf0842ac",
+    "data/local/soxs_template/research/z3-sleeves-verified_20261219/protocol.json": "6b771ed95f9d2c320fb3dfa7aa898754745b8933fa8470ee6411f1e3f26e2c84",
+    "data/local/soxs_template/research/z3-sleeves-verified_20261219/results.json": "e2aa3c17ab6aac0c4d3adef9190c1e3db5b15cc0c0f3124e957df4f91eff1cfd",
+    "data/local/soxs_template/research_champions/Z2-v1.3.0.json": "54e2731af2a8c5e406025e95af1f45c19db93ce558d067694017b1411b774ac7",
+    "data/local/soxs_template/research_champions/active_z2.json": "efc12c69288a0e988edf5c9f3cc4e190f654c5b7ee880fc8f01010dc8f5ecfe5",
+    "data/local/soxs_template/research_champions/active_z2_review_execution.json": "1fbf6571b541cd0ae323b24b541a6b59503e7b54b3448b70f6a01bfb861858e2",
+    "tools/soxs_template/z2_review_orders.py": "2eda967a42d7bd66cf9b10e1516049a601406b2b6d912dc8d60267da17b16c73",
+    "tools/soxs_template/z3_no_short_oracle.py": "8129ac911110759389c13950040b93123cd9bc6c6d40980a4e77af329288efdc",
+    "tools/soxs_template/z3_no_short_readiness.py": "049ed66d10c85c8424bba0e19b4c60310c027afa3ab91bf501106c30dc3996b0",
+    "tools/soxs_template/z3_official.py": "ca065ee7f56c7932c272095f3f5b91576945a6e2ad45b43f35d171b43e6df64c",
+    "tools/soxs_template/z3_tier_guard.py": "843b9adedb6e7dd841b7aecfd13fb4212869258fa3c144da0fe4b97b3f5c786c"
+  },
+  "execution_source": "z2-crypto-short-vol-open-reprice-half@0.1.0",
+  "id": "z3",
+  "name": "Z3.73-20 加密与半导体低频组合",
+  "orders_enabled": false,
+  "parameters": {
+    "applied_cap": 1.2,
+    "base_scale": 1.05,
+    "clock": "纽约共同日收盘决策，下一共同收盘预算生效，按北京时间08时只读报价",
+    "crypto_downside": [
+      21,
+      252
+    ],
+    "crypto_trend": 0.3,
+    "daily_raw_step": 0.05,
+    "guard_reference_usdt": 100000.0,
+    "independent_btc_short": false,
+    "margin_guard": 0.85,
+    "raw_budget": [
+      0.4,
+      1.6
+    ],
+    "warmup": 252
+  },
+  "read_only": true,
+  "research_only": true,
+  "rollback": {
+    "id": "z2",
+    "record": "Z2-v1.3.0.json",
+    "research_only": true,
+    "sha256": "54e2731af2a8c5e406025e95af1f45c19db93ce558d067694017b1411b774ac7",
+    "version": "1.3.0"
+  },
+  "selected_on": "2026-12-20",
+  "status": "USER_DESIGNATED_OFFICIAL_READ_ONLY",
+  "strategy": "Z3.73-20@0.1.0",
+  "validation": {
+    "forward": "pending",
+    "max_target_error": {
+      "main": 3.885780586188048e-16,
+      "stress": 1.837419105754634e-14
+    },
+    "passed": false,
+    "pbo": 0.8,
+    "sessions": 1301,
+    "standard": "z2-robustness@1.0.0",
+    "through": "2026-12-10"
+  },
+  "version": "0.1.0"
+}

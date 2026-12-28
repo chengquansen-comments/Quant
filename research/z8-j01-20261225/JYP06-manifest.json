@@ -1,0 +1,18 @@
+{
+  "data/local/soxs_template/research_champions/JYP06-replay-v0.1.0.json": "facc9afafa525146f394479574970fdacc0e870c3c49399c36da2d8c7df782ba",
+  "data/local/soxs_template/research_champions/JYP06-v0.1.0.json": "3bf03fb55fc4d29bbbf206c751ea9834088a421be58c3e5e1ea597a0e778b9ed",
+  "data/local/soxs_template/research_champions/active_jyp06.json": "586385a2d69b2b2054f9dac7fe4baae44c11a545f760f95eded879ef9cfa433f",
+  "data/local/soxs_template/research_champions/active_parallel_reviews.json": "21f33dc9c0652c885f74025392a84f9fea825f9c90dafa44a12796dd1fe7f46d",
+  "data/local/soxs_template/research_champions/active_z3.json": "95d15a5dfcc677326a0ed7eb93912e3024ce522abe674bd0e2ea11cf32e93e54",
+  "data/local/soxs_template/research_champions/Z3.73-20-v0.1.0.json": "75b0d07e24edf1ae90c544984a23bc6c95b4bc9f3f09ac42256059dc92ea2097",
+  "tools/soxs_template/z8_jyp06_official.py": "d44058f05b4d089643ac1734416af38670f15401f49e6386f0912848306c391d",
+  "tools/soxs_template/z8_jyp06_parity.py": "9105224619cae648dc977d552f65b22336490011ae8f41f5041d62931f151d79",
+  "tools/soxs_template/z8_jyp06_replay.py": "4ab203338502a2b7163f90aa3a9998593567c87654c40e8635574a4d7ac2bcc6",
+  "tools/soxs_template/z8_jyp06_review.py": "440758c90e2cb80be1a12b8e941f2bdee9c96b8714e10992fb1eb4d8488e7890",
+  "tools/soxs_template/test_z8_jyp06_official.py": "dad0f4e0811ad4849ea2d3f046b88412344bd569a833c2a4d3f142d0f7030483",
+  "runbooks/jyp06-official-review.md": "aeb60cb3e1433ccd93222d9ba474b21304d7257552de934b821a2833f679b711",
+  "Z8-JYP06-official.md": "338cb20969e484214a5a5bfbfdaf4eb2c9f6b110670e3af43b5ad5dca2f0a962",
+  "verify_jyp06_registration.py": "53ba7701ed645445575ffa17d2abbc9b405d0723d2b4f28bd9e07e106a911f78",
+  "JYP06-guidance.patch": "5f3284c9e9426f1732ba6f88ff465d2a5c226bbd117149b65741decc53eadad9",
+  "JYP06-validation.json": "73c57d5e579cb0cdea2f112e9fd42460a11872fc53cba2af6f32f2f15a051056"
+}
