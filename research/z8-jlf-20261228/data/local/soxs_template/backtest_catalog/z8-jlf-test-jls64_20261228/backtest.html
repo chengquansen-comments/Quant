@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>z8-jlf-test-jls64_20261228</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>z8-jlf-test-jls64_20261228</h1><div>z8-jlf-test-jls64_20261228 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>15e83a0eec4a9be28f203989f8f3a676560bd8b03f97c378c42564d0247d69fb</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>2f19a5b91c6a71714efeef5477c5b8deb54f9fddc46db8af504d518b3638f214</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z8.JLR96@0.1.0&quot;,
+  &quot;capital&quot;: 75000,
+  &quot;controls&quot;: {
+    &quot;JLR96&quot;: &quot;Z8.JLR96@0.1.0&quot;,
+    &quot;JPL37&quot;: &quot;Z8.JPL37@0.1.0&quot;,
+    &quot;JYP06&quot;: &quot;Z8.JYP06@0.1.0&quot;
+  },
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;clock&quot;: &quot;3526e44744e35a4c3848ef792e45843bd3a941cd49291fb4cb46005fc93ea3b1&quot;,
+    &quot;linked&quot;: {
+      &quot;z8-jlr-authorized-r1_20261228&quot;: &quot;07b40d9cb0493a691325e05d10875967c257a148eeb890f8467951657ff9ea6b&quot;,
+      &quot;z8-jlr-separate_20261228&quot;: &quot;d01e2cd4aca302190921718bf025ba5f70c201932ed72929fd14d13113b04475&quot;,
+      &quot;z8-jlr-strict-r1_20261228&quot;: &quot;7bde9e76eb8e96c134c44145883c3b9e11f3b89f97c0ca8ca68009d7eb2c03cd&quot;
+    },
+    &quot;links4&quot;: {
+      &quot;z8-jld-batch0_20261228&quot;: &quot;efa931d1cabf3b5144e40062d1a156f95a04c12d1e3d01b85a7feaf2e9ea115e&quot;,
+      &quot;z8-jld-batch1_20261228&quot;: &quot;626d30cf664e0ad8c02325369a7e05fa5cace427d708acb143adecc2a944e93c&quot;,
+      &quot;z8-jld-batch2_20261228&quot;: &quot;187ff525ed3f3eba78d9c78c4c49b8d3d3f343239769d727c00cc72fe5cb16b1&quot;,
+      &quot;z8-jld-remove-jls54_20261228&quot;: &quot;2625e940504ddb0a94f7cd53a4c75175e0e0fc5ec45d6d988835bcdc246cb3ad&quot;,
+      &quot;z8-jld-remove-jls55_20261228&quot;: &quot;669d9b78ed0de57cef5508c3d2643777ab28bbc1ebc745b75bb844112792f470&quot;,
+      &quot;z8-jld-remove-jls56_20261228&quot;: &quot;e02425dc052f63e45ed47a854ecc0854e89566578dc13fa0e87bcb852e95a7a8&quot;,
+      &quot;z8-jld-simplify_20261228&quot;: &quot;9cf5a5147f15b6b7194ecf9190534c50e15f92c4179259d5d00558c79140a885&quot;,
+      &quot;z8-jld-test-jls54_20261228&quot;: &quot;0cdf415a36617ccc8dc0de16f07a7ef8705860add2c2df010ff950bf9885f525&quot;,
+      &quot;z8-jld-test-jls55_20261228&quot;: &quot;85432a18b840c66eb292eb4427e15d3db5e66bc833ecaec6ec9de37944545611&quot;,
+      &quot;z8-jld-test-jls56_20261228&quot;: &quot;dd9027acb0f24f05b752f7adb9397bc6dd805a3c2e6886f929afefae7cee7b0a&quot;,
+      &quot;z8-jlr-bear_20261228&quot;: &quot;74d14583f0701811ef1d5fcaf6c93c9c9223e4d073f1c4de452980db63d67240&quot;,
+      &quot;z8-jlr-net_20261228&quot;: &quot;163e4e2f07c9e7ba430853821a3b472533d3d0da3d67b2d9239120a3f0646e3d&quot;,
+      &quot;z8-jlr-states_20261228&quot;: &quot;75cc6fea4c476b850acc50e098a7c1969d48ced703379ee0278105dd5305948a&quot;,
+      &quot;z8-jls-audit_20261228&quot;: &quot;21235353697c693ccb8b467fddcd0d94c1234b39d3cc8a97ff0c11482d18b174&quot;,
+      &quot;z8-jls-check-jls33-r1_20261228&quot;: &quot;82af8d54be6be286d7fa9a4a8b7e2675acd10cd8b22f7ea895e6a58c689c6271&quot;,
+      &quot;z8-jls-flow0_20261228&quot;: &quot;15adc172c2b95e3e33f6e09b91455e826879f7f3d9b557a5b90fcbf4aa3ef6fe&quot;,
+      &quot;z8-jls-flow1_20261228&quot;: &quot;fe075051577f769813c4480b218e7747398c0191aa1f57ff27e4c4c3d20d086c&quot;,
+      &quot;z8-jls-inputs_20261228&quot;: &quot;abb9305417f44b9aa7110df7f677a7303e91d7235e8e3c7c1e29fb852f5e71ed&quot;,
+      &quot;z8-jls-report_20261228&quot;: &quot;8446e99348278f410869cbd5bda8cbe8576a6290554df62c1167322ff7a04c82&quot;,
+      &quot;z8-jls-sim0_20261228&quot;: &quot;32ea4372f7fae2c45549955dc52380d47b9c74ef00f1a71d02ff48f333338a9d&quot;,
+      &quot;z8-jls-sim1_20261228&quot;: &quot;a000d1df0ed7111a858d7217b3e26650dbd315a32d79f7027b446d5dc22fbf67&quot;,
+      &quot;z8-jls-stage0_20261228&quot;: &quot;aca0bfa023c261dd3da890eceb64e33a3d8c8c75384d7d69a42b552eee4c8193&quot;,
+      &quot;z8-jls-stage1_20261228&quot;: &quot;6f987e932712c3834419b1bc5f919ea8760dbeabb50da904a68ec41c9acdf745&quot;
+    },
+    &quot;links5&quot;: {
+      &quot;z8-jld-audit_20261228&quot;: &quot;c00382e8ad8129473cb1d68ab01b3844573efc4ee386de2c3c0dc9f4e09ac5e2&quot;,
+      &quot;z8-jlk-follow_20261228&quot;: &quot;c553f409a3669c0931752451cb09c473352865d06aca4ecd66606829b5a692ee&quot;,
+      &quot;z8-jlk-main0_20261228&quot;: &quot;6ad997fabc8c36a5f37ccae4e5a8f4980a2ec0f9c108df5e5047aa6e3e5d8954&quot;,
+      &quot;z8-jlk-main1_20261228&quot;: &quot;442968bdc03b5fc4c8451ea436ff73a72043a3df40f9533c3bad1be61cc521cb&quot;,
+      &quot;z8-jlk-main2_20261228&quot;: &quot;c6dc4e8dd275b439cdebd58fb59c61c8cb8c7a292ac135da0ab699bd3419a912&quot;,
+      &quot;z8-jlk-main3_20261228&quot;: &quot;858e92a581f79ad0d0c70ea27ea2d3d824fb41241a43c726bcf04b31c6c779bd&quot;,
+      &quot;z8-jlk-merged_20261228&quot;: &quot;ad0b06d5355d43cfbc48d7fccd13caf29fb727cfd412bfa955ab2597212c89ad&quot;,
+      &quot;z8-jlk-reconcile_20261228&quot;: &quot;26bdb33283c8ca98df797466732d83a5400f3ecc7cb50ad16f503e71cfe3e13c&quot;,
+      &quot;z8-jlk-smh_20261228&quot;: &quot;a9d51826be8be6061eea9a00fe420dcb067b0c5c5eb26513000499db94ca7085&quot;,
+      &quot;z8-jlk-test-jls57_20261228&quot;: &quot;44bce0e32f300dd5ae883b9ce34f2becff760e0074ef8969819209ae69f2273f&quot;,
+      &quot;z8-jlk-test-jls58_20261228&quot;: &quot;16b2d9eef618bb4d6983382d0879096af957b9ddddef3549f260ac12f54effef&quot;,
+      &quot;z8-jlk-test-jls59-merge_20261228&quot;: &quot;74d58c796a75728e909e0327995dbc027bcca9ada2143e97fb1133b61fe7864a&quot;,
+      &quot;z8-jlk-test-jls59_20261228&quot;: &quot;545854be257028c118468f8fe6645092ba9a4dd47e130ebb6182812330539185&quot;,
+      &quot;z8-jlk-test-jls60_20261228&quot;: &quot;fffdb4c566b8e937e6f1394819bc738fabacf29ec837f2617d33ebad95dffd52&quot;,
+      &quot;z8-jlk-withdraw-jls57_20261228&quot;: &quot;b42a845f662eacf5a0d19cf5e21be502f97c418daa533721d7c56b0cbe7ea086&quot;,
+      &quot;z8-jlk-withdraw-jls58_20261228&quot;: &quot;f15cfeef49fad1e469453f5e78e269dd65a778430bb82cd6a73bbc990e8f0a94&quot;,
+      &quot;z8-jlk-withdraw-jls59_20261228&quot;: &quot;6f81bf0c8686cf3707f31421d1a137e7371b67fcbfbc344fed2f28fc2a7dc7c7&quot;,
+      &quot;z8-jlk-withdraw-jls60_20261228&quot;: &quot;9cb7be6b431e19409f7168d61d843a8efbb0904a1d0cb88712e0ffd894d4d969&quot;
+    },
+    &quot;links6&quot;: {
+      &quot;z8-jlf-origin_20261228&quot;: &quot;a48d5c3fe9b6c3c61957023eb5cad278b84d956d3a16f4b33c0faccb807a512c&quot;,
+      &quot;z8-jlf-wave0_20261228&quot;: &quot;b8ef6b24e5bfc8d26e681399c9aadd3768d06452adaa535e073418d6d61a4b44&quot;,
+      &quot;z8-jlk-audit_20261228&quot;: &quot;4adb2151c1a08b0a0fe3e3829b2d94ab5cb57e0e831b944b11be415434a27dd9&quot;,
+      &quot;z8-jlr-check-jlr96_20261228&quot;: &quot;b25edff09a2f62dcc5c3db4f9f7ac360b94511e736edd807ae95139f451273b5&quot;,
+      &quot;z8-jlr-net_20261228&quot;: &quot;163e4e2f07c9e7ba430853821a3b472533d3d0da3d67b2d9239120a3f0646e3d&quot;,
+      &quot;z8-jls-inputs_20261228&quot;: &quot;abb9305417f44b9aa7110df7f677a7303e91d7235e8e3c7c1e29fb852f5e71ed&quot;
+    },
+    &quot;official&quot;: &quot;3bf03fb55fc4d29bbbf206c751ea9834088a421be58c3e5e1ea597a0e778b9ed&quot;,
+    &quot;parent&quot;: &quot;b22dc2d8b91e16273a6d0d1e0c6592356f43e33dddd035258d0f8952f415539d&quot;,
+    &quot;rebuild&quot;: {
+      &quot;z8_jlr_bear.py&quot;: &quot;65f545e934fa17103b67717deb39964ecb864ac3302dbf0f2db4709d5b251588&quot;,
+      &quot;z8_jlr_check.py&quot;: &quot;b6c3b1b70474df725d26f666608505b7b40a795a9eab2f92aad62abf9e04d94d&quot;,
+      &quot;z8_jlr_combined.py&quot;: &quot;628dd36aedde5401b794de1ba2cfeb8fa7fc27ed80062a88ce957fce17728154&quot;,
+      &quot;z8_jlr_core.py&quot;: &quot;8da4493b8c6d60e82434a69b284645917c0d0f5288ec251896674c81c6992821&quot;,
+      &quot;z8_jlr_exposure.py&quot;: &quot;98444854cf03ed8918b62dca9960905be70487c4448616cba2693844bd5cce5a&quot;,
+      &quot;z8_jlr_exposure_r1.py&quot;: &quot;98e6afea3a2f9b951e80d106dd4250b1153b9b5497b5c23004b671bd6cb013e5&quot;,
+      &quot;z8_jlr_joint.py&quot;: &quot;99a79302363764358870b83172d50ac8775aae9627750a46eeedd86d2f779cb4&quot;,
+      &quot;z8_jlr_net.py&quot;: &quot;df22903d1df47bcf7a68878f751434bd5211fc386ae0d7951d2d42f39911747b&quot;,
+      &quot;z8_jlr_permit.py&quot;: &quot;79268de275c10de98e583a90a8a7d9b82c2d61102ceeda02e348e7e36ea20649&quot;,
+      &quot;z8_jlr_permit_r1.py&quot;: &quot;411c79f33fc140f358e49078446a3bb408f56ba4b18934b5ab65d3479196d7ce&quot;,
+      &quot;z8_jlr_permit_r2.py&quot;: &quot;7af81e6c6417f342164bff72ef3f19796f80f2711f654d06ab646691d20de4c8&quot;,
+      &quot;z8_jlr_proxy.py&quot;: &quot;747607a8a8e603258c91a2e302b8f98689d72f6ee9b6080d6fba1326643a07c0&quot;,
+      &quot;z8_jlr_recovery.py&quot;: &quot;c5a841fa509becb43b9166651ea9287b7034d22f8c2e2cca83037efab624065f&quot;,
+      &quot;z8_jlr_sector.py&quot;: &quot;5b2dddc57ef981d31dd243d3d84140a75adce8237f351b1201547138c3708120&quot;,
+      &quot;z8_jlr_separate.py&quot;: &quot;680d7b764f85febe20e99acbb15803ca158057549c81b8d5cfc461fe43a92174&quot;,
+      &quot;z8_jlr_shared.py&quot;: &quot;b0776476a0c4a71aa2a056ceee8181a43819043baf83b42840378665792e0a10&quot;,
+      &quot;z8_jlr_states.py&quot;: &quot;06a63e60a7b3ee2747db7a51db705aebc7d5c20b379baf0bd2c498c53a5054a1&quot;,
+      &quot;z8_jlr_trend.py&quot;: &quot;50fafa7645c93ddc538eae1afe77ee8db26665fe0f28f5daa1268e027fb0eb2f&quot;
+    },
+    &quot;review&quot;: &quot;4c6535fc473e117ac4440568f2cec2f9a7476acaafac23d74643bdc13685c29e&quot;,
+    &quot;scripts&quot;: {
+      &quot;z8_jpl_budget.py&quot;: &quot;3acf5a14dbc374c3863c6ee73789a1d181be8f5bc347f9786ce50eb0560ed719&quot;,
+      &quot;z8_jpl_small.py&quot;: &quot;5c64c2585710fee412ede1c9d4ba38f7c127b6b20e341df203d9073f77edcade&quot;,
+      &quot;z8_jpl_study.py&quot;: &quot;beef6dcb782f49ae4c4b9377313295d1dea442c617fa0be709893ff1f1d5488d&quot;,
+      &quot;z8_jpl_study_r1.py&quot;: &quot;a12a6406ecd321a51a09b37abbcd48280a4d325b7512b50fe96c3717d765bdab&quot;,
+      &quot;z8_jpl_study_r2.py&quot;: &quot;c8befe2e06e6c105e180b88d5e59a38a7935d222e1b825845ce9fe6b28871f03&quot;
+    },
+    &quot;scripts4&quot;: {
+      &quot;z8_jld_audit.py&quot;: &quot;484561acce533d90cfb4d8a26517fbf055951630e874e2598db493f13a2f323a&quot;,
+      &quot;z8_jld_check.py&quot;: &quot;5f26d2fea5476d0a6d93f4b3ababb9e8dfb5aac913f3aa56472619ef775fc816&quot;,
+      &quot;z8_jld_core.py&quot;: &quot;fabdc5f6b30c35ccd9abf07b9fd2064e79f1360f04969bb79b6e5d5c1a2a892b&quot;,
+      &quot;z8_jld_slim.py&quot;: &quot;2cd59bc5ad6d860b91e7c0599d94b70ae0e62b9571a1dc987c067193d8e4e570&quot;
+    },
+    &quot;scripts5&quot;: {
+      &quot;z8_jlk_audit.py&quot;: &quot;8a236c486d1736b1a51884582fc7c6eb1cd72d14780379188a36a1b3398ea1e2&quot;,
+      &quot;z8_jlk_check.py&quot;: &quot;4f533d7182b896acf7d76c7376045c00df25f15def8e09d4f87603f1d92492aa&quot;,
+      &quot;z8_jlk_core.py&quot;: &quot;7d70dc81415c6139c9a03882a2d0dd702c4247958f66b6e661bb6cb910370780&quot;,
+      &quot;z8_jlk_follow.py&quot;: &quot;ff2294f544b3766adec465d7a2e3c386e48236da2e3fee21ed20e2b4c42f63d0&quot;,
+      &quot;z8_jlk_gate.py&quot;: &quot;4e4240331b00a3671e2ab5f57768d779f0ec4254a9a64209511de5e49504bc84&quot;,
+      &quot;z8_jlk_more.py&quot;: &quot;8899838e30cdb8b308e6870e987cd6b612ffacd1173aaff380a2191921c45376&quot;,
+      &quot;z8_jlk_series.py&quot;: &quot;93fa108432c28ed4a2f3be47134bf5876e38fcfdc73294ffe65d68755d68897d&quot;
+    },
+    &quot;scripts6&quot;: {
+      &quot;z8_jlf_checks.py&quot;: &quot;43b3ffd118b7811f08fac628681f4b80e58e51229f113c361c2253e79fcb5dd9&quot;,
+      &quot;z8_jlf_cycle.py&quot;: &quot;226dc49e26690c8966d39460ef1c9371f2d5e5194503b6d03f7332bab53a1aa4&quot;,
+      &quot;z8_jlf_origin.py&quot;: &quot;39e0139c4e2314ba85d461db0100896a8e83cd6a41c6f76cd5b2e56c81dcb917&quot;,
+      &quot;z8_jlf_repair.py&quot;: &quot;a5dd3e243b5af66ede86c6b799439a7adbbb3ea3098061aebbd7d004824a1874&quot;
+    },
+    &quot;scriptsJLS&quot;: {
+      &quot;z8_jls_audit.py&quot;: &quot;7a73ea1d4c5b4f446f485fc6dd0206309e9dca1c2dbd1b8a99c3490b6e06100e&quot;,
+      &quot;z8_jls_check.py&quot;: &quot;b9c0125002640c64d45b9dc9c62b80a07809c2fe530c02ab5454be391f5fb583&quot;,
+      &quot;z8_jls_flow.py&quot;: &quot;b23de245a4e561e1b363999cc8f3d33acd2b33cea7cf2a677e79f4de3b919ce1&quot;,
+      &quot;z8_jls_model.py&quot;: &quot;1b68fa96cffa7fa8afbfca13cb9d5daffac946ed9d9226a1584b99e7a53f41ed&quot;,
+      &quot;z8_jls_precision.py&quot;: &quot;a26a5be1107003b95620c0e1ff41a477769e8da306ddff1bac66e9dbe85d0174&quot;,
+      &quot;z8_jls_sim.py&quot;: &quot;c834add710736e8b176ede98905af6b453b8f2b9556bc422ae9fbede121c8847&quot;,
+      &quot;z8_jls_stage.py&quot;: &quot;2d54ebc69ff5a6c6b3414e7ab8c5c5dc58f1256a55c000aab5a93357f718365e&quot;,
+      &quot;z8_jls_withdraw.py&quot;: &quot;ab05e4009d5b996cb6d0f4a91df9e98a08f3b079ce89bd6eb44eaab9719edf85&quot;
+    },
+    &quot;sources&quot;: {
+      &quot;z8-jms06-10_20261228\\02-targets&quot;: &quot;80fb3bcda0d61717374319170e56d41b8ddd777c2f1262b3b78ca7a4619a7a8d&quot;,
+      &quot;z8-jms06-10_20261228\\11-select&quot;: &quot;947d873b37c38e32e60409618510554c990b27991a291d2df4bb6fdfe5891fd5&quot;,
+      &quot;z8-jyp-lock-cases_20261228&quot;: &quot;320ba08615936a56c3d0b36ecd7716fd2b4a5ab392e502a8bb3c11b34fbb0283&quot;,
+      &quot;z8-jyp-lock-main_20261228&quot;: &quot;3a931eff88bc523143ed020ad6b0f53f782b18e78d6f00a8af873009425c15c6&quot;,
+      &quot;z8-sv37_20261228\\inside&quot;: &quot;a0c393d6228e0e3a67a8870e91f13e96edddc5ed75c38743d1647a24b890df86&quot;,
+      &quot;z8-sv37_20261228\\parity&quot;: &quot;df8683e04cd0c7ed79f90b3eee077955e68e94a1bf6935ea4f078a527bc52070&quot;,
+      &quot;z8-sv37_20261228\\portfolio&quot;: &quot;72b75d62b7c2132956563f0f069adf67b42278107f6209600fa33928eaabbed9&quot;
+    },
+    &quot;sourcesJLS&quot;: {
+      &quot;z8-jlr-audit_20261228&quot;: &quot;5dd91ba56fb08a2a1274067bc8d8d70faeb258615a40b92c7e0fca43f7295306&quot;,
+      &quot;z8-jlr-authorized-r1_20261228&quot;: &quot;07b40d9cb0493a691325e05d10875967c257a148eeb890f8467951657ff9ea6b&quot;,
+      &quot;z8-jlr-bear_20261228&quot;: &quot;74d14583f0701811ef1d5fcaf6c93c9c9223e4d073f1c4de452980db63d67240&quot;,
+      &quot;z8-jlr-check-jlr34_20261228&quot;: &quot;12cbdf85068cf5bb2414f2e9823606d2a5b0b2e1557a8629984893d696b8c1eb&quot;,
+      &quot;z8-jlr-check-jlr54_20261228&quot;: &quot;dad8d1f475eed59db0d0f9f1cf3d609e6a244441e82cb5d2a6d2ce7d8c036ebb&quot;,
+      &quot;z8-jlr-check-jlr65_20261228&quot;: &quot;b469ffb2f1b8c7080e6c1d52b3f8aebcc749f65ee3fd679cfe35c1e3220b8087&quot;,
+      &quot;z8-jlr-check-jlr80_20261228&quot;: &quot;beccb5033ae946e6640abfee5cec740d834150448e0f2b8f3adac7d3dd56f488&quot;,
+      &quot;z8-jlr-check-jlr90_20261228&quot;: &quot;e6ef0c39941f29baf38d43ef4a77589fdafac86a1e8f7709fd798677c0c798d4&quot;,
+      &quot;z8-jlr-check-jlr96_20261228&quot;: &quot;b25edff09a2f62dcc5c3db4f9f7ac360b94511e736edd807ae95139f451273b5&quot;,
+      &quot;z8-jlr-funds_20261228&quot;: &quot;321ae87b7162b7d9a150db67f08e090bb47c61f006deeaab0fa5e8fce6b6393d&quot;,
+      &quot;z8-jlr-joint_20261228&quot;: &quot;0c28aba7956ddab86c8ba43f905584e8c9e370e65dc7366e2607f313d155f093&quot;,
+      &quot;z8-jlr-main_20261228&quot;: &quot;2e7deda6ef0ca281de220ca1ba2209decbc9cf4809e9486eff6495de2954f459&quot;,
+      &quot;z8-jlr-net_20261228&quot;: &quot;163e4e2f07c9e7ba430853821a3b472533d3d0da3d67b2d9239120a3f0646e3d&quot;,
+      &quot;z8-jlr-other_20261228&quot;: &quot;7443eadbf878685a393ba39ffc535a8752aa90f1ccafdb9380e543a4a18f4b1a&quot;,
+      &quot;z8-jlr-paired-alt_20261228&quot;: &quot;c60d10a640a865c1cf328eca3052431c616c28d1c6b7daf22796f5a123a76885&quot;,
+      &quot;z8-jlr-paired_20261228&quot;: &quot;bb0ec74b80d15d127ff2075581f9d0193eca10f5863ce31c571f3cf13a28866e&quot;,
+      &quot;z8-jlr-permission-r2_20261228&quot;: &quot;cc772ad1724733ab5850ae1723237b99691aaaaa8e492035d76db32f66db2166&quot;,
+      &quot;z8-jlr-proxy_20261228&quot;: &quot;a9b6c9c4f4a1ca57c0477599337ce8967d32268c6384d4b8b38596ca1ff9eb79&quot;,
+      &quot;z8-jlr-recovery_20261228&quot;: &quot;1013c8b4783157d1828a8b9dd028214e976874dc4c8f2238058c0d84eb357bc3&quot;,
+      &quot;z8-jlr-semis_20261228&quot;: &quot;464b06e85300616115e263c5ce2e3f47f228dd6f8fdd93c0e7a27caefa15b8f7&quot;,
+      &quot;z8-jlr-separate_20261228&quot;: &quot;d01e2cd4aca302190921718bf025ba5f70c201932ed72929fd14d13113b04475&quot;,
+      &quot;z8-jlr-states_20261228&quot;: &quot;75cc6fea4c476b850acc50e098a7c1969d48ced703379ee0278105dd5305948a&quot;,
+      &quot;z8-jlr-strict-r1_20261228&quot;: &quot;7bde9e76eb8e96c134c44145883c3b9e11f3b89f97c0ca8ca68009d7eb2c03cd&quot;,
+      &quot;z8-jlr-trend_20261228&quot;: &quot;750cce04a84dfc2109d8733326e748f2ac92b193f300bc497545095cb34cbfc3&quot;,
+      &quot;z8-jlr-withdraw-jpl37_20261228&quot;: &quot;de8292b13f0f4c2b9f45345d45f0b2f8601ad6b04396a861390ddfb6d86110f0&quot;,
+      &quot;z8-jlr-withdraw-jyp06_20261228&quot;: &quot;c39138f0d62669bd7f68b5a8491f4d993933ed483559192e8c86109031337281&quot;,
+      &quot;z8-jls-check-jls06_20261228&quot;: &quot;7fd3ebebde86787209d27d94d43803b67b185a502ce21439c155b84ac5990482&quot;,
+      &quot;z8-jls-check-jls21_20261228&quot;: &quot;3144773219e4ff1d783d2adbf6b987a98793b639bc5d633742eac614625c487e&quot;,
+      &quot;z8-jls-check-jls33-r1_20261228&quot;: &quot;82af8d54be6be286d7fa9a4a8b7e2675acd10cd8b22f7ea895e6a58c689c6271&quot;,
+      &quot;z8-jls-check-jls40_20261228&quot;: &quot;2f2c8880fe06740e9c23638bae38b56a6ee2b707373eb197f4047f91552c94c3&quot;,
+      &quot;z8-jls-check-jls41_20261228&quot;: &quot;80805ff57d2911729ab40a5a248c5d2bb07f82644b97ddc46a592ed929ad176a&quot;,
+      &quot;z8-jls-flow0_20261228&quot;: &quot;15adc172c2b95e3e33f6e09b91455e826879f7f3d9b557a5b90fcbf4aa3ef6fe&quot;,
+      &quot;z8-jls-flow1_20261228&quot;: &quot;fe075051577f769813c4480b218e7747398c0191aa1f57ff27e4c4c3d20d086c&quot;,
+      &quot;z8-jls-inputs_20261228&quot;: &quot;abb9305417f44b9aa7110df7f677a7303e91d7235e8e3c7c1e29fb852f5e71ed&quot;,
+      &quot;z8-jls-sim0_20261228&quot;: &quot;32ea4372f7fae2c45549955dc52380d47b9c74ef00f1a71d02ff48f333338a9d&quot;,
+      &quot;z8-jls-sim1_20261228&quot;: &quot;a000d1df0ed7111a858d7217b3e26650dbd315a32d79f7027b446d5dc22fbf67&quot;,
+      &quot;z8-jls-stage0_20261228&quot;: &quot;aca0bfa023c261dd3da890eceb64e33a3d8c8c75384d7d69a42b552eee4c8193&quot;,
+      &quot;z8-jls-stage1_20261228&quot;: &quot;6f987e932712c3834419b1bc5f919ea8760dbeabb50da904a68ec41c9acdf745&quot;,
+      &quot;z8-jls-withdraw-jls33_20261228&quot;: &quot;a343026759473939db88c8af829cad4a12b1320c1763913d1a25bf01894e343c&quot;,
+      &quot;z8-jls-withdraw-jls40_20261228&quot;: &quot;a79a4b5b1b1afdaebe52d1348df66ed67ff6806093c6e4d9272bc06ef9977135&quot;,
+      &quot;z8-jls-withdraw-jls41_20261228&quot;: &quot;8d2cef9e79e86ce930600400c39190d943cb407065e5259b61a229d9efed2a1e&quot;
+    },
+    &quot;sv&quot;: &quot;2d241b899b22f9eedb255ec182c58119444475a09d86e1be446f1bc4a8af4bd8&quot;
+  },
+  &quot;execution&quot;: &quot;日线共同收盘，UTC20加密截止，北京08首挂，分钟只结算。V7沿用保护时钟与资金系数，用各自主仓净值和名义重建。固定75,000，日历回撤，复合净收益指数。加密原上游资金与防守乘数固定。第三仓次开代理，旧仓未平不释放。历史已见，无前瞻。&quot;,
+  &quot;parameters&quot;: {
+    &quot;details&quot;: {
+      &quot;clock&quot;: &quot;沿袭原始对照的单移、旧仓阻塞、核心减仓半量、第三仓半量、去布油、94期原生起账。匹配用实际平均总名义较高一侧缩减双核申请，1.075起每次按差额修正，至多四次偏差0.1个百分点。匹配分段另用无息现金比例归因。&quot;,
+      &quot;counts&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;match&quot;: true,
+      &quot;tests&quot;: [
+        &quot;single&quot;,
+        &quot;stuck&quot;,
+        &quot;half&quot;,
+        &quot;half3&quot;,
+        &quot;exOil&quot;,
+        &quot;native&quot;
+      ]
+    },
+    &quot;events&quot;: [
+      [
+        0,
+        265
+      ],
+      [
+        265,
+        328
+      ],
+      [
+        328,
+        412
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        514,
+        577
+      ],
+      [
+        577,
+        658
+      ],
+      [
+        658,
+        779
+      ],
+      [
+        779,
+        900
+      ],
+      [
+        900,
+        966
+      ],
+      [
+        966,
+        1040
+      ],
+      [
+        1040,
+        1129
+      ],
+      [
+        1129,
+        1192
+      ],
+      [
+        1192,
+        1300
+      ]
+    ],
+    &quot;models&quot;: {
+      &quot;JLS64&quot;: {
+        &quot;depth&quot;: 0.25,
+        &quot;h&quot;: 12,
+        &quot;lo&quot;: 0.6,
+        &quot;phase&quot;: -1,
+        &quot;power&quot;: 1.0,
+        &quot;scope&quot;: &quot;CVT&quot;,
+        &quot;signal&quot;: &quot;pool&quot;,
+        &quot;vote&quot;: true
+      }
+    },
+    &quot;rules&quot;: {
+      &quot;benchmark&quot;: &quot;JLR96 为研究母版，另与正式只读 JYP06 和 JPL37 对比。不修改登记或交易。复用统一账本、原351投票、三分账V7、原195第三仓和压力保护，删改项单列。&quot;,
+      &quot;clock&quot;: &quot;2021-10-06 到 2026-12-10 共1300期，分界2025-09-05，982/318。固定75000 U，逐期净收益复合成指数。原交易日历和UTC20加密日线与纽约收盘均完成后决策，既有08时流程与第三仓次开。分钟仅估成交。主压10/30基点及原资金费、调拨、交易与占用成本。原生94期另起账。全部已见历史，独立前瞻零。&quot;,
+      &quot;robust&quot;: &quot;不减z2-robustness@1.0.0。6/8块PBO≤20%，DSR≥95%，126/252正反向Calmar胜率均≥60%，最大正段≤30%，前三≤60%，邻域≥70%，撤最佳、整体延迟一期、等实际敞口均须双成本占优。504期后每126期隔离一期滚动。单移、阻塞、核心和第三仓半量、去油及原生。全族含失败路径和旧版，匹配另列，历史不记前瞻。&quot;,
+      &quot;score&quot;: &quot;以双成本中较低的共同收盘Calmar作为唯一排名指标，不放宽z2-robustness@1.0.0。上限20组32项。两档分别要求Calmar严格提高、年化不降、日历最大回撤不增。另列20%次数、深度天数和原DEEP净贡献，不让分项替代主指标。&quot;
+    },
+    &quot;windows&quot;: [
+      [
+        &quot;all&quot;,
+        0,
+        1300
+      ],
+      [
+        &quot;pre&quot;,
+        0,
+        982
+      ],
+      [
+        &quot;post&quot;,
+        982,
+        1300
+      ]
+    ]
+  },
+  &quot;scoring&quot;: &quot;以双成本中较低的共同收盘Calmar作为唯一排名指标，不放宽z2-robustness@1.0.0。上限20组32项。两档分别要求Calmar严格提高、年化不降、日历最大回撤不增。另列20%次数、深度天数和原DEEP净贡献，不让分项替代主指标。&quot;,
+  &quot;strategy_id&quot;: &quot;Z8.JLF-JLS64-check&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;JLR96&quot;: &quot;Z8.JLR96@0.1.0&quot;,
+    &quot;JLS64&quot;: &quot;Z8.JLS64@0.1.0&quot;,
+    &quot;JPL37&quot;: &quot;Z8.JPL37@0.1.0&quot;,
+    &quot;JYP06&quot;: &quot;Z8.JYP06@0.1.0&quot;
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>c969c5e0c5a9b486ddc3ed59d6c07750dba8ff764f40a3dddf781d9355218341</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;Z8.JLF-JLS64-check&quot;
+}</pre></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z8-jlf-test-jls64_20261228/protocol.json">protocol.json</a></td><td><code>2f19a5b91c6a71714efeef5477c5b8deb54f9fddc46db8af504d518b3638f214</code></td></tr><tr><td><a href="../../research/z8-jlf-test-jls64_20261228/results.json">results.json</a></td><td><code>d98c4e107f0b461da64ed5245789f833c29a18aa4d263210e7ee6a6a035416c8</code></td></tr></tbody></table></div></section></main></body></html>

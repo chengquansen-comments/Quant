@@ -1,0 +1,11 @@
+﻿key,cost,case,file
+JLS61-S0,main,normal,normal-main-JLS61-S0.npz
+JLS61-S0,stress,normal,normal-stress-JLS61-S0.npz
+JLS61-S1,main,normal,normal-main-JLS61-S1.npz
+JLS61-S1,stress,normal,normal-stress-JLS61-S1.npz
+JLS61-S2,main,normal,normal-main-JLS61-S2.npz
+JLS61-S2,stress,normal,normal-stress-JLS61-S2.npz
+JLS61-S3,main,normal,normal-main-JLS61-S3.npz
+JLS61-S3,stress,normal,normal-stress-JLS61-S3.npz
+JLS61-S4,main,normal,normal-main-JLS61-S4.npz
+JLS61-S4,stress,normal,normal-stress-JLS61-S4.npz

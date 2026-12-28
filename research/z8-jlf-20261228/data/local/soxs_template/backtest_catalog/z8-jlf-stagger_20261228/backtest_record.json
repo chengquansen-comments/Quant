@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlf-stagger_20261228",
+  "title": "z8-jlf-stagger_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "edcf5af2a8c0b49553b8ba5b83dd96c254be348e7d1f38ae5d7934658aef26a5",
+  "method_sources": {
+    "协议 · protocol.json": "3ac8f0ee65c833a71a3f3981e4778636c49b001235fd2c5cbe7df8de0c02df49",
+    "结果内记录 · results.json": "dea819676582bf4c1a956c92d1a59b3ea2d9be40e97cf374fb90a0b16b446779"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3ac8f0ee65c833a71a3f3981e4778636c49b001235fd2c5cbe7df8de0c02df49"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3ac8f0ee65c833a71a3f3981e4778636c49b001235fd2c5cbe7df8de0c02df49",
+    "results.json": "6448842862c5220e92625589584a1cb5b0e1f9ad546d79bff0648894ba083e9e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

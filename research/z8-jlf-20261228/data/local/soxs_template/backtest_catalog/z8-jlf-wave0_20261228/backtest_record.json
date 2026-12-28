@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlf-wave0_20261228",
+  "title": "z8-jlf-wave0_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "9a968cf78125768b012d8dcde0e3a4ec28fd9f9676621ef986f723624f2873c7",
+  "method_sources": {
+    "协议 · protocol.json": "f4e274730d73da8a66d0ea9c1fd6889064caea8204bc0b205896cd4a733dc5ad",
+    "结果内记录 · results.json": "1787e3fd887b2983a0cfa2085cb027d893a4798d8fa9a9a33b18b55de15c2e9c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "f4e274730d73da8a66d0ea9c1fd6889064caea8204bc0b205896cd4a733dc5ad"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "f4e274730d73da8a66d0ea9c1fd6889064caea8204bc0b205896cd4a733dc5ad",
+    "results.json": "b8ef6b24e5bfc8d26e681399c9aadd3768d06452adaa535e073418d6d61a4b44"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

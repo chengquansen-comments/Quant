@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlf-report_20261228",
+  "title": "JLR96　存量风险、势能衰减与利润保护",
+  "status": "有结构化结果",
+  "methodology_sha256": "1f952e2abdcb4d25fcb2395a21c925bbce20aca1bcba9aeed2ce85f9d5bc2f9f",
+  "method_sources": {
+    "协议 · protocol.json": "59b75eca515e4305c5049cb03714909b079128ed3762013c5531bc7cae215112",
+    "结果内记录 · results.json": "df4e37eaaf9eba316c1a84d6b8a20e4eeea56b19d12978357c9b7fbd441b715b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "59b75eca515e4305c5049cb03714909b079128ed3762013c5531bc7cae215112"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "59b75eca515e4305c5049cb03714909b079128ed3762013c5531bc7cae215112",
+    "report.md": "c42c4e3e58927a682f47d3a0a95e62d499e192a58da1d408bdc70f8082c294a9",
+    "results.json": "9e9ac3ac5b66bcb3b9f4a1772c3ee85a6fdb2765365c1c708ce0f09065f3f8e7",
+    "state.json": "7a8a7d5b6d6d39a6f5c4dabe0716b9710184f8e1a0831cb0a5d733ea1146ed05"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

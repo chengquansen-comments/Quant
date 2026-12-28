@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlf-ages-r1_20261228",
+  "title": "z8-jlf-ages-r1_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "c174ecd0f81dd7783fc525afabc476f9bbd5714533e4d58df03a72d8302b8cc2",
+  "method_sources": {
+    "协议 · protocol.json": "d9c270105d9915c6f735e2073625c4adbc785ec21910197701ccfb4f4d0bcabc",
+    "结果内记录 · results.json": "daa83e922666bbcb41e8409fd7fd486e6840fbcbb72a8a3344a7c1bd188036db"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d9c270105d9915c6f735e2073625c4adbc785ec21910197701ccfb4f4d0bcabc"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d9c270105d9915c6f735e2073625c4adbc785ec21910197701ccfb4f4d0bcabc",
+    "results.json": "7ca971bfeb8e3a37f969a3cac42707693346dd87da6d29b2be7a023b000b7a7e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

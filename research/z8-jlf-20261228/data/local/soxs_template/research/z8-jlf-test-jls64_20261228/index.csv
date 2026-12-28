@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLS64,main,single,single-main-JLS64.npz
+JLS64,stress,single,single-stress-JLS64.npz
+JLS64,main,stuck,stuck-main-JLS64.npz
+JLS64,stress,stuck,stuck-stress-JLS64.npz
+JLS64,main,half,half-main-JLS64.npz
+JLS64,stress,half,half-stress-JLS64.npz
+JLS64,main,half3,half3-main-JLS64.npz
+JLS64,stress,half3,half3-stress-JLS64.npz
+JLS64,main,exOil,exOil-main-JLS64.npz
+JLS64,stress,exOil,exOil-stress-JLS64.npz
+JLS64,main,native,native-main-JLS64.npz
+JLS64,stress,native,native-stress-JLS64.npz
