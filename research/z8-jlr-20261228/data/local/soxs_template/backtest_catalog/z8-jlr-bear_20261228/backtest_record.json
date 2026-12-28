@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-bear_20261228",
+  "title": "z8-jlr-bear_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "177d444638a7152c8156db736e6d1ea6e115796ea50c7fb64a0b0bd2de44ab38",
+  "method_sources": {
+    "协议 · protocol.json": "cb91806807513edd0696fc5184c5367678222fb709b5ea97204e641c33bd6b41",
+    "结果内记录 · results.json": "0f8ec22d392de1b0f8b52e994e446cefc4e315e128dcb5603482c91c3180b4fd"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "cb91806807513edd0696fc5184c5367678222fb709b5ea97204e641c33bd6b41"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "cb91806807513edd0696fc5184c5367678222fb709b5ea97204e641c33bd6b41",
+    "results.json": "74d14583f0701811ef1d5fcaf6c93c9c9223e4d073f1c4de452980db63d67240"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

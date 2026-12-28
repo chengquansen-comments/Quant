@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-report_20261228",
+  "title": "JPL37 重构 ｜ 20 组、32 项的代价",
+  "status": "有结构化结果",
+  "methodology_sha256": "91a8415c46512855c02e8dd8e900aa3afd7bf6d71641031f7079cce3a67d9296",
+  "method_sources": {
+    "协议 · protocol.json": "0adc4be4f0630d81c8ba2b3a6c54ca319f898dad1a5f91014e75f163525e44a1",
+    "结果内记录 · results.json": "1462fa4b9119325c44e8d99fb991a8c3290f4ce6f1fbdb5cf6f38c33f66fb6f4"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0adc4be4f0630d81c8ba2b3a6c54ca319f898dad1a5f91014e75f163525e44a1"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0adc4be4f0630d81c8ba2b3a6c54ca319f898dad1a5f91014e75f163525e44a1",
+    "report.md": "f0b2cda9960198e74fcd0b47dc817b42c7e0f9f1d121c1aba48b2102456858e9",
+    "results.json": "cb54c50288aa2100a9807d8f182766492a40d0330ac14fb56716a99403b006f3",
+    "state.json": "6a596ac1d9047c750be4ed808d0b638ce2c60c2e88a711c04841318abc46926c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

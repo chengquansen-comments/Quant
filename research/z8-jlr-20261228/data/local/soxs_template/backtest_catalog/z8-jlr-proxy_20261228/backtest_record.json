@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-proxy_20261228",
+  "title": "z8-jlr-proxy_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "def69cfecad2de7369099882c859abbae97824c7b02759f9dc53b99cee6976d2",
+  "method_sources": {
+    "协议 · protocol.json": "be5615b4c5758cb5d6959e3972b27204c9fb6bbab54326860b087a9ce0845289",
+    "结果内记录 · results.json": "a72600e3fac1eea814eb474fc018bd453c9a90bff35bbf11a096478da6d3fc96"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "be5615b4c5758cb5d6959e3972b27204c9fb6bbab54326860b087a9ce0845289"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "be5615b4c5758cb5d6959e3972b27204c9fb6bbab54326860b087a9ce0845289",
+    "results.json": "a9b6c9c4f4a1ca57c0477599337ce8967d32268c6384d4b8b38596ca1ff9eb79"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

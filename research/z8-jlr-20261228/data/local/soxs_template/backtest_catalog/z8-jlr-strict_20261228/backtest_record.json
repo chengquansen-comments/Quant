@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-strict_20261228",
+  "title": "z8-jlr-strict_20261228",
+  "status": "原档记录失败",
+  "methodology_sha256": "366a3a32e3551e8f6a96291f70f0c6ce91462dd0e8658c46a2c62a435a9c6246",
+  "method_sources": {
+    "协议 · protocol.json": "bce56dbc12c882ab403131b697f55ac4a68e3db9a297e858ff62caca2af03ef0"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "bce56dbc12c882ab403131b697f55ac4a68e3db9a297e858ff62caca2af03ef0"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "4f22b044dd62d293dc025cd52248ed1d68674210bfa142aa771507de94b87048",
+    "protocol.json": "bce56dbc12c882ab403131b697f55ac4a68e3db9a297e858ff62caca2af03ef0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

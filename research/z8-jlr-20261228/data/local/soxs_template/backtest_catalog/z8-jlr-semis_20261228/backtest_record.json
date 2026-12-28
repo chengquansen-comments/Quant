@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-semis_20261228",
+  "title": "z8-jlr-semis_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "03bb93dabc227979f45bb310e827b919552d61d7806326a73cb56bbc2f44cf58",
+  "method_sources": {
+    "协议 · protocol.json": "7bec50aad38d5fcc05ed95556b8f45bee9782083fa12db6f284118aef684ade7",
+    "结果内记录 · results.json": "71bae5609cfecc32d47f357870f147a4e098332432aa4a011dab29d44e90d948"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "7bec50aad38d5fcc05ed95556b8f45bee9782083fa12db6f284118aef684ade7"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "7bec50aad38d5fcc05ed95556b8f45bee9782083fa12db6f284118aef684ade7",
+    "results.json": "464b06e85300616115e263c5ce2e3f47f228dd6f8fdd93c0e7a27caefa15b8f7"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-trend_20261228",
+  "title": "z8-jlr-trend_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "dc607a4a0be7e483a266e247c11818fc99cc503bb6a5ca4e19c023b87fd0bee4",
+  "method_sources": {
+    "协议 · protocol.json": "31ed3412ff9bbcd7b9fafe844a8a11e39e4fd4f8ce16d28076d051ea0e3d755f",
+    "结果内记录 · results.json": "e28ecd6793843b5e91b5afbe726f67c7a9ce169456f1d873709fa21dd0455198"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "31ed3412ff9bbcd7b9fafe844a8a11e39e4fd4f8ce16d28076d051ea0e3d755f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "31ed3412ff9bbcd7b9fafe844a8a11e39e4fd4f8ce16d28076d051ea0e3d755f",
+    "results.json": "750cce04a84dfc2109d8733326e748f2ac92b193f300bc497545095cb34cbfc3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

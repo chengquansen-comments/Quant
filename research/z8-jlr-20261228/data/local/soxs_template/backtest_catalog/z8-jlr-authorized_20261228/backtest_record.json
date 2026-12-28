@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-authorized_20261228",
+  "title": "z8-jlr-authorized_20261228",
+  "status": "原档记录失败",
+  "methodology_sha256": "03f612e08afd56bcdfbee0143470d5ffef955c592c856a597a99fe2b374f482a",
+  "method_sources": {
+    "协议 · protocol.json": "53803081e55d010e617e115627d068cc7d2de9e6a19d12228f4c25f3ff928ac5"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "53803081e55d010e617e115627d068cc7d2de9e6a19d12228f4c25f3ff928ac5"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "4f22b044dd62d293dc025cd52248ed1d68674210bfa142aa771507de94b87048",
+    "protocol.json": "53803081e55d010e617e115627d068cc7d2de9e6a19d12228f4c25f3ff928ac5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

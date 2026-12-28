@@ -1,0 +1,13 @@
+﻿key,cost,file,missing,multiple
+guarded,main,main-guarded.npz,0,326.69208639251025
+unchanged,main,main-unchanged.npz,0,273.6659716395625
+macro,main,main-macro.npz,0,322.15506487370334
+firm,main,main-firm.npz,0,350.53491911920344
+defend,main,main-defend.npz,1,278.9313284889006
+retake,main,main-retake.npz,0,326.69208639251025
+guarded,stress,stress-guarded.npz,0,257.80993831594793
+unchanged,stress,stress-unchanged.npz,0,223.45974657367714
+macro,stress,stress-macro.npz,0,254.6129593291524
+firm,stress,stress-firm.npz,0,270.53778521583695
+defend,stress,stress-defend.npz,1,219.90343658617556
+retake,stress,stress-retake.npz,0,257.80993831594793

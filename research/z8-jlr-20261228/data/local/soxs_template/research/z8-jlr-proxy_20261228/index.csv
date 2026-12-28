@@ -1,0 +1,11 @@
+﻿key,cost,file,missing,multiple
+proxy,main,main-proxy.npz,1,193.19191689780416
+lower,main,main-lower.npz,1,194.31669004801864
+deeper,main,main-deeper.npz,1,197.76112343682402
+stay,main,main-stay.npz,1,197.57968590361523
+light,main,main-light.npz,1,240.06947960451973
+proxy,stress,stress-proxy.npz,1,155.64992946912136
+lower,stress,stress-lower.npz,1,156.37125956592513
+deeper,stress,stress-deeper.npz,1,161.51887477411128
+stay,stress,stress-stay.npz,1,161.4427635886826
+light,stress,stress-light.npz,1,187.73078764938253

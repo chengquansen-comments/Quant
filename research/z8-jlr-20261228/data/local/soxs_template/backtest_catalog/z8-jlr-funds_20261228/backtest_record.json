@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-funds_20261228",
+  "title": "z8-jlr-funds_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "39a12f37a0e8ee0ac08eb9850b389a21fcd123090cf01f77ab99ddaaac6724f9",
+  "method_sources": {
+    "协议 · protocol.json": "eb3bc7104835d64b9b12a926a2f39bc90233a98221bf4ff99c33616fdc1c3e56",
+    "结果内记录 · results.json": "06c0105a2589ab4f5c8b95923c35af3a1b4b49f4a13461615d987b8c0eedbf89"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "eb3bc7104835d64b9b12a926a2f39bc90233a98221bf4ff99c33616fdc1c3e56"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "eb3bc7104835d64b9b12a926a2f39bc90233a98221bf4ff99c33616fdc1c3e56",
+    "results.json": "321ae87b7162b7d9a150db67f08e090bb47c61f006deeaab0fa5e8fce6b6393d"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

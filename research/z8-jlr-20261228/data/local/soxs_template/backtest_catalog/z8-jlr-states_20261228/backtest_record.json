@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-states_20261228",
+  "title": "z8-jlr-states_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "9b4e19cd62533c993add4c7838acd60aa0814241d205bf1f68e15823718227af",
+  "method_sources": {
+    "协议 · protocol.json": "0b3da8bb18eaf72a0e2ffa36dd91f638b62eea2f60996ff16a0bc4c9c0ef34e4",
+    "结果内记录 · results.json": "0100d34740ebcbbb62daef0534bed904bf3629b5603fbff67c2c427fb5919eaf"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "0b3da8bb18eaf72a0e2ffa36dd91f638b62eea2f60996ff16a0bc4c9c0ef34e4"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "0b3da8bb18eaf72a0e2ffa36dd91f638b62eea2f60996ff16a0bc4c9c0ef34e4",
+    "results.json": "75cc6fea4c476b850acc50e098a7c1969d48ced703379ee0278105dd5305948a"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

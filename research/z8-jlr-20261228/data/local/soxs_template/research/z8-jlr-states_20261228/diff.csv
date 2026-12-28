@@ -1,0 +1,13 @@
+﻿key,cost,pre,post,intervals
+two,main,3,0,3
+two,stress,3,0,3
+pin,main,23,8,11
+pin,stress,23,8,11
+nobtc,main,10,0,6
+nobtc,stress,10,0,6
+weak,main,14,0,12
+weak,stress,14,0,12
+union,main,127,15,26
+union,stress,128,15,26
+short,main,24,0,9
+short,stress,24,0,9

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-authorized-r1_20261228",
+  "title": "z8-jlr-authorized-r1_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "7b5e3125186552ccdd8bee3d010c8f171cfd55ac6bfd480a8a252f29e527e015",
+  "method_sources": {
+    "协议 · protocol.json": "ffa2466bccca4a41a8b5f958a4041b66a83c48aea3edc9baef385a55aa7ee4d7",
+    "结果内记录 · results.json": "3927bc1831187c5170991762d8b396481b6586d980a344d7da96fa3e40b8a2d3"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "ffa2466bccca4a41a8b5f958a4041b66a83c48aea3edc9baef385a55aa7ee4d7"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "ffa2466bccca4a41a8b5f958a4041b66a83c48aea3edc9baef385a55aa7ee4d7",
+    "results.json": "07b40d9cb0493a691325e05d10875967c257a148eeb890f8467951657ff9ea6b"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

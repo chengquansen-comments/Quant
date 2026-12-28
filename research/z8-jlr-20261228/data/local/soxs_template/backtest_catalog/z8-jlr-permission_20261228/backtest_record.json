@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlr-permission_20261228",
+  "title": "z8-jlr-permission_20261228",
+  "status": "原档记录失败",
+  "methodology_sha256": "6ffaca777270663955efd733c6c1781dc2f7d307ea653f45b408f4ce22e82a09",
+  "method_sources": {
+    "协议 · protocol.json": "3e49334bb80edb852e1c53c73f8250187701603200f4806bbf3cf26a857a1982"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3e49334bb80edb852e1c53c73f8250187701603200f4806bbf3cf26a857a1982"
+  },
+  "artifacts_sha256": {
+    "failed_run.json": "dba04d706005bac034be81e8cadb8e84ed6adc98ea1d8380363177e1afff5111",
+    "protocol.json": "3e49334bb80edb852e1c53c73f8250187701603200f4806bbf3cf26a857a1982"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
