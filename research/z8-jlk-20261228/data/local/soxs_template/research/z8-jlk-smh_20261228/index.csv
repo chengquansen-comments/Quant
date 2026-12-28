@@ -1,0 +1,15 @@
+﻿key,cost,file
+guarded,main,main-guarded.npz
+guarded,stress,stress-guarded.npz
+floor,main,main-floor.npz
+floor,stress,stress-floor.npz
+bridge,main,main-bridge.npz
+bridge,stress,stress-bridge.npz
+fast,main,main-fast.npz
+fast,stress,stress-fast.npz
+twoStep,main,main-twoStep.npz
+twoStep,stress,stress-twoStep.npz
+fourStep,main,main-fourStep.npz
+fourStep,stress,stress-fourStep.npz
+slow,main,main-slow.npz
+slow,stress,stress-slow.npz

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlk-reconcile_20261228",
+  "title": "z8-jlk-reconcile_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "50f5cea1a7cf789e5263bbfd7c1c95bccd7a523ad35f9698a76f45fcc3acb5f3",
+  "method_sources": {
+    "协议 · protocol.json": "818bd0c86fce2e86867e6caf20ed189e7dfedf7856f7d4c31a8d9bd58653a48a",
+    "结果内记录 · results.json": "f4b6b3c6d70fa8d8affbec3917ddc546464f031b99ecb842a62d38f8d0fe8c21"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "818bd0c86fce2e86867e6caf20ed189e7dfedf7856f7d4c31a8d9bd58653a48a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "818bd0c86fce2e86867e6caf20ed189e7dfedf7856f7d4c31a8d9bd58653a48a",
+    "results.json": "26bdb33283c8ca98df797466732d83a5400f3ecc7cb50ad16f503e71cfe3e13c"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

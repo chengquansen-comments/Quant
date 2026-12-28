@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"main-merge.npz":"713ac033748f415a67d2f4f48c785b81db3a76559102b70273857b5162108e70","stress-merge.npz":"c2891d1aceeb044f40de99ef206c58cb68c9898c53712ca46e647f26d4a498ec"},"audit_code":null,"protocol_sha256":"dd25074832bc7cab0962145de6f5c7ab87f6ebcf8aaba0d95faa44a2711c2fc4","results":{"orders":false},"strategy_id":"Z8.JLK-merge","strategy_version":"0.1.0"}

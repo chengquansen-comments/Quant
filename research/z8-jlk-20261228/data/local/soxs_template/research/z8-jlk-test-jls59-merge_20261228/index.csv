@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLS59-Merge,main,single,single-main-JLS59-Merge.npz
+JLS59-Merge,stress,single,single-stress-JLS59-Merge.npz
+JLS59-Merge,main,stuck,stuck-main-JLS59-Merge.npz
+JLS59-Merge,stress,stuck,stuck-stress-JLS59-Merge.npz
+JLS59-Merge,main,half,half-main-JLS59-Merge.npz
+JLS59-Merge,stress,half,half-stress-JLS59-Merge.npz
+JLS59-Merge,main,half3,half3-main-JLS59-Merge.npz
+JLS59-Merge,stress,half3,half3-stress-JLS59-Merge.npz
+JLS59-Merge,main,exOil,exOil-main-JLS59-Merge.npz
+JLS59-Merge,stress,exOil,exOil-stress-JLS59-Merge.npz
+JLS59-Merge,main,native,native-main-JLS59-Merge.npz
+JLS59-Merge,stress,native,native-stress-JLS59-Merge.npz

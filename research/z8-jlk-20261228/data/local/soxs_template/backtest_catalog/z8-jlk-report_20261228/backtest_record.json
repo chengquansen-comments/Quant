@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlk-report_20261228",
+  "title": "精简加仓状态机　JLS57 至 JLS60",
+  "status": "有结构化结果",
+  "methodology_sha256": "453b8b7f8da2c3792208c592c2d1e595d53d7dcdae8be8a8578356da697f9a49",
+  "method_sources": {
+    "协议 · protocol.json": "9eefaded136d943871b8ed2cfb842adcff812b241383ec4a9a153c8b1155de00",
+    "结果内记录 · results.json": "d12e18ec52dcb0a54f89d61ce57e535a4a53ae77cbc569efddbee8b69450ead2"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "9eefaded136d943871b8ed2cfb842adcff812b241383ec4a9a153c8b1155de00"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "9eefaded136d943871b8ed2cfb842adcff812b241383ec4a9a153c8b1155de00",
+    "report.md": "bafb5ed69815a51cbad2118dedf8e9bbbedad562a3fa7727d408177a6e0d759e",
+    "results.json": "b31f7d7e2c8672799e16dab566f332da4da9e4d3b792d685d642b18fe529233d",
+    "state.json": "34d7d1367f6df62beeada456afa7aec9322116d53b11b5b6686b02f71a9f4fe5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
