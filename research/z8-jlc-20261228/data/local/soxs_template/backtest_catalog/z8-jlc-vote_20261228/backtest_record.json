@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlc-vote_20261228",
+  "title": "z8-jlc-vote_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "ec4fb64b44b8ea96cf2d890201438e2f005308500928a1626a584c421344f840",
+  "method_sources": {
+    "协议 · protocol.json": "3986d2400fa9c3e62641659ad627ddf9e8d837678e3d3f742c21fc92311ad90c",
+    "结果内记录 · results.json": "a118514dafa95907f1c927d281ba46ca49010a29393143c45c3aa34a1b468401"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3986d2400fa9c3e62641659ad627ddf9e8d837678e3d3f742c21fc92311ad90c"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3986d2400fa9c3e62641659ad627ddf9e8d837678e3d3f742c21fc92311ad90c",
+    "results.json": "f748ed2ba9120591d3a354ef29fdbdc4ea49a705ff596bf453c57fb22e2d3d46"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

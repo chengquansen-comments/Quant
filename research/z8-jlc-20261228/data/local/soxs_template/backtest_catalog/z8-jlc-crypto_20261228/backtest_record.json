@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlc-crypto_20261228",
+  "title": "z8-jlc-crypto_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "64ff7890104c65ba0fac4f6f54a50c97364c77cd5b0821819507ec728282455c",
+  "method_sources": {
+    "协议 · protocol.json": "2eaf2aa4b149348e438ccfaac1b54866daaa74cf9593dd112e38306854ea4829",
+    "结果内记录 · results.json": "ee6246dd2faafe7444664ad5343fe3d3006782702a6e71f196588ac2933e6116"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2eaf2aa4b149348e438ccfaac1b54866daaa74cf9593dd112e38306854ea4829"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2eaf2aa4b149348e438ccfaac1b54866daaa74cf9593dd112e38306854ea4829",
+    "results.json": "74b3c04695cab33bbfe66c1c2ae79b474ad169ec416a3b1536cea95e00fb77e0"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

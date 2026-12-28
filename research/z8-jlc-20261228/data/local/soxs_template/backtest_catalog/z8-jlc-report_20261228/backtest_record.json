@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlc-report_20261228",
+  "title": "JLR96 精简复核　JLC01 至 JLC55",
+  "status": "有结构化结果",
+  "methodology_sha256": "77d8bc2848d114c1e8cb0299cc0f72648aeb89a64de7861c7ae0ff4b0df3a223",
+  "method_sources": {
+    "协议 · protocol.json": "c32362507758afee83ba07c73c4f3c8557c4eb7d79976efa5585494176229f06",
+    "结果内记录 · results.json": "9f8164fa1e6251e0112360caaad66df42de5b1013c58f99e748a595b5557ea2d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "c32362507758afee83ba07c73c4f3c8557c4eb7d79976efa5585494176229f06"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "c32362507758afee83ba07c73c4f3c8557c4eb7d79976efa5585494176229f06",
+    "report.md": "8051354ca735431acbcfc039987a12ddc12865e3c15e0cfff10e328fca3edb98",
+    "results.json": "7c0fe96d265f5e9cd1c96c66862a0d0a9c57bc020eb82203ccf48625e2f010dd",
+    "state.json": "f01e8957d45e7be74098e2fb2ede5e5f555bf4f45e04f34762fcf02550dd5571"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

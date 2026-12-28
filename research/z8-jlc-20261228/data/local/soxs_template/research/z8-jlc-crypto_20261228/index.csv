@@ -1,0 +1,15 @@
+﻿key,cost,daily,changed,pre,post,on,onRuns,off,offRuns
+exact,main,2273,0,0,0,0,0,1300,1
+exact,stress,2273,0,0,0,0,0,1300,1
+timer,main,2273,146,3,0,3,2,1297,3
+timer,stress,2273,146,3,0,3,2,1297,3
+simple,main,2273,146,3,0,3,2,1297,3
+simple,stress,2273,146,3,0,3,2,1297,3
+event,main,2273,0,0,0,0,0,1300,1
+event,stress,2273,0,0,0,0,0,1300,1
+now,main,2273,77,27,4,31,30,1269,31
+now,stress,2273,77,27,4,31,30,1269,31
+single,main,2273,125,24,0,24,8,1276,9
+single,stress,2273,125,24,0,24,8,1276,9
+common,main,2273,36,3,0,3,2,1297,3
+common,stress,2273,36,3,0,3,2,1297,3

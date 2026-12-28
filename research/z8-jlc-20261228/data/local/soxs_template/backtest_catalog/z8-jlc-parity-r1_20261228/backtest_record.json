@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jlc-parity-r1_20261228",
+  "title": "z8-jlc-parity-r1_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "90142f1877e9e75d8dd53d36f662ccf127a35606d3f53e7c3eb6755812ebdc69",
+  "method_sources": {
+    "协议 · protocol.json": "dd131390cdb222f1d0fd80ec97a62184093881917ac699ed3a69650a83f13208",
+    "结果内记录 · results.json": "4be029f65ef0ec3b22d63a0109c17b30337b2a72ddcb33e3a2a3cc4da88f673b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "dd131390cdb222f1d0fd80ec97a62184093881917ac699ed3a69650a83f13208"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "dd131390cdb222f1d0fd80ec97a62184093881917ac699ed3a69650a83f13208",
+    "results.json": "1e34485cf1ebe2770d3a6e90708c95f98ce81d4a03f3fdaec2897b6ea0d330e8"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

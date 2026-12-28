@@ -1,0 +1,15 @@
+﻿case,cost,periods,fields,identical,targetMax,navMax,limitMax
+normal,main,1300,20,20,0.0,0.0,0.0
+normal,stress,1300,20,20,0.0,0.0,0.0
+single,main,1300,20,20,0.0,0.0,0.0
+single,stress,1300,20,20,0.0,0.0,0.0
+stuck,main,1300,20,20,0.0,0.0,0.0
+stuck,stress,1300,20,20,0.0,0.0,0.0
+half,main,1300,20,20,0.0,0.0,0.0
+half,stress,1300,20,20,0.0,0.0,0.0
+half3,main,1300,20,20,0.0,0.0,0.0
+half3,stress,1300,20,20,0.0,0.0,0.0
+exOil,main,1300,20,20,0.0,0.0,0.0
+exOil,stress,1300,20,20,0.0,0.0,0.0
+native,main,94,7,7,0.0,0.0,0.0
+native,stress,94,7,7,0.0,0.0,0.0
