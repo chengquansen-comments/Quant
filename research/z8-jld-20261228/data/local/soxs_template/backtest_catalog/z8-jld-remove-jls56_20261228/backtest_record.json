@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jld-remove-jls56_20261228",
+  "title": "z8-jld-remove-jls56_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "d6659b39f594d05a5a715b4847128e6c481251e5ff957919de8be1501729c459",
+  "method_sources": {
+    "协议 · protocol.json": "45734054620f3e42644bf1a516662cb5bdc7ae9fc01045360ef7b52258ca3eb1",
+    "结果内记录 · results.json": "f065afb40e8c03f98a3de780704b41d4a6c25fe2f83a7787dceed45d1b05ab63"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "45734054620f3e42644bf1a516662cb5bdc7ae9fc01045360ef7b52258ca3eb1"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "45734054620f3e42644bf1a516662cb5bdc7ae9fc01045360ef7b52258ca3eb1",
+    "results.json": "e02425dc052f63e45ed47a854ecc0854e89566578dc13fa0e87bcb852e95a7a8"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

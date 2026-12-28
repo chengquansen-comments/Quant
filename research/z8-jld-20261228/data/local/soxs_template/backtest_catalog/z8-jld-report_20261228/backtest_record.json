@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jld-report_20261228",
+  "title": "JLS54 至 JLS56　回收资金与风险许可分开管理",
+  "status": "有结构化结果",
+  "methodology_sha256": "6641a80d45131ed63f798d659705fc5daea5a2502196647ae3c9e298d1b0d3e8",
+  "method_sources": {
+    "协议 · protocol.json": "2ca61e7e7b67d30ec79b90593d498c19250e65d0dfbf26b98dbfcfa14d38a31e",
+    "结果内记录 · results.json": "82c6db789728ddbb88456c9173c7378044db3e62ef09e912e64dffd1fce67c1d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2ca61e7e7b67d30ec79b90593d498c19250e65d0dfbf26b98dbfcfa14d38a31e"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2ca61e7e7b67d30ec79b90593d498c19250e65d0dfbf26b98dbfcfa14d38a31e",
+    "report.md": "71bf939e7ba52b185648d038117d0e04a98d9afeb5b1398dea26e7983b8cb225",
+    "results.json": "a492e34143921d2ae4adbed71f35052d237d41521c417ca4916fa98882691309",
+    "state.json": "28d805ddf8e991f44cc14cd70b8587115d4a646df9adab67ea7dc0d5b4abd3d3"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

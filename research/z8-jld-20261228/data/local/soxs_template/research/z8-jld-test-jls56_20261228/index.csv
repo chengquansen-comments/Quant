@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLS56,main,single,single-main-JLS56.npz
+JLS56,stress,single,single-stress-JLS56.npz
+JLS56,main,stuck,stuck-main-JLS56.npz
+JLS56,stress,stuck,stuck-stress-JLS56.npz
+JLS56,main,half,half-main-JLS56.npz
+JLS56,stress,half,half-stress-JLS56.npz
+JLS56,main,half3,half3-main-JLS56.npz
+JLS56,stress,half3,half3-stress-JLS56.npz
+JLS56,main,exOil,exOil-main-JLS56.npz
+JLS56,stress,exOil,exOil-stress-JLS56.npz
+JLS56,main,native,native-main-JLS56.npz
+JLS56,stress,native,native-stress-JLS56.npz

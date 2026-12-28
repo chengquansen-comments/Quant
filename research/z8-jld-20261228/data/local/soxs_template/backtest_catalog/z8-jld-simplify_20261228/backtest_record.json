@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jld-simplify_20261228",
+  "title": "z8-jld-simplify_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "d4ce6579f1bc7fca34587d706f21b49710ccdf65cf3ddb4be8bdcc7bb8be0ad1",
+  "method_sources": {
+    "协议 · protocol.json": "4fe9c1ae14a0a5b18c41c06081a76f047edab586f4bd8507791d86c04d03cc39",
+    "结果内记录 · results.json": "6aea4688a0a0b56165c9ce2c2d848c73c6006df0d8e58501ca6a63f9553b3e2c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "4fe9c1ae14a0a5b18c41c06081a76f047edab586f4bd8507791d86c04d03cc39"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "4fe9c1ae14a0a5b18c41c06081a76f047edab586f4bd8507791d86c04d03cc39",
+    "results.json": "9cf5a5147f15b6b7194ecf9190534c50e15f92c4179259d5d00558c79140a885"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

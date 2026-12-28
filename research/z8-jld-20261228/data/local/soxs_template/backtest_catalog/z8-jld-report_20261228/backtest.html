@@ -1,0 +1,2006 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLS54 至 JLS56　回收资金与风险许可分开管理</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>JLS54 至 JLS56　回收资金与风险许可分开管理</h1><div>z8-jld-report_20261228 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>6641a80d45131ed63f798d659705fc5daea5a2502196647ae3c9e298d1b0d3e8</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>2ca61e7e7b67d30ec79b90593d498c19250e65d0dfbf26b98dbfcfa14d38a31e</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z8.JLS33@0.1.0&quot;,
+  &quot;capital&quot;: 75000,
+  &quot;controls&quot;: {
+    &quot;JLR96&quot;: &quot;Z8.JLR96@0.1.0&quot;,
+    &quot;JLS33&quot;: &quot;Z8.JLS33@0.1.0&quot;,
+    &quot;JPL37&quot;: &quot;Z8.JPL37@0.1.0&quot;,
+    &quot;JYP06&quot;: &quot;Z8.JYP06@0.1.0&quot;
+  },
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;clock&quot;: &quot;3526e44744e35a4c3848ef792e45843bd3a941cd49291fb4cb46005fc93ea3b1&quot;,
+    &quot;linked&quot;: {
+      &quot;z8-jlr-authorized-r1_20261228&quot;: &quot;07b40d9cb0493a691325e05d10875967c257a148eeb890f8467951657ff9ea6b&quot;,
+      &quot;z8-jlr-separate_20261228&quot;: &quot;d01e2cd4aca302190921718bf025ba5f70c201932ed72929fd14d13113b04475&quot;,
+      &quot;z8-jlr-strict-r1_20261228&quot;: &quot;7bde9e76eb8e96c134c44145883c3b9e11f3b89f97c0ca8ca68009d7eb2c03cd&quot;
+    },
+    &quot;links4&quot;: {
+      &quot;z8-jld-audit_20261228&quot;: &quot;c00382e8ad8129473cb1d68ab01b3844573efc4ee386de2c3c0dc9f4e09ac5e2&quot;,
+      &quot;z8-jld-batch0_20261228&quot;: &quot;efa931d1cabf3b5144e40062d1a156f95a04c12d1e3d01b85a7feaf2e9ea115e&quot;,
+      &quot;z8-jld-batch1_20261228&quot;: &quot;626d30cf664e0ad8c02325369a7e05fa5cace427d708acb143adecc2a944e93c&quot;,
+      &quot;z8-jld-batch2_20261228&quot;: &quot;187ff525ed3f3eba78d9c78c4c49b8d3d3f343239769d727c00cc72fe5cb16b1&quot;,
+      &quot;z8-jld-remove-jls54_20261228&quot;: &quot;2625e940504ddb0a94f7cd53a4c75175e0e0fc5ec45d6d988835bcdc246cb3ad&quot;,
+      &quot;z8-jld-remove-jls55_20261228&quot;: &quot;669d9b78ed0de57cef5508c3d2643777ab28bbc1ebc745b75bb844112792f470&quot;,
+      &quot;z8-jld-remove-jls56_20261228&quot;: &quot;e02425dc052f63e45ed47a854ecc0854e89566578dc13fa0e87bcb852e95a7a8&quot;,
+      &quot;z8-jld-simplify_20261228&quot;: &quot;9cf5a5147f15b6b7194ecf9190534c50e15f92c4179259d5d00558c79140a885&quot;,
+      &quot;z8-jld-test-jls54_20261228&quot;: &quot;0cdf415a36617ccc8dc0de16f07a7ef8705860add2c2df010ff950bf9885f525&quot;,
+      &quot;z8-jld-test-jls55_20261228&quot;: &quot;85432a18b840c66eb292eb4427e15d3db5e66bc833ecaec6ec9de37944545611&quot;,
+      &quot;z8-jld-test-jls56_20261228&quot;: &quot;dd9027acb0f24f05b752f7adb9397bc6dd805a3c2e6886f929afefae7cee7b0a&quot;
+    },
+    &quot;official&quot;: &quot;3bf03fb55fc4d29bbbf206c751ea9834088a421be58c3e5e1ea597a0e778b9ed&quot;,
+    &quot;parent&quot;: &quot;b22dc2d8b91e16273a6d0d1e0c6592356f43e33dddd035258d0f8952f415539d&quot;,
+    &quot;rebuild&quot;: {
+      &quot;z8_jlr_bear.py&quot;: &quot;65f545e934fa17103b67717deb39964ecb864ac3302dbf0f2db4709d5b251588&quot;,
+      &quot;z8_jlr_check.py&quot;: &quot;b6c3b1b70474df725d26f666608505b7b40a795a9eab2f92aad62abf9e04d94d&quot;,
+      &quot;z8_jlr_combined.py&quot;: &quot;628dd36aedde5401b794de1ba2cfeb8fa7fc27ed80062a88ce957fce17728154&quot;,
+      &quot;z8_jlr_core.py&quot;: &quot;8da4493b8c6d60e82434a69b284645917c0d0f5288ec251896674c81c6992821&quot;,
+      &quot;z8_jlr_exposure.py&quot;: &quot;98444854cf03ed8918b62dca9960905be70487c4448616cba2693844bd5cce5a&quot;,
+      &quot;z8_jlr_exposure_r1.py&quot;: &quot;98e6afea3a2f9b951e80d106dd4250b1153b9b5497b5c23004b671bd6cb013e5&quot;,
+      &quot;z8_jlr_joint.py&quot;: &quot;99a79302363764358870b83172d50ac8775aae9627750a46eeedd86d2f779cb4&quot;,
+      &quot;z8_jlr_net.py&quot;: &quot;df22903d1df47bcf7a68878f751434bd5211fc386ae0d7951d2d42f39911747b&quot;,
+      &quot;z8_jlr_permit.py&quot;: &quot;79268de275c10de98e583a90a8a7d9b82c2d61102ceeda02e348e7e36ea20649&quot;,
+      &quot;z8_jlr_permit_r1.py&quot;: &quot;411c79f33fc140f358e49078446a3bb408f56ba4b18934b5ab65d3479196d7ce&quot;,
+      &quot;z8_jlr_permit_r2.py&quot;: &quot;7af81e6c6417f342164bff72ef3f19796f80f2711f654d06ab646691d20de4c8&quot;,
+      &quot;z8_jlr_proxy.py&quot;: &quot;747607a8a8e603258c91a2e302b8f98689d72f6ee9b6080d6fba1326643a07c0&quot;,
+      &quot;z8_jlr_recovery.py&quot;: &quot;c5a841fa509becb43b9166651ea9287b7034d22f8c2e2cca83037efab624065f&quot;,
+      &quot;z8_jlr_sector.py&quot;: &quot;5b2dddc57ef981d31dd243d3d84140a75adce8237f351b1201547138c3708120&quot;,
+      &quot;z8_jlr_separate.py&quot;: &quot;680d7b764f85febe20e99acbb15803ca158057549c81b8d5cfc461fe43a92174&quot;,
+      &quot;z8_jlr_shared.py&quot;: &quot;b0776476a0c4a71aa2a056ceee8181a43819043baf83b42840378665792e0a10&quot;,
+      &quot;z8_jlr_states.py&quot;: &quot;06a63e60a7b3ee2747db7a51db705aebc7d5c20b379baf0bd2c498c53a5054a1&quot;,
+      &quot;z8_jlr_trend.py&quot;: &quot;50fafa7645c93ddc538eae1afe77ee8db26665fe0f28f5daa1268e027fb0eb2f&quot;
+    },
+    &quot;review&quot;: &quot;4c6535fc473e117ac4440568f2cec2f9a7476acaafac23d74643bdc13685c29e&quot;,
+    &quot;scripts&quot;: {
+      &quot;z8_jpl_budget.py&quot;: &quot;3acf5a14dbc374c3863c6ee73789a1d181be8f5bc347f9786ce50eb0560ed719&quot;,
+      &quot;z8_jpl_small.py&quot;: &quot;5c64c2585710fee412ede1c9d4ba38f7c127b6b20e341df203d9073f77edcade&quot;,
+      &quot;z8_jpl_study.py&quot;: &quot;beef6dcb782f49ae4c4b9377313295d1dea442c617fa0be709893ff1f1d5488d&quot;,
+      &quot;z8_jpl_study_r1.py&quot;: &quot;a12a6406ecd321a51a09b37abbcd48280a4d325b7512b50fe96c3717d765bdab&quot;,
+      &quot;z8_jpl_study_r2.py&quot;: &quot;c8befe2e06e6c105e180b88d5e59a38a7935d222e1b825845ce9fe6b28871f03&quot;
+    },
+    &quot;scripts4&quot;: {
+      &quot;z8_jld_audit.py&quot;: &quot;484561acce533d90cfb4d8a26517fbf055951630e874e2598db493f13a2f323a&quot;,
+      &quot;z8_jld_check.py&quot;: &quot;5f26d2fea5476d0a6d93f4b3ababb9e8dfb5aac913f3aa56472619ef775fc816&quot;,
+      &quot;z8_jld_core.py&quot;: &quot;fabdc5f6b30c35ccd9abf07b9fd2064e79f1360f04969bb79b6e5d5c1a2a892b&quot;,
+      &quot;z8_jld_report.py&quot;: &quot;9963465ac8905151a95a88059698aad485dede72087a3543598151c8a55b4911&quot;,
+      &quot;z8_jld_slim.py&quot;: &quot;2cd59bc5ad6d860b91e7c0599d94b70ae0e62b9571a1dc987c067193d8e4e570&quot;
+    },
+    &quot;scriptsJLS&quot;: {
+      &quot;z8_jls_audit.py&quot;: &quot;7a73ea1d4c5b4f446f485fc6dd0206309e9dca1c2dbd1b8a99c3490b6e06100e&quot;,
+      &quot;z8_jls_check.py&quot;: &quot;b9c0125002640c64d45b9dc9c62b80a07809c2fe530c02ab5454be391f5fb583&quot;,
+      &quot;z8_jls_flow.py&quot;: &quot;b23de245a4e561e1b363999cc8f3d33acd2b33cea7cf2a677e79f4de3b919ce1&quot;,
+      &quot;z8_jls_model.py&quot;: &quot;1b68fa96cffa7fa8afbfca13cb9d5daffac946ed9d9226a1584b99e7a53f41ed&quot;,
+      &quot;z8_jls_precision.py&quot;: &quot;a26a5be1107003b95620c0e1ff41a477769e8da306ddff1bac66e9dbe85d0174&quot;,
+      &quot;z8_jls_sim.py&quot;: &quot;c834add710736e8b176ede98905af6b453b8f2b9556bc422ae9fbede121c8847&quot;,
+      &quot;z8_jls_stage.py&quot;: &quot;2d54ebc69ff5a6c6b3414e7ab8c5c5dc58f1256a55c000aab5a93357f718365e&quot;,
+      &quot;z8_jls_withdraw.py&quot;: &quot;ab05e4009d5b996cb6d0f4a91df9e98a08f3b079ce89bd6eb44eaab9719edf85&quot;
+    },
+    &quot;sources&quot;: {
+      &quot;z8-jms06-10_20261228\\02-targets&quot;: &quot;80fb3bcda0d61717374319170e56d41b8ddd777c2f1262b3b78ca7a4619a7a8d&quot;,
+      &quot;z8-jms06-10_20261228\\11-select&quot;: &quot;947d873b37c38e32e60409618510554c990b27991a291d2df4bb6fdfe5891fd5&quot;,
+      &quot;z8-jyp-lock-cases_20261228&quot;: &quot;320ba08615936a56c3d0b36ecd7716fd2b4a5ab392e502a8bb3c11b34fbb0283&quot;,
+      &quot;z8-jyp-lock-main_20261228&quot;: &quot;3a931eff88bc523143ed020ad6b0f53f782b18e78d6f00a8af873009425c15c6&quot;,
+      &quot;z8-sv37_20261228\\inside&quot;: &quot;a0c393d6228e0e3a67a8870e91f13e96edddc5ed75c38743d1647a24b890df86&quot;,
+      &quot;z8-sv37_20261228\\parity&quot;: &quot;df8683e04cd0c7ed79f90b3eee077955e68e94a1bf6935ea4f078a527bc52070&quot;,
+      &quot;z8-sv37_20261228\\portfolio&quot;: &quot;72b75d62b7c2132956563f0f069adf67b42278107f6209600fa33928eaabbed9&quot;
+    },
+    &quot;sourcesJLS&quot;: {
+      &quot;z8-jlr-audit_20261228&quot;: &quot;5dd91ba56fb08a2a1274067bc8d8d70faeb258615a40b92c7e0fca43f7295306&quot;,
+      &quot;z8-jlr-authorized-r1_20261228&quot;: &quot;07b40d9cb0493a691325e05d10875967c257a148eeb890f8467951657ff9ea6b&quot;,
+      &quot;z8-jlr-bear_20261228&quot;: &quot;74d14583f0701811ef1d5fcaf6c93c9c9223e4d073f1c4de452980db63d67240&quot;,
+      &quot;z8-jlr-check-jlr34_20261228&quot;: &quot;12cbdf85068cf5bb2414f2e9823606d2a5b0b2e1557a8629984893d696b8c1eb&quot;,
+      &quot;z8-jlr-check-jlr54_20261228&quot;: &quot;dad8d1f475eed59db0d0f9f1cf3d609e6a244441e82cb5d2a6d2ce7d8c036ebb&quot;,
+      &quot;z8-jlr-check-jlr65_20261228&quot;: &quot;b469ffb2f1b8c7080e6c1d52b3f8aebcc749f65ee3fd679cfe35c1e3220b8087&quot;,
+      &quot;z8-jlr-check-jlr80_20261228&quot;: &quot;beccb5033ae946e6640abfee5cec740d834150448e0f2b8f3adac7d3dd56f488&quot;,
+      &quot;z8-jlr-check-jlr90_20261228&quot;: &quot;e6ef0c39941f29baf38d43ef4a77589fdafac86a1e8f7709fd798677c0c798d4&quot;,
+      &quot;z8-jlr-check-jlr96_20261228&quot;: &quot;b25edff09a2f62dcc5c3db4f9f7ac360b94511e736edd807ae95139f451273b5&quot;,
+      &quot;z8-jlr-funds_20261228&quot;: &quot;321ae87b7162b7d9a150db67f08e090bb47c61f006deeaab0fa5e8fce6b6393d&quot;,
+      &quot;z8-jlr-joint_20261228&quot;: &quot;0c28aba7956ddab86c8ba43f905584e8c9e370e65dc7366e2607f313d155f093&quot;,
+      &quot;z8-jlr-main_20261228&quot;: &quot;2e7deda6ef0ca281de220ca1ba2209decbc9cf4809e9486eff6495de2954f459&quot;,
+      &quot;z8-jlr-net_20261228&quot;: &quot;163e4e2f07c9e7ba430853821a3b472533d3d0da3d67b2d9239120a3f0646e3d&quot;,
+      &quot;z8-jlr-other_20261228&quot;: &quot;7443eadbf878685a393ba39ffc535a8752aa90f1ccafdb9380e543a4a18f4b1a&quot;,
+      &quot;z8-jlr-paired-alt_20261228&quot;: &quot;c60d10a640a865c1cf328eca3052431c616c28d1c6b7daf22796f5a123a76885&quot;,
+      &quot;z8-jlr-paired_20261228&quot;: &quot;bb0ec74b80d15d127ff2075581f9d0193eca10f5863ce31c571f3cf13a28866e&quot;,
+      &quot;z8-jlr-permission-r2_20261228&quot;: &quot;cc772ad1724733ab5850ae1723237b99691aaaaa8e492035d76db32f66db2166&quot;,
+      &quot;z8-jlr-proxy_20261228&quot;: &quot;a9b6c9c4f4a1ca57c0477599337ce8967d32268c6384d4b8b38596ca1ff9eb79&quot;,
+      &quot;z8-jlr-recovery_20261228&quot;: &quot;1013c8b4783157d1828a8b9dd028214e976874dc4c8f2238058c0d84eb357bc3&quot;,
+      &quot;z8-jlr-semis_20261228&quot;: &quot;464b06e85300616115e263c5ce2e3f47f228dd6f8fdd93c0e7a27caefa15b8f7&quot;,
+      &quot;z8-jlr-separate_20261228&quot;: &quot;d01e2cd4aca302190921718bf025ba5f70c201932ed72929fd14d13113b04475&quot;,
+      &quot;z8-jlr-states_20261228&quot;: &quot;75cc6fea4c476b850acc50e098a7c1969d48ced703379ee0278105dd5305948a&quot;,
+      &quot;z8-jlr-strict-r1_20261228&quot;: &quot;7bde9e76eb8e96c134c44145883c3b9e11f3b89f97c0ca8ca68009d7eb2c03cd&quot;,
+      &quot;z8-jlr-trend_20261228&quot;: &quot;750cce04a84dfc2109d8733326e748f2ac92b193f300bc497545095cb34cbfc3&quot;,
+      &quot;z8-jlr-withdraw-jpl37_20261228&quot;: &quot;de8292b13f0f4c2b9f45345d45f0b2f8601ad6b04396a861390ddfb6d86110f0&quot;,
+      &quot;z8-jlr-withdraw-jyp06_20261228&quot;: &quot;c39138f0d62669bd7f68b5a8491f4d993933ed483559192e8c86109031337281&quot;,
+      &quot;z8-jls-check-jls06_20261228&quot;: &quot;7fd3ebebde86787209d27d94d43803b67b185a502ce21439c155b84ac5990482&quot;,
+      &quot;z8-jls-check-jls21_20261228&quot;: &quot;3144773219e4ff1d783d2adbf6b987a98793b639bc5d633742eac614625c487e&quot;,
+      &quot;z8-jls-check-jls33-r1_20261228&quot;: &quot;82af8d54be6be286d7fa9a4a8b7e2675acd10cd8b22f7ea895e6a58c689c6271&quot;,
+      &quot;z8-jls-check-jls40_20261228&quot;: &quot;2f2c8880fe06740e9c23638bae38b56a6ee2b707373eb197f4047f91552c94c3&quot;,
+      &quot;z8-jls-check-jls41_20261228&quot;: &quot;80805ff57d2911729ab40a5a248c5d2bb07f82644b97ddc46a592ed929ad176a&quot;,
+      &quot;z8-jls-flow0_20261228&quot;: &quot;15adc172c2b95e3e33f6e09b91455e826879f7f3d9b557a5b90fcbf4aa3ef6fe&quot;,
+      &quot;z8-jls-flow1_20261228&quot;: &quot;fe075051577f769813c4480b218e7747398c0191aa1f57ff27e4c4c3d20d086c&quot;,
+      &quot;z8-jls-inputs_20261228&quot;: &quot;abb9305417f44b9aa7110df7f677a7303e91d7235e8e3c7c1e29fb852f5e71ed&quot;,
+      &quot;z8-jls-sim0_20261228&quot;: &quot;32ea4372f7fae2c45549955dc52380d47b9c74ef00f1a71d02ff48f333338a9d&quot;,
+      &quot;z8-jls-sim1_20261228&quot;: &quot;a000d1df0ed7111a858d7217b3e26650dbd315a32d79f7027b446d5dc22fbf67&quot;,
+      &quot;z8-jls-stage0_20261228&quot;: &quot;aca0bfa023c261dd3da890eceb64e33a3d8c8c75384d7d69a42b552eee4c8193&quot;,
+      &quot;z8-jls-stage1_20261228&quot;: &quot;6f987e932712c3834419b1bc5f919ea8760dbeabb50da904a68ec41c9acdf745&quot;,
+      &quot;z8-jls-withdraw-jls33_20261228&quot;: &quot;a343026759473939db88c8af829cad4a12b1320c1763913d1a25bf01894e343c&quot;,
+      &quot;z8-jls-withdraw-jls40_20261228&quot;: &quot;a79a4b5b1b1afdaebe52d1348df66ed67ff6806093c6e4d9272bc06ef9977135&quot;,
+      &quot;z8-jls-withdraw-jls41_20261228&quot;: &quot;8d2cef9e79e86ce930600400c39190d943cb407065e5259b61a229d9efed2a1e&quot;
+    },
+    &quot;sv&quot;: &quot;2d241b899b22f9eedb255ec182c58119444475a09d86e1be446f1bc4a8af4bd8&quot;
+  },
+  &quot;execution&quot;: &quot;日线共同收盘，UTC20加密截止，北京08首挂，分钟只结算。V7沿用保护时钟与资金系数，用各自主仓净值和名义重建。固定75,000，日历回撤，复合净收益指数。加密原上游资金与防守乘数固定。第三仓次开代理，旧仓未平不释放。历史已见，无前瞻。&quot;,
+  &quot;parameters&quot;: {
+    &quot;counts&quot;: {
+      &quot;JLS54&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-B&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-C&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-E&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS54-G&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-G0&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS54-M&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS54-N10&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-N14&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-P&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-P2&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-P3&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-R&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-S&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-U&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS54-V&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-Xnobtc&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS54-Xpin&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS54-Xshort&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS54-Xunion&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-Xweak&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS54-Z&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS54-Z0&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS55&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-A&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-B&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-C&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-G&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-M&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS55-N15&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-N5&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-P&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-P2&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-P3&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-S&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-V&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS55-Z&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS56&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-B&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-D&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS56-G&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-H&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-L40&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-L60&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-M&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS56-O&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-P&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-P2&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-P3&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-S&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS56-U&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS56-Z&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      }
+    },
+    &quot;details&quot;: {
+      &quot;bindings&quot;: {
+        &quot;z8-jld-audit_20261228&quot;: &quot;c00382e8ad8129473cb1d68ab01b3844573efc4ee386de2c3c0dc9f4e09ac5e2&quot;,
+        &quot;z8-jld-batch0_20261228&quot;: &quot;efa931d1cabf3b5144e40062d1a156f95a04c12d1e3d01b85a7feaf2e9ea115e&quot;,
+        &quot;z8-jld-batch1_20261228&quot;: &quot;626d30cf664e0ad8c02325369a7e05fa5cace427d708acb143adecc2a944e93c&quot;,
+        &quot;z8-jld-batch2_20261228&quot;: &quot;187ff525ed3f3eba78d9c78c4c49b8d3d3f343239769d727c00cc72fe5cb16b1&quot;,
+        &quot;z8-jld-remove-jls54_20261228&quot;: &quot;2625e940504ddb0a94f7cd53a4c75175e0e0fc5ec45d6d988835bcdc246cb3ad&quot;,
+        &quot;z8-jld-remove-jls55_20261228&quot;: &quot;669d9b78ed0de57cef5508c3d2643777ab28bbc1ebc745b75bb844112792f470&quot;,
+        &quot;z8-jld-remove-jls56_20261228&quot;: &quot;e02425dc052f63e45ed47a854ecc0854e89566578dc13fa0e87bcb852e95a7a8&quot;,
+        &quot;z8-jld-simplify_20261228&quot;: &quot;9cf5a5147f15b6b7194ecf9190534c50e15f92c4179259d5d00558c79140a885&quot;,
+        &quot;z8-jld-test-jls54_20261228&quot;: &quot;0cdf415a36617ccc8dc0de16f07a7ef8705860add2c2df010ff950bf9885f525&quot;,
+        &quot;z8-jld-test-jls55_20261228&quot;: &quot;85432a18b840c66eb292eb4427e15d3db5e66bc833ecaec6ec9de37944545611&quot;,
+        &quot;z8-jld-test-jls56_20261228&quot;: &quot;dd9027acb0f24f05b752f7adb9397bc6dd805a3c2e6886f929afefae7cee7b0a&quot;
+      },
+      &quot;checks&quot;: [
+        &quot;JLS54&quot;,
+        &quot;JLS55&quot;,
+        &quot;JLS56&quot;
+      ]
+    },
+    &quot;events&quot;: [
+      [
+        0,
+        265
+      ],
+      [
+        265,
+        328
+      ],
+      [
+        328,
+        412
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        514,
+        577
+      ],
+      [
+        577,
+        658
+      ],
+      [
+        658,
+        779
+      ],
+      [
+        779,
+        900
+      ],
+      [
+        900,
+        966
+      ],
+      [
+        966,
+        1040
+      ],
+      [
+        1040,
+        1129
+      ],
+      [
+        1129,
+        1192
+      ],
+      [
+        1192,
+        1300
+      ]
+    ],
+    &quot;models&quot;: {
+      &quot;JLS54&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-B&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;nobtc&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-C&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;C&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-E&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-G&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: false,
+        &quot;bonus&quot;: true,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-G0&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: false,
+        &quot;bonus&quot;: true,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-M&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: false,
+        &quot;bonus&quot;: false,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-N10&quot;: {
+        &quot;age&quot;: 10,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-N14&quot;: {
+        &quot;age&quot;: 14,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-P&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: true,
+        &quot;bonus&quot;: true,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-P2&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-P3&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 3.0,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-R&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-S&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;short&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-U&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;union&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-V&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-Xnobtc&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;nobtc&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-Xpin&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;pin&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-Xshort&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;short&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-Xunion&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;union&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-Xweak&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;weak&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-Z&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: true,
+        &quot;bonus&quot;: false,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;cash&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS54-Z0&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: true,
+        &quot;bonus&quot;: false,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;open&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-A&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;add&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-B&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;nobtc&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-C&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;C&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-G&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: false,
+        &quot;bonus&quot;: true,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-M&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: false,
+        &quot;bonus&quot;: false,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-N15&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.5,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-N5&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 0.5,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-P&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: true,
+        &quot;bonus&quot;: true,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-P2&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-P3&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 3.0,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-S&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;short&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-V&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS55-Z&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: true,
+        &quot;bonus&quot;: false,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;trend&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-B&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;nobtc&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-D&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: true,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-G&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: false,
+        &quot;bonus&quot;: true,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-H&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;all&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-L40&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.4,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-L60&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.6,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-M&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: false,
+        &quot;bonus&quot;: false,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-O&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;cashonly&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-P&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: true,
+        &quot;bonus&quot;: true,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-P2&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-P3&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 3.0,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-S&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;short&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-U&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;union&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS56-Z&quot;: {
+        &quot;age&quot;: 12,
+        &quot;aging&quot;: true,
+        &quot;bonus&quot;: false,
+        &quot;brake&quot;: 0.0,
+        &quot;cr&quot;: &quot;two&quot;,
+        &quot;depth&quot;: &quot;enhance&quot;,
+        &quot;fixed&quot;: 1.075,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;lower&quot;: 0.5,
+        &quot;mode&quot;: &quot;risk&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;protect&quot;: false,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;speed&quot;: 1.0,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      }
+    },
+    &quot;prior&quot;: &quot;不减z2-robustness@1.0.0。6/8块PBO≤20%，DSR≥95%，126/252正反向Calmar胜率均≥60%，最大正段≤30%，前三≤60%，邻域≥70%，撤最佳、整体延迟一期、等实际敞口均须双成本占优。504期后每126期隔离一期滚动。单移、阻塞、核心和第三仓半量、去油及原生。全族含失败路径和旧版，匹配另列，历史不记前瞻。&quot;,
+    &quot;rules&quot;: {
+      &quot;aim&quot;: &quot;固定JLS33的第三仓供给。水的归还是否须独立于火的再放大。土用统一压力，金约束过度叠加，木只用原许可变化。释放资金不等于新交易许可。若牺牲趋势、增加深回撤天数、前后段方向不稳或靠少数事件则否决。&quot;,
+      &quot;count&quot;: &quot;原20/33。主版本删351投票保留原增强平分，腾出一组给独立资金许可。一组一个作用对象，影子空间再计一项，趋势分币与行业两项，组合压力一项，DEEP引用一项。S删背离暂停，U三类弱势归并暂停，B删BTC轮换，均换回投票。X为状态机替换单项对照，pin去扩张、weak去放量。E只删除投票。R逐项重建JLS33。上游共同部分不改变计数口径。&quot;,
+      &quot;criteria&quot;: &quot;结构20组和信号35项内，持仓名义和实际预留本金双档均在10%至12%。全窗年化和原DEEP净贡献分别与四基线比较，日历最大回撤不增，超过20%水下段及至少20%天数均严格减少。全期和分段分开。风险、现金占款、复合净值分账。双成本较低Calmar选模，完整既往349条与本轮合并，历史非前瞻。按原z2标准不设保险豁免。&quot;,
+      &quot;neighbors&quot;: {
+        &quot;JLS54&quot;: [
+          &quot;JLS54-P2&quot;,
+          &quot;JLS54-P3&quot;,
+          &quot;JLS54-N10&quot;,
+          &quot;JLS54-N14&quot;
+        ],
+        &quot;JLS55&quot;: [
+          &quot;JLS55-P2&quot;,
+          &quot;JLS55-P3&quot;,
+          &quot;JLS55-N5&quot;,
+          &quot;JLS55-N15&quot;
+        ],
+        &quot;JLS56&quot;: [
+          &quot;JLS56-P2&quot;,
+          &quot;JLS56-P3&quot;,
+          &quot;JLS56-L40&quot;,
+          &quot;JLS56-L60&quot;
+        ]
+      },
+      &quot;policy&quot;: &quot;JLS54以同一当前空间重建未缩量的第三仓上限，仍按2.5和5点速度，不借旧账本。高于真实预留的差额留为现金，限制两核心目标；不二次扣已占用本金。JLS55从首次出现缺口起，只给有新许可的核心恢复其比例，首次2.5点，续步5点，先前授权失效撤销。加密按逐币目标由零转正，V7按方向从观望转入NORMAL、ATTACK或DEEP。A用同向净目标增加简化触发。C/V仅对指定核心开放现金。54的C/V只约束指定核心。JLS56按旧仓与申请并集、在途和第三仓承诺的组合冲击决定，低于50%放行，上升到80%撤去全部额外放大，按两个核心各自1.075及增强倍率折算，和仓龄取严。H为最高25%总目标收缩，O只限差额，D保留DEEP。额外风险状态调整首6.25点续12.5点，差额释放首2.5点续5点，稀疏许可连续有效才续步。所有硬上限照常。&quot;,
+      &quot;test&quot;: &quot;完整家族，主项54至56各做额外延迟、旧仓阻塞、核心减仓半量、第三仓半量、剔除布油、原生、四基准实际平均总名义高侧缩核心重演（至多4次修正，0.10点偏差），另按分段配平现金。13段、逐年、首尾126/252、隔离一期504后126滚动、八六块PBO与修正DSR；最佳和前三实际撤回到33，保持旧义务与跨期状态。&quot;,
+      &quot;timing&quot;: &quot;以已完成纽约收盘与UTC20加密日线较晚者决策，沿冻结08报价、第三仓次开，盘中分钟仅核成交，不设小时信号。固定75000 U，主压10/30基点和原费用。复合净值指数。原生94期另起账。分982/318，均为历史，禁止委托和晋升。&quot;
+    },
+    &quot;windows&quot;: [
+      [
+        &quot;all&quot;,
+        0,
+        1300
+      ],
+      [
+        &quot;pre&quot;,
+        0,
+        982
+      ],
+      [
+        &quot;post&quot;,
+        982,
+        1300
+      ]
+    ]
+  },
+  &quot;scoring&quot;: &quot;双成本较低Calmar，先检验生存、收益、回撤次数及时间、深跌贡献和占用。&quot;,
+  &quot;strategy_id&quot;: &quot;Z8.JLD-report&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;JLR96&quot;: &quot;Z8.JLR96@0.1.0&quot;,
+    &quot;JLS33&quot;: &quot;Z8.JLS33@0.1.0&quot;,
+    &quot;JLS54&quot;: &quot;Z8.JLS54@0.1.0&quot;,
+    &quot;JLS54-B&quot;: &quot;Z8.JLS54-B@0.1.0&quot;,
+    &quot;JLS54-C&quot;: &quot;Z8.JLS54-C@0.1.0&quot;,
+    &quot;JLS54-E&quot;: &quot;Z8.JLS54-E@0.1.0&quot;,
+    &quot;JLS54-G&quot;: &quot;Z8.JLS54-G@0.1.0&quot;,
+    &quot;JLS54-G0&quot;: &quot;Z8.JLS54-G0@0.1.0&quot;,
+    &quot;JLS54-M&quot;: &quot;Z8.JLS54-M@0.1.0&quot;,
+    &quot;JLS54-N10&quot;: &quot;Z8.JLS54-N10@0.1.0&quot;,
+    &quot;JLS54-N14&quot;: &quot;Z8.JLS54-N14@0.1.0&quot;,
+    &quot;JLS54-P&quot;: &quot;Z8.JLS54-P@0.1.0&quot;,
+    &quot;JLS54-P2&quot;: &quot;Z8.JLS54-P2@0.1.0&quot;,
+    &quot;JLS54-P3&quot;: &quot;Z8.JLS54-P3@0.1.0&quot;,
+    &quot;JLS54-R&quot;: &quot;Z8.JLS54-R@0.1.0&quot;,
+    &quot;JLS54-S&quot;: &quot;Z8.JLS54-S@0.1.0&quot;,
+    &quot;JLS54-U&quot;: &quot;Z8.JLS54-U@0.1.0&quot;,
+    &quot;JLS54-V&quot;: &quot;Z8.JLS54-V@0.1.0&quot;,
+    &quot;JLS54-Xnobtc&quot;: &quot;Z8.JLS54-Xnobtc@0.1.0&quot;,
+    &quot;JLS54-Xpin&quot;: &quot;Z8.JLS54-Xpin@0.1.0&quot;,
+    &quot;JLS54-Xshort&quot;: &quot;Z8.JLS54-Xshort@0.1.0&quot;,
+    &quot;JLS54-Xunion&quot;: &quot;Z8.JLS54-Xunion@0.1.0&quot;,
+    &quot;JLS54-Xweak&quot;: &quot;Z8.JLS54-Xweak@0.1.0&quot;,
+    &quot;JLS54-Z&quot;: &quot;Z8.JLS54-Z@0.1.0&quot;,
+    &quot;JLS54-Z0&quot;: &quot;Z8.JLS54-Z0@0.1.0&quot;,
+    &quot;JLS55&quot;: &quot;Z8.JLS55@0.1.0&quot;,
+    &quot;JLS55-A&quot;: &quot;Z8.JLS55-A@0.1.0&quot;,
+    &quot;JLS55-B&quot;: &quot;Z8.JLS55-B@0.1.0&quot;,
+    &quot;JLS55-C&quot;: &quot;Z8.JLS55-C@0.1.0&quot;,
+    &quot;JLS55-G&quot;: &quot;Z8.JLS55-G@0.1.0&quot;,
+    &quot;JLS55-M&quot;: &quot;Z8.JLS55-M@0.1.0&quot;,
+    &quot;JLS55-N15&quot;: &quot;Z8.JLS55-N15@0.1.0&quot;,
+    &quot;JLS55-N5&quot;: &quot;Z8.JLS55-N5@0.1.0&quot;,
+    &quot;JLS55-P&quot;: &quot;Z8.JLS55-P@0.1.0&quot;,
+    &quot;JLS55-P2&quot;: &quot;Z8.JLS55-P2@0.1.0&quot;,
+    &quot;JLS55-P3&quot;: &quot;Z8.JLS55-P3@0.1.0&quot;,
+    &quot;JLS55-S&quot;: &quot;Z8.JLS55-S@0.1.0&quot;,
+    &quot;JLS55-V&quot;: &quot;Z8.JLS55-V@0.1.0&quot;,
+    &quot;JLS55-Z&quot;: &quot;Z8.JLS55-Z@0.1.0&quot;,
+    &quot;JLS56&quot;: &quot;Z8.JLS56@0.1.0&quot;,
+    &quot;JLS56-B&quot;: &quot;Z8.JLS56-B@0.1.0&quot;,
+    &quot;JLS56-D&quot;: &quot;Z8.JLS56-D@0.1.0&quot;,
+    &quot;JLS56-G&quot;: &quot;Z8.JLS56-G@0.1.0&quot;,
+    &quot;JLS56-H&quot;: &quot;Z8.JLS56-H@0.1.0&quot;,
+    &quot;JLS56-L40&quot;: &quot;Z8.JLS56-L40@0.1.0&quot;,
+    &quot;JLS56-L60&quot;: &quot;Z8.JLS56-L60@0.1.0&quot;,
+    &quot;JLS56-M&quot;: &quot;Z8.JLS56-M@0.1.0&quot;,
+    &quot;JLS56-O&quot;: &quot;Z8.JLS56-O@0.1.0&quot;,
+    &quot;JLS56-P&quot;: &quot;Z8.JLS56-P@0.1.0&quot;,
+    &quot;JLS56-P2&quot;: &quot;Z8.JLS56-P2@0.1.0&quot;,
+    &quot;JLS56-P3&quot;: &quot;Z8.JLS56-P3@0.1.0&quot;,
+    &quot;JLS56-S&quot;: &quot;Z8.JLS56-S@0.1.0&quot;,
+    &quot;JLS56-U&quot;: &quot;Z8.JLS56-U@0.1.0&quot;,
+    &quot;JLS56-Z&quot;: &quot;Z8.JLS56-Z@0.1.0&quot;,
+    &quot;JPL37&quot;: &quot;Z8.JPL37@0.1.0&quot;,
+    &quot;JYP06&quot;: &quot;Z8.JYP06@0.1.0&quot;
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>82c6db789728ddbb88456c9173c7378044db3e62ef09e912e64dffd1fce67c1d</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;Z8.JLD-report&quot;
+}</pre></details></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># JLS54 至 JLS56　回收资金与风险许可分开管理
+
+在 20 组、35 项以内，51 条新路径均未达到联合目标。保留正式 JYP06，不替换 JLR96 和 JLS33。JLS54 可留作回收资金优先留现的研究对照。JLS55 增加趋势重启判断后没有稳定改善，JLS56 普遍收紧两核的成本过高。
+
+## 一　资金流转实验
+
+2021-10-06 至 2026-12-10，1300 个共同收益期。固定 75000 U 执行，净日收益按比例复合为指数，现金损益单列。主／压沿用 10／30 基点及原资金费、调拨费和成交模型。日线取纽约正式收盘和 UTC 20 时加密信号都完成的时点，沿用北京 08 时与第三仓次开，分钟行情只估算成交。长期半导体含代理，原生 94 期独立起账，均为历史模拟，独立前瞻为零。
+
+|版本|组／项|指数年化|最大回撤|超过20%次数|至少20%天数|第三仓名义|第三仓预留|平均总名义|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|40／71|351.87%／314.76%|22.69%／24.31%|1／2|2／14|10.76%／10.99%|13.61%／13.82%|75.41%／75.59%|
+|JPL37|38／65|358.82%／320.49%|22.40%／24.02%|1／2|2／13|10.73%／10.88%|13.55%／13.68%|75.69%／75.81%|
+|JLR96|20／32|362.72%／322.13%|21.90%／23.74%|4／4|10／26|15.32%／15.44%|16.95%／17.09%|79.37%／79.48%|
+|JLS33|20／33|364.34%／325.74%|23.58%／25.18%|4／4|19／46|10.25%／10.35%|11.54%／11.62%|76.69%／76.80%|
+|JLS54|20／33|359.08%／322.71%|23.22%／24.39%|4／4|19／47|10.34%／10.45%|11.62%／11.71%|75.87%／75.98%|
+|JLS55|20／35|359.02%／323.07%|23.22%／24.39%|4／4|21／56|10.33%／10.44%|11.61%／11.71%|76.12%／76.20%|
+|JLS56|20／34|326.37%／292.50%|23.42%／24.97%|4／4|28／57|10.29%／10.39%|11.57%／11.66%|75.03%／75.14%|
+
+自然日从高点到恢复算一个水下段，反复穿越只记一次。以峰谷超过 20% 计次数，达到 20% 计天数。第三仓平均持仓市值和预留本金分别按共同决策期统计，两项都要求在 10% 至 12%。预留已涵盖尚未退出的义务，和持仓不可相加，也不代表实际交易所保证金。
+
+三条主路径都沿用 JLS33。第三仓将原上限乘以 min(1,当前闲余空间 / 50%) 的 2.5 次方。另按相同空间计算不缩量的第三仓上限，第一步 2.5 点、随后最多 5 点。两者的计算都只用本路径当日信息。模拟未缩量上限超出实际预留的部分是可隔离差额。旧仓未成交持续占用。主路径删去 351 投票，原 15% 增强请求平分，腾出一组给新管理规则，JLS54-E 只改投票作对照。
+
+JLS54 将差额留在账户现金中，同时约束两个核心的可用比例。JLS55 等新的趋势许可，加密为某币目标由零转正，半导体为正方向从未许可转入 NORMAL、ATTACK 或 DEEP。差额仍存在且许可持续时，本核心最多先放行 2.5 点、再每日 5 点。许可消失撤回，只能恢复至当前目标。
+
+JLS56 使用分档压力模型，把实际库存、上期义务、待买、今日申请和第三仓承诺合并测算。压力从 50% 升到 80%，可回流比例从全额降到零，并按各自 1.075 倍和增强额收回额外放大。新折扣首次最多 6.25 点，续步 12.5 点，和现金约束、仓龄折扣取严，原硬性审批继续执行。
+
+|版本|出现差额期数|平均差额|加密未放行比例|V7 未放行比例|压力折扣期数|实际增强期数|
+|---|---:|---:|---:|---:|---:|---:|
+|JLS54|494／489|4.05%／4.09%|4.05%／4.09%|4.05%／4.09%|0／0|477／488|
+|JLS55|493／488|4.05%／4.08%|2.98%／3.17%|3.90%／3.93%|0／0|478／489|
+|JLS56|490／488|4.04%／4.08%|0.36%／0.40%|0.36%／0.40%|564／567|484／493|
+
+加密和 V7 的未放行比例是对同一笔可用资本分别设置的上限，不能相加。出现差额的期数与实际限制订单的期数不同。压力状态和现金差额会相互影响，并会改变次期库存。
+
+## 二　分段及深跌收益
+
+无 HYPE，982 期，至 2025-09-05 收盘
+
+|版本|组／项|指数年化|最大回撤|超过20%次数|至少20%天数|第三仓名义|第三仓预留|平均总名义|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|40／71|271.63%／239.78%|22.69%／24.31%|1／2|2／14|11.33%／11.63%|14.45%／14.73%|75.53%／75.76%|
+|JPL37|38／65|278.49%／245.35%|22.40%／24.02%|1／2|2／13|11.30%／11.49%|14.37%／14.55%|75.88%／76.03%|
+|JLR96|20／32|272.43%／238.96%|21.66%／23.74%|3／3|8／24|15.55%／15.73%|17.35%／17.56%|79.42%／79.56%|
+|JLS33|20／33|276.17%／244.29%|23.58%／25.18%|3／3|17／44|11.06%／11.19%|12.46%／12.56%|77.08%／77.20%|
+|JLS54|20／33|274.07%／243.41%|22.43%／24.39%|3／3|17／45|11.18%／11.31%|12.57%／12.67%|76.46%／76.56%|
+|JLS55|20／35|273.97%／243.80%|22.54%／24.39%|3／3|19／54|11.17%／11.30%|12.56%／12.66%|76.72%／76.79%|
+|JLS56|20／34|255.86%／226.60%|23.42%／24.97%|3／3|26／55|11.11%／11.24%|12.50%／12.60%|75.80%／75.90%|
+
+含 HYPE，318 期，自 2025-09-05 收盘后
+
+|版本|组／项|指数年化|最大回撤|超过20%次数|至少20%天数|第三仓名义|第三仓预留|平均总名义|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|40／71|728.69%／669.83%|19.75%／19.96%|0／0|0／0|8.98%／9.00%|11.02%／11.03%|75.03%／75.06%|
+|JPL37|38／65|733.53%／674.38%|19.75%／19.96%|0／0|0／0|8.97%／8.98%|11.01%／11.02%|75.12%／75.14%|
+|JLR96|20／32|807.26%／733.85%|21.90%／22.25%|1／1|2／2|14.61%／14.55%|15.71%／15.64%|79.20%／79.25%|
+|JLS33|20／33|792.30%／722.65%|21.87%／22.22%|1／1|2／2|7.74%／7.77%|8.68%／8.74%|75.49%／75.56%|
+|JLS54|20／33|766.51%／705.21%|23.22%／23.60%|1／1|2／2|7.75%／7.77%|8.69%／8.74%|74.05%／74.19%|
+|JLS55|20／35|766.79%／705.27%|23.22%／23.60%|1／1|2／2|7.75%／7.77%|8.69%／8.74%|74.25%／74.38%|
+|JLS56|20／34|646.99%／594.19%|22.46%／22.84%|1／1|2／2|7.75%／7.77%|8.69%／8.74%|72.66%／72.77%|
+
+连续账本仅在统计时重置分段峰值。两个篮子处于不同时期，不能据此区分币种和市场周期的影响。
+
+|策略|DEEP 期间 V7 净额 U|ATTACK 期间 V7 净额 U|相对 JLS33 加密 U|V7 U|第三仓 U|现金总差 U|同预留下第三仓相对现金|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|18492／19133|36584／36216|-8277／-8842|-14727／-14132|6683／7079|-16321／-15895|67.04%／57.55%|
+|JPL37|18492／19133|36874／36535|-3411／-4339|-13344／-13255|6784／7387|-9971／-10207|67.30%／58.25%|
+|JLR96|18024／18635|38017／37822|-5089／-5935|-6374／-6726|7676／6859|-3787／-5801|67.19%／55.21%|
+|JLS33|19129／19726|37794／37765|0／0|0／0|0／0|0／0|52.60%／43.19%|
+|JLS54|17584／18159|40155／40261|-5631／-5755|43／2015|350／283|-5237／-3457|53.32%／43.73%|
+|JLS55|17942／18558|39745／39837|-5128／-4898|-297／1695|338／268|-5087／-2935|53.28%／43.69%|
+|JLS56|17989／18557|36184／35911|-17352／-16749|-20475／-19453|188／138|-37639／-36064|52.97%／43.44%|
+
+|深跌许可至结算|期数|JLR96|JLS33|JLS54|JLS55|JLS56|
+|---|---:|---:|---:|---:|---:|---:|
+|2022-09-29 至 2022-10-03|2|0／-8|-1／-11|-1／-10|-1／-10|-1／-11|
+|2022-10-07 至 2022-10-28|15|12505／12902|13679／14061|12481／12860|12868／13289|12938／13311|
+|2022-10-31 至 2022-11-01|1|1045／1085|1035／1076|969／1007|965／1002|894／928|
+|2022-11-02 至 2022-11-04|2|4476／4656|4416／4600|4134／4302|4110／4277|4157／4329|
+
+DEEP 仅有 2022 年秋季同一轮行情的 20 个决策日。该指标是原许可期内 V7 全仓扣调拨费用后的净现金，不能当成单独部署方向分支的因果收益。同预留现金用实际核心仓净收益并保留调拨费，移去第三仓交易。
+
+## 三　删掉什么，代价是什么
+
+按相邻控制逐项比较。54-E 对 33 只把投票分配改为平分。54 对 54-E 隔离留现金。55 对 54 检查新趋势放行。56-O 只对差额作压力分配，56 增加增强收缩。Z 取消增强，P 取消初始 1.075 放大。G0 对 33 只去掉两核仓龄折扣，G 对 G0 只改变资本分配。M 同时去掉仓龄和增强。
+
+|版本|组／项|指数年化|最大回撤|超过20%次数|至少20%天数|第三仓名义|第三仓预留|平均总名义|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JLS33|20／33|364.34%／325.74%|23.58%／25.18%|4／4|19／46|10.25%／10.35%|11.54%／11.62%|76.69%／76.80%|
+|JLS54-E|19／32|360.00%／323.27%|23.56%／25.18%|5／5|23／48|10.25%／10.35%|11.54%／11.63%|76.71%／76.82%|
+|JLS54|20／33|359.08%／322.71%|23.22%／24.39%|4／4|19／47|10.34%／10.45%|11.62%／11.71%|75.87%／75.98%|
+|JLS55|20／35|359.02%／323.07%|23.22%／24.39%|4／4|21／56|10.33%／10.44%|11.61%／11.71%|76.12%／76.20%|
+|JLS56-O|20／34|359.84%／322.91%|23.41%／25.01%|5／5|21／53|10.28%／10.39%|11.57%／11.65%|76.63%／76.73%|
+|JLS56|20／34|326.37%／292.50%|23.42%／24.97%|4／4|28／57|10.29%／10.39%|11.57%／11.66%|75.03%／75.14%|
+|JLS56-H|20／34|285.00%／253.76%|23.15%／24.49%|3／4|13／37|10.29%／10.39%|11.57%／11.66%|72.24%／72.27%|
+|JLS54-Z|20／33|334.64%／300.73%|22.51%／24.08%|4／4|19／39|10.35%／10.46%|11.64%／11.73%|73.67%／73.72%|
+|JLS54-P|20／33|325.78%／293.39%|21.80%／22.99%|3／4|7／23|10.92%／11.06%|12.24%／12.36%|72.11%／72.19%|
+|JLS54-G0|19／32|376.45%／337.76%|25.76%／27.34%|5／5|50／72|10.22%／10.33%|11.51%／11.60%|81.00%／81.19%|
+|JLS54-G|20／33|375.80%／336.85%|24.07%／25.79%|5／5|41／72|10.33%／10.44%|11.61%／11.71%|79.25%／79.44%|
+|JLS54-M|19／32|347.79%／313.37%|23.59%／25.23%|4／4|38／67|10.35%／10.46%|11.63%／11.73%|77.07%／77.19%|
+
+信号删除对照保持 JLS33 的资金和投票方式。short 删背离暂停，union 合并三类弱势为暂停，nobtc 删 BTC 轮换，pin 取消扩张确认，weak 删放量条件。另把前三种与主机制组合并保留 351 投票，55-U 会超过项目上限，在冻结前排除。
+
+|版本|组／项|指数年化|最大回撤|超过20%次数|至少20%天数|第三仓名义|第三仓预留|平均总名义|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JLS33|20／33|364.34%／325.74%|23.58%／25.18%|4／4|19／46|10.25%／10.35%|11.54%／11.62%|76.69%／76.80%|
+|JLS54-Xshort|19／32|337.19%／301.54%|23.58%／25.18%|5／5|29／84|10.23%／10.33%|11.52%／11.60%|77.58%／77.68%|
+|JLS54-Xunion|19／33|344.07%／309.50%|23.58%／25.18%|5／6|22／50|9.49%／9.57%|10.74%／10.82%|78.05%／78.09%|
+|JLS54-Xnobtc|19／32|351.88%／315.06%|23.58%／25.18%|4／4|19／46|10.24%／10.34%|11.52%／11.61%|77.31%／77.40%|
+|JLS54-Xpin|20／32|352.23%／315.00%|23.58%／25.18%|4／4|19／46|10.24%／10.35%|11.54%／11.62%|76.88%／77.00%|
+|JLS54-Xweak|20／32|357.75%／320.17%|23.71%／25.18%|4／4|34／59|10.25%／10.35%|11.54%／11.63%|76.88%／76.96%|
+
+## 四　统一账本与尾部风险
+
+|版本|终值倍数|Calmar|Sharpe|Sortino|尾损|上涨捕获|年换手|费用 U|资金费 U|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|2461.41／1579.41|15.51／12.95|2.88／2.72|5.48／5.15|6.69%／6.74%|97.63%／97.76%|41.05／40.80|12571／37206|-12103／-11979|
+|JPL37|2663.81／1695.67|16.02／13.34|2.90／2.74|5.53／5.19|6.70%／6.74%|98.21%／98.31%|40.99／40.74|12538／37125|-12153／-12013|
+|JLR96|2783.12／1730.33|16.56／13.57|2.86／2.70|5.46／5.10|6.88%／6.96%|100.00%／100.00%|43.48／43.09|12934／38135|-12011／-11882|
+|JLS33|2833.94／1808.18|15.45／12.94|2.83／2.67|5.38／5.05|7.00%／7.06%|101.27%／101.37%|42.75／42.45|12471／36859|-12170／-12066|
+|JLS54|2671.63／1742.49|15.47／13.23|2.82／2.67|5.37／5.06|6.99%／7.07%|100.24%／100.41%|42.39／42.12|12365／36540|-12175／-12056|
+|JLS55|2669.97／1750.35|15.46／13.25|2.82／2.67|5.36／5.05|7.00%／7.08%|100.48%／100.65%|42.43／42.14|12370／36540|-12237／-12121|
+|JLS56|1822.05／1187.11|13.93／11.71|2.76／2.61|5.15／4.84|6.89%／6.95%|98.06%／98.17%|41.55／41.35|12101／35854|-12033／-11930|
+
+|版本|超过18%|超过19%|超过20%|超过21%|超过22%|至少15%天数|最长水下跨度|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|5／6|3／4|1／2|1／2|1／2|101／131|140／173|
+|JPL37|5／6|3／4|1／2|1／2|1／2|100／132|140／171|
+|JLR96|6／5|4／4|4／4|4／4|0／4|126／152|146／172|
+|JLS33|7／6|5／5|4／4|4／4|2／4|138／167|144／172|
+|JLS54|6／7|5／5|4／4|4／4|4／4|147／180|171／173|
+|JLS55|6／7|5／5|4／4|4／4|4／4|149／181|171／173|
+|JLS56|5／5|5／5|4／4|3／4|3／4|149／167|144／171|
+
+Calmar 使用共同收盘高水位，最大回撤和回撤次数按自然日计。上涨捕获与 JLR96 比。下表的分仓现金按包围峰谷的共同收盘范围累加，跨周末可能多含相邻时段，现金与净值百分比不宜直接换算。
+
+|主成本|峰值日|低点日|恢复日|深度|至少20%天数|加密 U|V7 U|第三仓 U|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JLS33|2021-11-06|2022-01-27|2022-03-30|22.55%|12|-10290|-813|-1175|
+|JLS33|2022-11-15|2022-12-28|2023-01-09|23.58%|3|-2621|-15951|-109|
+|JLS33|2023-03-31|2023-04-25|2023-05-25|21.44%|2|769|-18176|1|
+|JLS33|2026-05-11|2026-05-19|2026-05-25|21.87%|2|-852|-16455|0|
+|JLS54|2021-11-06|2022-01-27|2022-04-01|22.43%|13|-10358|-573|-1185|
+|JLS54|2022-11-15|2022-12-28|2023-01-09|22.13%|2|-2397|-14830|-110|
+|JLS54|2023-03-31|2023-04-25|2023-05-25|22.26%|2|703|-18858|1|
+|JLS54|2026-05-11|2026-05-19|2026-05-26|23.22%|2|-797|-17633|0|
+|JLS55|2021-11-06|2022-01-27|2022-04-01|22.54%|15|-10358|-674|-1185|
+|JLS55|2022-11-15|2022-12-28|2023-01-09|22.52%|2|-2397|-15196|-110|
+|JLS55|2023-03-31|2023-04-25|2023-05-25|22.26%|2|703|-18858|1|
+|JLS55|2026-05-11|2026-05-19|2026-05-26|23.22%|2|-797|-17633|0|
+|JLS56|2021-11-08|2022-01-27|2022-04-01|23.36%|22|-15696|-1014|-1185|
+|JLS56|2022-11-15|2022-12-28|2023-01-10|23.42%|3|-2693|-15778|-110|
+|JLS56|2023-03-31|2023-04-25|2023-05-25|20.80%|1|912|-17781|1|
+|JLS56|2026-05-11|2026-05-19|2026-05-26|22.46%|2|-772|-17032|0|
+
+## 五　等敞口与执行
+
+|候选|对照|重演终值差|Calmar 差|回撤差|重演次数|对照次数|恒定现金配平终值差|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JLS54|JYP06|5.44%／8.30%|-0.05／0.26|0.38%／0.01%|4／4|1／2|4.00%／6.65%|
+|JLS54|JPL37|-0.80%／1.88%|-0.55／-0.12|0.75%／0.33%|4／4|1／2|-1.37%／1.27%|
+|JLS54|JLR96|57.12%／54.77%|0.11／0.26|2.33%／2.15%|4／4|2／4|31.03%／34.64%|
+|JLS54|JLS33|2.74%／4.87%|0.10／0.37|0.00%／-0.40%|4／4|4／4|1.60%／3.37%|
+|JLS55|JYP06|1.58%／4.87%|-0.11／0.19|0.26%／-0.05%|4／4|1／2|1.67%／5.11%|
+|JLS55|JPL37|-2.47%／0.50%|-0.56／-0.15|0.67%／0.30%|4／4|1／2|-3.59%／-0.20%|
+|JLS55|JLR96|51.81%／51.03%|0.07／0.23|2.20%／2.05%|4／4|3／4|28.14%／32.77%|
+|JLS55|JLS33|-0.97%／2.13%|0.04／0.34|-0.11%／-0.51%|4／4|4／4|-0.70%／1.88%|
+|JLS56|JYP06|-24.01%／-21.23%|-1.57／-1.20|0.87%／0.88%|4／4|1／2|-23.33%／-21.85%|
+|JLS56|JPL37|-26.71%／-24.33%|-2.03／-1.54|1.32%／1.27%|4／4|1／2|-27.25%／-25.76%|
+|JLS56|JLR96|19.74%／18.34%|-1.30／-1.04|2.96%／3.01%|4／4|2／4|-3.59%／-1.55%|
+|JLS56|JLS33|-24.66%／-23.77%|-1.41／-1.15|0.59%／0.59%|4／4|4／4|-25.11%／-24.27%|
+
+平均总名义较高的一侧调低双核请求，从第一日重演，全部 24 个比较的误差均在 0.10 个百分点内。缩小核心会反过来改变第三仓额度，JLR96 的重演终值变化尤其大。现金配平保留已成交路径，和无息现金按比例混合，两者只作事后归因。JLS54 相对 JLS33 两档配平后终值和 Calmar 提高，原始两档终值反而较低。对 JPL37 两档配平后 Calmar 均未改善。
+
+|相对 JLS33|正常终值差|延迟一期|旧仓阻塞|核心减仓半量|第三仓半量|去布油|原生 94 期|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JLS54|-5.73%／-3.63%|-5.50%／-4.39%|-5.60%／-3.54%|-7.29%／-5.54%|-0.71%／-0.96%|-6.83%／-4.55%|-1.79%／-1.73%|
+|JLS55|-5.79%／-3.20%|-4.47%／-3.98%|-5.49%／-3.20%|-7.83%／-5.44%|-0.83%／-1.30%|-6.83%／-4.04%|-1.91%／-1.85%|
+|JLS56|-35.71%／-34.35%|-26.91%／-26.08%|-38.75%／-39.17%|-34.59%／-33.75%|-19.83%／-19.64%|-35.78%／-34.03%|-4.11%／-4.13%|
+
+相同场景双向重建。JLS54 和 JLS55 的常态及五个长窗压力情景未出现订单审批后 100% 越线，2024-02-29 核心减仓半量时决策端仍分别约 100.15%／100.14%。JLS56 延迟一期在 2021-11-12 两档审批越线。压力值是冲击模型结果，不等于强平概率或真实交易记录。原始预留并集的更保守诊断也保留在 breaches.csv 中。
+
+## 六　稳健性与机会成本
+
+|相对 JLS33|126 首|126 尾|252 首|252 尾|最大正段|前三占比|修正 DSR|扩窗终值差|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JLS54|40.00%／40.00%|30.00%／30.00%|20.00%／20.00%|0.00%／0.00%|30.61%／27.65%|70.94%／73.23%|100.00%／100.00%|-7.06%／-5.36%|
+|JLS55|40.00%／40.00%|30.00%／30.00%|20.00%／20.00%|0.00%／0.00%|32.66%／29.36%|76.82%／78.31%|100.00%／100.00%|-7.06%／-5.41%|
+|JLS56|20.00%／20.00%|10.00%／10.00%|0.00%／0.00%|0.00%／0.00%|62.41%／60.22%|100.00%／100.00%|100.00%／100.00%|-31.64%／-29.75%|
+
+非重叠窗口按共同收盘 Calmar，头尾两端均须达到 60%。504 期后每 126 期滚动验证，选择只用带一期隔离的历史。DSR 检验绝对净收益，无法单独证明相对增益。本轮 55 条八块 PBO 为 25.71%，合并历史共 400 条，去重 396 条六／八块 PBO 为 35.00%／51.43%，超过 20% 门槛。
+
+|对 JLS33|撤最佳后终值差|撤前三后终值差|邻域通过|验收|
+|---|---:|---:|---:|---:|
+|JLS54|-8.10%／-6.21%|-11.12%／-10.30%|2/4|未通过|
+|JLS55|-8.16%／-5.79%|-11.22%／-9.92%|2/4|未通过|
+|JLS56|-36.62%／-35.06%|-36.86%／-35.79%|0/4|未通过|
+
+按 13 个独立区段相对净对数增益排序，撤销新增干预并恢复 351 投票，跨段不清库存，全期撤回已精确对齐 JLS33。JLS54 和 JLS55 最佳段为 2023-01-26 至 2023-05-26。JLS56 仅有两个正段，交叉撤回两档最佳，上表前三列按现有两个正段合计，集中度证据不足。年度、邻域、时间外推、四基线逐项结果另附，独立前瞻不足，不能晋升。
+
+## 七　研究决定
+
+水和木。主成本 JLS55 在 493 个有回收差额的共同日中，加密得到部分或全部放行 110 期，半导体仅 21 期。新增状态机对后者大部分时间没有作用。与仅留现相比，压力成本深回撤天数从 47 升到 56，不保留这个状态机。
+
+土和金。相对 JLS54-E，JLS56 主成本有差额日少赚约 21 U，无差额日少赚约 34311 U。统一压力折扣覆盖 564／567 期，影响了大量日常核心风险。这里按实际路径分组，含历史库存延续的影响。停止把回收规则延伸为全组合日常降杠杆。
+
+火和周期。只去掉仓龄折扣时，JLS54-G0 的年化达到 376.45%／337.76%，回撤至少 20% 的天数增至 50／72。单独删除 5 种加密信号的对照都损失双成本年化。严格压缩结构时优先保留仓龄和原趋势许可，优先删除本轮新增的回流判断。
+
+下一步优先研究亏损最集中的高仓位阶段。按实际库存，把延续已有盈利趋势、亏损中的重新加仓和纯粹因预留减少而出现的加仓分开，先核对与当前信号是否重复。不要继续对本轮反弹和危机日期微调门槛。
+
+## 八　研究版本
+
+|对照|编号|
+|---|---:|
+|JYP06|Z8.JYP06@0.1.0|
+|JPL37|Z8.JPL37@0.1.0|
+|JLR96|Z8.JLR96@0.1.0|
+|JLS33|Z8.JLS33@0.1.0|
+
+|候选及复原对照|编号|结构／信号|冻结批次|
+|---|---:|---:|---:|
+|JLS54|Z8.JLS54@0.1.0|20／33|z8-jld-batch0_20261228|
+|JLS55|Z8.JLS55@0.1.0|20／35|z8-jld-batch1_20261228|
+|JLS56|Z8.JLS56@0.1.0|20／34|z8-jld-batch2_20261228|
+|JLS54-E|Z8.JLS54-E@0.1.0|19／32|z8-jld-batch0_20261228|
+|JLS54-R|Z8.JLS54-R@0.1.0|20／33|z8-jld-batch1_20261228|
+|JLS54-C|Z8.JLS54-C@0.1.0|20／33|z8-jld-batch2_20261228|
+|JLS54-V|Z8.JLS54-V@0.1.0|20／33|z8-jld-batch0_20261228|
+|JLS55-A|Z8.JLS55-A@0.1.0|20／35|z8-jld-batch1_20261228|
+|JLS55-C|Z8.JLS55-C@0.1.0|20／35|z8-jld-batch2_20261228|
+|JLS55-V|Z8.JLS55-V@0.1.0|20／35|z8-jld-batch0_20261228|
+|JLS56-D|Z8.JLS56-D@0.1.0|20／35|z8-jld-batch1_20261228|
+|JLS56-H|Z8.JLS56-H@0.1.0|20／34|z8-jld-batch2_20261228|
+|JLS56-O|Z8.JLS56-O@0.1.0|20／34|z8-jld-batch0_20261228|
+|JLS54-P2|Z8.JLS54-P2@0.1.0|20／33|z8-jld-batch1_20261228|
+|JLS54-P3|Z8.JLS54-P3@0.1.0|20／33|z8-jld-batch2_20261228|
+|JLS54-S|Z8.JLS54-S@0.1.0|20／33|z8-jld-batch0_20261228|
+|JLS54-U|Z8.JLS54-U@0.1.0|20／34|z8-jld-batch1_20261228|
+|JLS54-B|Z8.JLS54-B@0.1.0|20／33|z8-jld-batch2_20261228|
+|JLS55-P2|Z8.JLS55-P2@0.1.0|20／35|z8-jld-batch0_20261228|
+|JLS55-P3|Z8.JLS55-P3@0.1.0|20／35|z8-jld-batch1_20261228|
+|JLS55-S|Z8.JLS55-S@0.1.0|20／35|z8-jld-batch2_20261228|
+|JLS55-B|Z8.JLS55-B@0.1.0|20／35|z8-jld-batch0_20261228|
+|JLS56-P2|Z8.JLS56-P2@0.1.0|20／34|z8-jld-batch1_20261228|
+|JLS56-P3|Z8.JLS56-P3@0.1.0|20／34|z8-jld-batch2_20261228|
+|JLS56-S|Z8.JLS56-S@0.1.0|20／34|z8-jld-batch0_20261228|
+|JLS56-U|Z8.JLS56-U@0.1.0|20／35|z8-jld-batch1_20261228|
+|JLS56-B|Z8.JLS56-B@0.1.0|20／34|z8-jld-batch2_20261228|
+|JLS54-N10|Z8.JLS54-N10@0.1.0|20／33|z8-jld-batch0_20261228|
+|JLS54-N14|Z8.JLS54-N14@0.1.0|20／33|z8-jld-batch1_20261228|
+|JLS55-N5|Z8.JLS55-N5@0.1.0|20／35|z8-jld-batch2_20261228|
+|JLS55-N15|Z8.JLS55-N15@0.1.0|20／35|z8-jld-batch0_20261228|
+|JLS56-L40|Z8.JLS56-L40@0.1.0|20／34|z8-jld-batch1_20261228|
+|JLS56-L60|Z8.JLS56-L60@0.1.0|20／34|z8-jld-batch2_20261228|
+|JLS54-Xshort|Z8.JLS54-Xshort@0.1.0|19／32|z8-jld-batch0_20261228|
+|JLS54-Xunion|Z8.JLS54-Xunion@0.1.0|19／33|z8-jld-batch1_20261228|
+|JLS54-Xnobtc|Z8.JLS54-Xnobtc@0.1.0|19／32|z8-jld-batch2_20261228|
+|JLS54-Xpin|Z8.JLS54-Xpin@0.1.0|20／32|z8-jld-batch0_20261228|
+|JLS54-Xweak|Z8.JLS54-Xweak@0.1.0|20／32|z8-jld-batch1_20261228|
+|JLS54-Z|Z8.JLS54-Z@0.1.0|20／33|z8-jld-simplify_20261228|
+|JLS54-P|Z8.JLS54-P@0.1.0|20／33|z8-jld-simplify_20261228|
+|JLS54-G|Z8.JLS54-G@0.1.0|20／33|z8-jld-simplify_20261228|
+|JLS54-M|Z8.JLS54-M@0.1.0|19／32|z8-jld-simplify_20261228|
+|JLS55-Z|Z8.JLS55-Z@0.1.0|20／35|z8-jld-simplify_20261228|
+|JLS55-P|Z8.JLS55-P@0.1.0|20／35|z8-jld-simplify_20261228|
+|JLS55-G|Z8.JLS55-G@0.1.0|20／35|z8-jld-simplify_20261228|
+|JLS55-M|Z8.JLS55-M@0.1.0|19／34|z8-jld-simplify_20261228|
+|JLS56-Z|Z8.JLS56-Z@0.1.0|20／34|z8-j</pre><p><a href="../../research/z8-jld-report_20261228/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z8-jld-report_20261228/protocol.json">protocol.json</a></td><td><code>2ca61e7e7b67d30ec79b90593d498c19250e65d0dfbf26b98dbfcfa14d38a31e</code></td></tr><tr><td><a href="../../research/z8-jld-report_20261228/report.md">report.md</a></td><td><code>71bf939e7ba52b185648d038117d0e04a98d9afeb5b1398dea26e7983b8cb225</code></td></tr><tr><td><a href="../../research/z8-jld-report_20261228/results.json">results.json</a></td><td><code>a492e34143921d2ae4adbed71f35052d237d41521c417ca4916fa98882691309</code></td></tr><tr><td><a href="../../research/z8-jld-report_20261228/state.json">state.json</a></td><td><code>28d805ddf8e991f44cc14cd70b8587115d4a646df9adab67ea7dc0d5b4abd3d3</code></td></tr></tbody></table></div></section></main></body></html>
