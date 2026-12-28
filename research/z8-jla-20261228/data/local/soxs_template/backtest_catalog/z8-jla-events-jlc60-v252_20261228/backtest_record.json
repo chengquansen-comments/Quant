@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jla-events-jlc60-v252_20261228",
+  "title": "z8-jla-events-jlc60-v252_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "6d5451623ea9d8212032d667e8d74f38fb63847f5fdc5a959de5ef5b69cb7249",
+  "method_sources": {
+    "协议 · protocol.json": "5e1e82600a8459a89db42aeb6f7a1a374c7d3bc2928c638ef8dac2d85fde28ad",
+    "结果内记录 · results.json": "ca5b49e510452aedbfd74111b4ec72439019de6eaaf77bce61ee70bb61fa326f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "5e1e82600a8459a89db42aeb6f7a1a374c7d3bc2928c638ef8dac2d85fde28ad"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "5e1e82600a8459a89db42aeb6f7a1a374c7d3bc2928c638ef8dac2d85fde28ad",
+    "results.json": "671e7137bb1851b72ce0c2d6bbdb78913a35ded52b566221dedfd0f1fe34d430"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

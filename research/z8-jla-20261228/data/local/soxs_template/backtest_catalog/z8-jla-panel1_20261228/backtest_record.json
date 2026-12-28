@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jla-panel1_20261228",
+  "title": "z8-jla-panel1_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "f1854abed268a9d2b5c70f630bccf20f0796f4143dbaac7c499e0e085828afef",
+  "method_sources": {
+    "协议 · protocol.json": "eda3229d57eb0953c857b722b6de137a234de0cbff22c4e023d0beedbbc7db73",
+    "结果内记录 · results.json": "344d2d092f69720a5117712f908ceac13ec53c515ff88573e277f911a3937669"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "eda3229d57eb0953c857b722b6de137a234de0cbff22c4e023d0beedbbc7db73"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "eda3229d57eb0953c857b722b6de137a234de0cbff22c4e023d0beedbbc7db73",
+    "results.json": "c0c6ec5acb1e73a77ca1834f6d24afd6b054e18f9371d910203f0b0360046f45"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

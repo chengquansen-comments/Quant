@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jla-report_20261228",
+  "title": "JLC61 与 JLC62　三仓组合的收益来源与反证",
+  "status": "有结构化结果",
+  "methodology_sha256": "ef4c7cf514bda9fe223d6c7b8751ec36a3b3709839ae26602e4b4e609db1d1a5",
+  "method_sources": {
+    "协议 · protocol.json": "2ea77e56272db3552adcb76ec507ae040c3a0c4d5c1ea96f9f58908ab901d39b",
+    "结果内记录 · results.json": "4a792c4d376f95d49556b8cd9a2214cece5879e0726aba385aea7f1b5fd8be5b"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "2ea77e56272db3552adcb76ec507ae040c3a0c4d5c1ea96f9f58908ab901d39b"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "2ea77e56272db3552adcb76ec507ae040c3a0c4d5c1ea96f9f58908ab901d39b",
+    "report.md": "a4f39e3b04674bae4f08bb399498346df6b0a9bf7b90132d13896437250907c6",
+    "results.json": "f0dc8141a8d18da01361c858416dfa4e4ed5a8b6242ca8262fc3bde43379cfb7",
+    "state.json": "30dee3f0167afd0e2f20d6b69fe9edcc6b29cabfe62acb240a283455b67b2dbe"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
