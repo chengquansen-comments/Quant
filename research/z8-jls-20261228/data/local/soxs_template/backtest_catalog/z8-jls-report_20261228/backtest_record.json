@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jls-report_20261228",
+  "title": "JLR96 资金占用和深回撤复核",
+  "status": "有结构化结果",
+  "methodology_sha256": "3efc952dbe01ef7594ae01771c4d6bc9bc9f9135373dc68b19ac9c91738970c3",
+  "method_sources": {
+    "协议 · protocol.json": "a27ed4b7476afa9781011654f78030ec6eff18ab04b69564a552f596dd63e7e0",
+    "结果内记录 · results.json": "c26ce6a458b195c7dbb730c4d31ddef0d1b252bfb7680172d81b660f18dfea42"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "a27ed4b7476afa9781011654f78030ec6eff18ab04b69564a552f596dd63e7e0"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "a27ed4b7476afa9781011654f78030ec6eff18ab04b69564a552f596dd63e7e0",
+    "report.md": "24d6bc4f7c5cf22fcc045b2eeaee72ceed624cf72baf0beef8c06f1787fcc29b",
+    "results.json": "8446e99348278f410869cbd5bda8cbe8576a6290554df62c1167322ff7a04c82",
+    "state.json": "65953ce147b4bcbdf6a487a1daaa116cd02475f444319435f66e44a6c1444f10"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

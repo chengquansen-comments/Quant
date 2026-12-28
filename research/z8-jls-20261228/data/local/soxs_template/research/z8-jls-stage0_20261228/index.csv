@@ -1,0 +1,15 @@
+﻿key,cost,case,file
+JLS40,main,normal,normal-main-JLS40.npz
+JLS40,stress,normal,normal-stress-JLS40.npz
+JLS42,main,normal,normal-main-JLS42.npz
+JLS42,stress,normal,normal-stress-JLS42.npz
+JLS44,main,normal,normal-main-JLS44.npz
+JLS44,stress,normal,normal-stress-JLS44.npz
+JLS46,main,normal,normal-main-JLS46.npz
+JLS46,stress,normal,normal-stress-JLS46.npz
+JLS48,main,normal,normal-main-JLS48.npz
+JLS48,stress,normal,normal-stress-JLS48.npz
+JLS50,main,normal,normal-main-JLS50.npz
+JLS50,stress,normal,normal-stress-JLS50.npz
+JLS52,main,normal,normal-main-JLS52.npz
+JLS52,stress,normal,normal-stress-JLS52.npz

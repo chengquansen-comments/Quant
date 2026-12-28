@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLS41,main,single,single-main-JLS41.npz
+JLS41,stress,single,single-stress-JLS41.npz
+JLS41,main,stuck,stuck-main-JLS41.npz
+JLS41,stress,stuck,stuck-stress-JLS41.npz
+JLS41,main,half,half-main-JLS41.npz
+JLS41,stress,half,half-stress-JLS41.npz
+JLS41,main,half3,half3-main-JLS41.npz
+JLS41,stress,half3,half3-stress-JLS41.npz
+JLS41,main,exOil,exOil-main-JLS41.npz
+JLS41,stress,exOil,exOil-stress-JLS41.npz
+JLS41,main,native,native-main-JLS41.npz
+JLS41,stress,native,native-stress-JLS41.npz

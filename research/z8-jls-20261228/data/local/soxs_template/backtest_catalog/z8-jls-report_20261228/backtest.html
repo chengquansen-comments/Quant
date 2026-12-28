@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLR96 资金占用和深回撤复核</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>JLR96 资金占用和深回撤复核</h1><div>z8-jls-report_20261228 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>3efc952dbe01ef7594ae01771c4d6bc9bc9f9135373dc68b19ac9c91738970c3</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>a27ed4b7476afa9781011654f78030ec6eff18ab04b69564a552f596dd63e7e0</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z8.JLR96@0.1.0&quot;,
+  &quot;capital&quot;: 75000,
+  &quot;controls&quot;: {
+    &quot;JLR96&quot;: &quot;Z8.JLR96@0.1.0&quot;,
+    &quot;JPL37&quot;: &quot;Z8.JPL37@0.1.0&quot;,
+    &quot;JYP06&quot;: &quot;Z8.JYP06@0.1.0&quot;
+  },
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;clock&quot;: &quot;3526e44744e35a4c3848ef792e45843bd3a941cd49291fb4cb46005fc93ea3b1&quot;,
+    &quot;linked&quot;: {
+      &quot;z8-jlr-authorized-r1_20261228&quot;: &quot;07b40d9cb0493a691325e05d10875967c257a148eeb890f8467951657ff9ea6b&quot;,
+      &quot;z8-jlr-separate_20261228&quot;: &quot;d01e2cd4aca302190921718bf025ba5f70c201932ed72929fd14d13113b04475&quot;,
+      &quot;z8-jlr-strict-r1_20261228&quot;: &quot;7bde9e76eb8e96c134c44145883c3b9e11f3b89f97c0ca8ca68009d7eb2c03cd&quot;
+    },
+    &quot;official&quot;: &quot;3bf03fb55fc4d29bbbf206c751ea9834088a421be58c3e5e1ea597a0e778b9ed&quot;,
+    &quot;parent&quot;: &quot;b22dc2d8b91e16273a6d0d1e0c6592356f43e33dddd035258d0f8952f415539d&quot;,
+    &quot;rebuild&quot;: {
+      &quot;z8_jlr_bear.py&quot;: &quot;65f545e934fa17103b67717deb39964ecb864ac3302dbf0f2db4709d5b251588&quot;,
+      &quot;z8_jlr_check.py&quot;: &quot;b6c3b1b70474df725d26f666608505b7b40a795a9eab2f92aad62abf9e04d94d&quot;,
+      &quot;z8_jlr_combined.py&quot;: &quot;628dd36aedde5401b794de1ba2cfeb8fa7fc27ed80062a88ce957fce17728154&quot;,
+      &quot;z8_jlr_core.py&quot;: &quot;8da4493b8c6d60e82434a69b284645917c0d0f5288ec251896674c81c6992821&quot;,
+      &quot;z8_jlr_exposure.py&quot;: &quot;98444854cf03ed8918b62dca9960905be70487c4448616cba2693844bd5cce5a&quot;,
+      &quot;z8_jlr_exposure_r1.py&quot;: &quot;98e6afea3a2f9b951e80d106dd4250b1153b9b5497b5c23004b671bd6cb013e5&quot;,
+      &quot;z8_jlr_joint.py&quot;: &quot;99a79302363764358870b83172d50ac8775aae9627750a46eeedd86d2f779cb4&quot;,
+      &quot;z8_jlr_net.py&quot;: &quot;df22903d1df47bcf7a68878f751434bd5211fc386ae0d7951d2d42f39911747b&quot;,
+      &quot;z8_jlr_permit.py&quot;: &quot;79268de275c10de98e583a90a8a7d9b82c2d61102ceeda02e348e7e36ea20649&quot;,
+      &quot;z8_jlr_permit_r1.py&quot;: &quot;411c79f33fc140f358e49078446a3bb408f56ba4b18934b5ab65d3479196d7ce&quot;,
+      &quot;z8_jlr_permit_r2.py&quot;: &quot;7af81e6c6417f342164bff72ef3f19796f80f2711f654d06ab646691d20de4c8&quot;,
+      &quot;z8_jlr_proxy.py&quot;: &quot;747607a8a8e603258c91a2e302b8f98689d72f6ee9b6080d6fba1326643a07c0&quot;,
+      &quot;z8_jlr_recovery.py&quot;: &quot;c5a841fa509becb43b9166651ea9287b7034d22f8c2e2cca83037efab624065f&quot;,
+      &quot;z8_jlr_sector.py&quot;: &quot;5b2dddc57ef981d31dd243d3d84140a75adce8237f351b1201547138c3708120&quot;,
+      &quot;z8_jlr_separate.py&quot;: &quot;680d7b764f85febe20e99acbb15803ca158057549c81b8d5cfc461fe43a92174&quot;,
+      &quot;z8_jlr_shared.py&quot;: &quot;b0776476a0c4a71aa2a056ceee8181a43819043baf83b42840378665792e0a10&quot;,
+      &quot;z8_jlr_states.py&quot;: &quot;06a63e60a7b3ee2747db7a51db705aebc7d5c20b379baf0bd2c498c53a5054a1&quot;,
+      &quot;z8_jlr_trend.py&quot;: &quot;50fafa7645c93ddc538eae1afe77ee8db26665fe0f28f5daa1268e027fb0eb2f&quot;
+    },
+    &quot;review&quot;: &quot;4c6535fc473e117ac4440568f2cec2f9a7476acaafac23d74643bdc13685c29e&quot;,
+    &quot;scripts&quot;: {
+      &quot;z8_jpl_budget.py&quot;: &quot;3acf5a14dbc374c3863c6ee73789a1d181be8f5bc347f9786ce50eb0560ed719&quot;,
+      &quot;z8_jpl_small.py&quot;: &quot;5c64c2585710fee412ede1c9d4ba38f7c127b6b20e341df203d9073f77edcade&quot;,
+      &quot;z8_jpl_study.py&quot;: &quot;beef6dcb782f49ae4c4b9377313295d1dea442c617fa0be709893ff1f1d5488d&quot;,
+      &quot;z8_jpl_study_r1.py&quot;: &quot;a12a6406ecd321a51a09b37abbcd48280a4d325b7512b50fe96c3717d765bdab&quot;,
+      &quot;z8_jpl_study_r2.py&quot;: &quot;c8befe2e06e6c105e180b88d5e59a38a7935d222e1b825845ce9fe6b28871f03&quot;
+    },
+    &quot;scriptsJLS&quot;: {
+      &quot;z8_jls_audit.py&quot;: &quot;7a73ea1d4c5b4f446f485fc6dd0206309e9dca1c2dbd1b8a99c3490b6e06100e&quot;,
+      &quot;z8_jls_check.py&quot;: &quot;b9c0125002640c64d45b9dc9c62b80a07809c2fe530c02ab5454be391f5fb583&quot;,
+      &quot;z8_jls_flow.py&quot;: &quot;b23de245a4e561e1b363999cc8f3d33acd2b33cea7cf2a677e79f4de3b919ce1&quot;,
+      &quot;z8_jls_model.py&quot;: &quot;1b68fa96cffa7fa8afbfca13cb9d5daffac946ed9d9226a1584b99e7a53f41ed&quot;,
+      &quot;z8_jls_precision.py&quot;: &quot;a26a5be1107003b95620c0e1ff41a477769e8da306ddff1bac66e9dbe85d0174&quot;,
+      &quot;z8_jls_report.py&quot;: &quot;789edb81c618d6b7f135619b093f549539b7142e8164319a78ed9a2f78e0795e&quot;,
+      &quot;z8_jls_sim.py&quot;: &quot;c834add710736e8b176ede98905af6b453b8f2b9556bc422ae9fbede121c8847&quot;,
+      &quot;z8_jls_stage.py&quot;: &quot;2d54ebc69ff5a6c6b3414e7ab8c5c5dc58f1256a55c000aab5a93357f718365e&quot;,
+      &quot;z8_jls_withdraw.py&quot;: &quot;ab05e4009d5b996cb6d0f4a91df9e98a08f3b079ce89bd6eb44eaab9719edf85&quot;
+    },
+    &quot;sources&quot;: {
+      &quot;z8-jms06-10_20261228\\02-targets&quot;: &quot;80fb3bcda0d61717374319170e56d41b8ddd777c2f1262b3b78ca7a4619a7a8d&quot;,
+      &quot;z8-jms06-10_20261228\\11-select&quot;: &quot;947d873b37c38e32e60409618510554c990b27991a291d2df4bb6fdfe5891fd5&quot;,
+      &quot;z8-jyp-lock-cases_20261228&quot;: &quot;320ba08615936a56c3d0b36ecd7716fd2b4a5ab392e502a8bb3c11b34fbb0283&quot;,
+      &quot;z8-jyp-lock-main_20261228&quot;: &quot;3a931eff88bc523143ed020ad6b0f53f782b18e78d6f00a8af873009425c15c6&quot;,
+      &quot;z8-sv37_20261228\\inside&quot;: &quot;a0c393d6228e0e3a67a8870e91f13e96edddc5ed75c38743d1647a24b890df86&quot;,
+      &quot;z8-sv37_20261228\\parity&quot;: &quot;df8683e04cd0c7ed79f90b3eee077955e68e94a1bf6935ea4f078a527bc52070&quot;,
+      &quot;z8-sv37_20261228\\portfolio&quot;: &quot;72b75d62b7c2132956563f0f069adf67b42278107f6209600fa33928eaabbed9&quot;
+    },
+    &quot;sourcesJLS&quot;: {
+      &quot;z8-jls-audit_20261228&quot;: &quot;21235353697c693ccb8b467fddcd0d94c1234b39d3cc8a97ff0c11482d18b174&quot;,
+      &quot;z8-jls-check-jls06_20261228&quot;: &quot;7fd3ebebde86787209d27d94d43803b67b185a502ce21439c155b84ac5990482&quot;,
+      &quot;z8-jls-check-jls21_20261228&quot;: &quot;3144773219e4ff1d783d2adbf6b987a98793b639bc5d633742eac614625c487e&quot;,
+      &quot;z8-jls-check-jls33-r1_20261228&quot;: &quot;82af8d54be6be286d7fa9a4a8b7e2675acd10cd8b22f7ea895e6a58c689c6271&quot;,
+      &quot;z8-jls-check-jls40_20261228&quot;: &quot;2f2c8880fe06740e9c23638bae38b56a6ee2b707373eb197f4047f91552c94c3&quot;,
+      &quot;z8-jls-check-jls41_20261228&quot;: &quot;80805ff57d2911729ab40a5a248c5d2bb07f82644b97ddc46a592ed929ad176a&quot;,
+      &quot;z8-jls-flow0_20261228&quot;: &quot;15adc172c2b95e3e33f6e09b91455e826879f7f3d9b557a5b90fcbf4aa3ef6fe&quot;,
+      &quot;z8-jls-flow1_20261228&quot;: &quot;fe075051577f769813c4480b218e7747398c0191aa1f57ff27e4c4c3d20d086c&quot;,
+      &quot;z8-jls-inputs_20261228&quot;: &quot;abb9305417f44b9aa7110df7f677a7303e91d7235e8e3c7c1e29fb852f5e71ed&quot;,
+      &quot;z8-jls-sim0_20261228&quot;: &quot;32ea4372f7fae2c45549955dc52380d47b9c74ef00f1a71d02ff48f333338a9d&quot;,
+      &quot;z8-jls-sim1_20261228&quot;: &quot;a000d1df0ed7111a858d7217b3e26650dbd315a32d79f7027b446d5dc22fbf67&quot;,
+      &quot;z8-jls-stage0_20261228&quot;: &quot;aca0bfa023c261dd3da890eceb64e33a3d8c8c75384d7d69a42b552eee4c8193&quot;,
+      &quot;z8-jls-stage1_20261228&quot;: &quot;6f987e932712c3834419b1bc5f919ea8760dbeabb50da904a68ec41c9acdf745&quot;,
+      &quot;z8-jls-withdraw-jls33_20261228&quot;: &quot;a343026759473939db88c8af829cad4a12b1320c1763913d1a25bf01894e343c&quot;,
+      &quot;z8-jls-withdraw-jls40_20261228&quot;: &quot;a79a4b5b1b1afdaebe52d1348df66ed67ff6806093c6e4d9272bc06ef9977135&quot;,
+      &quot;z8-jls-withdraw-jls41_20261228&quot;: &quot;8d2cef9e79e86ce930600400c39190d943cb407065e5259b61a229d9efed2a1e&quot;
+    },
+    &quot;sv&quot;: &quot;2d241b899b22f9eedb255ec182c58119444475a09d86e1be446f1bc4a8af4bd8&quot;
+  },
+  &quot;execution&quot;: &quot;日线共同收盘，UTC20加密截止，北京08首挂，分钟只结算。V7沿用保护时钟与资金系数，用各自主仓净值和名义重建。固定75,000，日历回撤，复合净收益指数。加密原上游资金与防守乘数固定。第三仓次开代理，旧仓未平不释放。历史已见，无前瞻。&quot;,
+  &quot;parameters&quot;: {
+    &quot;clocks&quot;: &quot;按完成的UTC20加密日线与纽约正式收盘较晚者决策，既有08时报价，分钟仅估成交，分界2025-09-05。禁止小时线买卖点。用原JPL37固定BTC周期、HYPE独立打分、非正常档、底部防守与314/355、345基础执行。&quot;,
+    &quot;counts&quot;: {
+      &quot;JLS00&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS01&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS02&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS03&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS04&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS05&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 32
+      },
+      &quot;JLS06&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS07&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS08&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS09&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS10&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS11&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS12&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS13&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS14&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS15&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS16&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS17&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 31
+      },
+      &quot;JLS18&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS19&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS20&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS21&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS22&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS23&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS24&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS25&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS26&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS27&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS28&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS29&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS30&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS31&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS32&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS33&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS34&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS35&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS36&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS37&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS39&quot;: {
+        &quot;groups&quot;: 19,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      },
+      &quot;JLS40&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS41&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS42&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS43&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS44&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS45&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS46&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS47&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS48&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS49&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS50&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 34
+      },
+      &quot;JLS51&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS52&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 35
+      },
+      &quot;JLS53&quot;: {
+        &quot;groups&quot;: 20,
+        &quot;inside&quot;: 1,
+        &quot;signals&quot;: 33
+      }
+    },
+    &quot;details&quot;: {
+      &quot;bindings&quot;: {
+        &quot;z8-jls-audit_20261228&quot;: &quot;21235353697c693ccb8b467fddcd0d94c1234b39d3cc8a97ff0c11482d18b174&quot;,
+        &quot;z8-jls-check-jls06_20261228&quot;: &quot;7fd3ebebde86787209d27d94d43803b67b185a502ce21439c155b84ac5990482&quot;,
+        &quot;z8-jls-check-jls21_20261228&quot;: &quot;3144773219e4ff1d783d2adbf6b987a98793b639bc5d633742eac614625c487e&quot;,
+        &quot;z8-jls-check-jls33-r1_20261228&quot;: &quot;82af8d54be6be286d7fa9a4a8b7e2675acd10cd8b22f7ea895e6a58c689c6271&quot;,
+        &quot;z8-jls-check-jls40_20261228&quot;: &quot;2f2c8880fe06740e9c23638bae38b56a6ee2b707373eb197f4047f91552c94c3&quot;,
+        &quot;z8-jls-check-jls41_20261228&quot;: &quot;80805ff57d2911729ab40a5a248c5d2bb07f82644b97ddc46a592ed929ad176a&quot;,
+        &quot;z8-jls-flow0_20261228&quot;: &quot;15adc172c2b95e3e33f6e09b91455e826879f7f3d9b557a5b90fcbf4aa3ef6fe&quot;,
+        &quot;z8-jls-flow1_20261228&quot;: &quot;fe075051577f769813c4480b218e7747398c0191aa1f57ff27e4c4c3d20d086c&quot;,
+        &quot;z8-jls-inputs_20261228&quot;: &quot;abb9305417f44b9aa7110df7f677a7303e91d7235e8e3c7c1e29fb852f5e71ed&quot;,
+        &quot;z8-jls-sim0_20261228&quot;: &quot;32ea4372f7fae2c45549955dc52380d47b9c74ef00f1a71d02ff48f333338a9d&quot;,
+        &quot;z8-jls-sim1_20261228&quot;: &quot;a000d1df0ed7111a858d7217b3e26650dbd315a32d79f7027b446d5dc22fbf67&quot;,
+        &quot;z8-jls-stage0_20261228&quot;: &quot;aca0bfa023c261dd3da890eceb64e33a3d8c8c75384d7d69a42b552eee4c8193&quot;,
+        &quot;z8-jls-stage1_20261228&quot;: &quot;6f987e932712c3834419b1bc5f919ea8760dbeabb50da904a68ec41c9acdf745&quot;,
+        &quot;z8-jls-withdraw-jls33_20261228&quot;: &quot;a343026759473939db88c8af829cad4a12b1320c1763913d1a25bf01894e343c&quot;,
+        &quot;z8-jls-withdraw-jls40_20261228&quot;: &quot;a79a4b5b1b1afdaebe52d1348df66ed67ff6806093c6e4d9272bc06ef9977135&quot;,
+        &quot;z8-jls-withdraw-jls41_20261228&quot;: &quot;8d2cef9e79e86ce930600400c39190d943cb407065e5259b61a229d9efed2a1e&quot;
+      },
+      &quot;checks&quot;: [
+        &quot;JLS06&quot;,
+        &quot;JLS21&quot;,
+        &quot;JLS33&quot;,
+        &quot;JLS40&quot;,
+        &quot;JLS41&quot;
+      ],
+      &quot;neighbors&quot;: {
+        &quot;JLS01&quot;: [
+          &quot;JLS02&quot;,
+          &quot;JLS03&quot;
+        ],
+        &quot;JLS06&quot;: [
+          &quot;JLS08&quot;,
+          &quot;JLS09&quot;,
+          &quot;JLS10&quot;,
+          &quot;JLS11&quot;,
+          &quot;JLS12&quot;,
+          &quot;JLS13&quot;,
+          &quot;JLS18&quot;,
+          &quot;JLS19&quot;
+        ],
+        &quot;JLS20&quot;: [
+          &quot;JLS32&quot;,
+          &quot;JLS33&quot;
+        ],
+        &quot;JLS21&quot;: [
+          &quot;JLS22&quot;,
+          &quot;JLS23&quot;,
+          &quot;JLS24&quot;,
+          &quot;JLS25&quot;,
+          &quot;JLS26&quot;,
+          &quot;JLS27&quot;,
+          &quot;JLS28&quot;,
+          &quot;JLS29&quot;
+        ],
+        &quot;JLS33&quot;: [
+          &quot;JLS20&quot;,
+          &quot;JLS53&quot;
+        ],
+        &quot;JLS40&quot;: [
+          &quot;JLS41&quot;,
+          &quot;JLS42&quot;,
+          &quot;JLS43&quot;,
+          &quot;JLS44&quot;,
+          &quot;JLS45&quot;,
+          &quot;JLS46&quot;,
+          &quot;JLS47&quot;,
+          &quot;JLS48&quot;
+        ]
+      },
+      &quot;precision&quot;: &quot;若原空间大于1e-10但正预留小于等于1e-10权益，将未承诺的现金向上取整至min(空间,1e-9)，最多0.000075 U。不放大目标，不放宽原断言。JLS33重对常态及成功原情景。&quot;
+    },
+    &quot;events&quot;: [
+      [
+        0,
+        265
+      ],
+      [
+        265,
+        328
+      ],
+      [
+        328,
+        412
+      ],
+      [
+        412,
+        514
+      ],
+      [
+        514,
+        577
+      ],
+      [
+        577,
+        658
+      ],
+      [
+        658,
+        779
+      ],
+      [
+        779,
+        900
+      ],
+      [
+        900,
+        966
+      ],
+      [
+        966,
+        1040
+      ],
+      [
+        1040,
+        1129
+      ],
+      [
+        1129,
+        1192
+      ],
+      [
+        1192,
+        1300
+      ]
+    ],
+    &quot;models&quot;: {
+      &quot;JLS00&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS01&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS02&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.55,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS03&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.65,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS04&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;park&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS05&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS06&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS07&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;CV&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS08&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.125,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS09&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.375,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS10&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.55,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS11&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.65,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS12&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.1,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS13&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.15
+      },
+      &quot;JLS14&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: false,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS15&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS16&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;C&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS17&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 1.0,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS18&quot;: {
+        &quot;age&quot;: 10,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS19&quot;: {
+        &quot;age&quot;: 14,
+        &quot;brake&quot;: 0.25,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;pool&quot;: 0.6,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS20&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS21&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS22&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.75,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS23&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.25,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS24&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 1.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS25&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS26&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.45,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS27&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.55,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS28&quot;: {
+        &quot;age&quot;: 10,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS29&quot;: {
+        &quot;age&quot;: 14,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS30&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 0.55,
+        &quot;power&quot;: 0.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS31&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 0.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS32&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 1.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS33&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS34&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS35&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.5,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS36&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;unchanged&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS37&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;firm&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS39&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: false,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS40&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS41&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.0,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS42&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 2.0,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS43&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS44&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 3.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS45&quot;: {
+        &quot;age&quot;: 10,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS46&quot;: {
+        &quot;age&quot;: 14,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS47&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.45,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS48&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.55,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS49&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;NORMAL&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS50&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: null,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS51&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;unchanged&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS52&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 1.5,
+        &quot;only&quot;: [
+          &quot;ATTACK&quot;
+        ],
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 2.5,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;firm&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      },
+      &quot;JLS53&quot;: {
+        &quot;age&quot;: 12,
+        &quot;brake&quot;: 0.0,
+        &quot;kind&quot;: &quot;boost&quot;,
+        &quot;kmax&quot;: 0.0,
+        &quot;only&quot;: null,
+        &quot;pool&quot;: 1.0,
+        &quot;power&quot;: 3.0,
+        &quot;radius&quot;: 0.5,
+        &quot;sector&quot;: &quot;guarded&quot;,
+        &quot;shield&quot;: true,
+        &quot;side&quot;: &quot;V&quot;,
+        &quot;start&quot;: 0.05,
+        &quot;vote&quot;: true,
+        &quot;width&quot;: 0.1
+      }
+    },
+    &quot;principles&quot;: {
+      &quot;family&quot;: &quot;JLS00须逐项复现原版。01只缩额度，06主方案，07双核，05关闭折扣，14关闭DEEP豁免，15只约束，16只加密，17只平分。主邻域及01窄邻域另列。盲区包括同上游历史、代理合约、评估过的结构及滞后风险。全部已见历史。&quot;,
+      &quot;goal&quot;: &quot;JLR96的第三仓持仓名义与预留本金分别看全窗均值10%至12%，不使用全期均值作当日目标。优先减少超过20%独立水下段次数，日历最大回撤不增加，成本两档全期及前段年化不降，后段单列。四段原DEEP期间V7净现金不减，广义ATTACK另计。不能用别的仓补足。三对照独立判定。&quot;,
+      &quot;robustness&quot;: &quot;不减z2-robustness@1.0.0。6/8块PBO≤20%，DSR≥95%，126/252正反向Calmar胜率均≥60%，最大正段≤30%，前三≤60%，邻域≥70%，撤最佳、整体延迟一期、等实际敞口均须双成本占优。504期后每126期隔离一期滚动。单移、阻塞、核心和第三仓半量、去油及原生。全族含失败路径和旧版，匹配另列，历史不记前瞻。&quot;,
+      &quot;rule&quot;: &quot;先把第三仓新增可用上限乘pool，再按原2.5和5点节奏，旧仓未卖不释放。boost原1.5，park为1。无投票时原增强平分。回撤取上期结算后共同收盘净值相对历史峰值，目标折扣=brake×clip((回撤-start)/width,0,1)。状态改变首步6.25点，同方向续步12.5点，恢复同节奏。和仓龄折扣取严，不连乘。V作用全V7，C全加密。shield消除DEEP时的额外V约束，仍分步解锁。硬性压力规则始终优先，额外折扣不释放旧风险。沿用JLR96时钟、费用、第三仓次开、逐日结算及周末估值，固定75000 U主压，原生94期另起。&quot;,
+      &quot;thesis&quot;: &quot;第三仓只接核心释放额度的一部分，避免在余量充足的日子持续重仓。预留和下单用同一上限，先处理旧义务。用账户已实现的复合曲线回撤限制普通V7风险，另测是否也约束加密。原DEEP方向不变，检验整理期反复亏损和强反弹冲突。若缩量后核心恶化，优势集中，或丢掉反弹则反证。&quot;
+    },
+    &quot;scope&quot;: &quot;以JPL37为母版，固定原上游许可、份额与时钟，按全组合统一重算。市场指数由固定75000执行收益复合，现金另计。主压10/30bp，日历最大回撤，独立窗口共同收盘Calmar。保留15%及20%次数、深度回撤天数、资金费、调拨、占用、费用、尾部损失及成交量。半导体三账户，日级代理。第三仓次开，旧仓未退不释放。已见历史，禁止委托和自动晋升。&quot;,
+    &quot;windows&quot;: [
+      [
+        &quot;all&quot;,
+        0,
+        1300
+      ],
+      [
+        &quot;pre&quot;,
+        0,
+        982
+      ],
+      [
+        &quot;post&quot;,
+        982,
+        1300
+      ]
+    ]
+  },
+  &quot;scoring&quot;: &quot;双成本较低共同Calmar。先检查生存、占用、深回撤和年化，三基线全列。无独立前瞻不晋级。&quot;,
+  &quot;strategy_id&quot;: &quot;Z8.JLS-report&quot;,
+  &quot;strategy_version&quot;: &quot;0.1.0&quot;,
+  &quot;variants&quot;: {
+    &quot;JLR96&quot;: &quot;Z8.JLR96@0.1.0&quot;,
+    &quot;JLS00&quot;: &quot;Z8.JLS00@0.1.0&quot;,
+    &quot;JLS01&quot;: &quot;Z8.JLS01@0.1.0&quot;,
+    &quot;JLS02&quot;: &quot;Z8.JLS02@0.1.0&quot;,
+    &quot;JLS03&quot;: &quot;Z8.JLS03@0.1.0&quot;,
+    &quot;JLS04&quot;: &quot;Z8.JLS04@0.1.0&quot;,
+    &quot;JLS05&quot;: &quot;Z8.JLS05@0.1.0&quot;,
+    &quot;JLS06&quot;: &quot;Z8.JLS06@0.1.0&quot;,
+    &quot;JLS07&quot;: &quot;Z8.JLS07@0.1.0&quot;,
+    &quot;JLS08&quot;: &quot;Z8.JLS08@0.1.0&quot;,
+    &quot;JLS09&quot;: &quot;Z8.JLS09@0.1.0&quot;,
+    &quot;JLS10&quot;: &quot;Z8.JLS10@0.1.0&quot;,
+    &quot;JLS11&quot;: &quot;Z8.JLS11@0.1.0&quot;,
+    &quot;JLS12&quot;: &quot;Z8.JLS12@0.1.0&quot;,
+    &quot;JLS13&quot;: &quot;Z8.JLS13@0.1.0&quot;,
+    &quot;JLS14&quot;: &quot;Z8.JLS14@0.1.0&quot;,
+    &quot;JLS15&quot;: &quot;Z8.JLS15@0.1.0&quot;,
+    &quot;JLS16&quot;: &quot;Z8.JLS16@0.1.0&quot;,
+    &quot;JLS17&quot;: &quot;Z8.JLS17@0.1.0&quot;,
+    &quot;JLS18&quot;: &quot;Z8.JLS18@0.1.0&quot;,
+    &quot;JLS19&quot;: &quot;Z8.JLS19@0.1.0&quot;,
+    &quot;JLS20&quot;: &quot;Z8.JLS20@0.1.0&quot;,
+    &quot;JLS21&quot;: &quot;Z8.JLS21@0.1.0&quot;,
+    &quot;JLS22&quot;: &quot;Z8.JLS22@0.1.0&quot;,
+    &quot;JLS23&quot;: &quot;Z8.JLS23@0.1.0&quot;,
+    &quot;JLS24&quot;: &quot;Z8.JLS24@0.1.0&quot;,
+    &quot;JLS25&quot;: &quot;Z8.JLS25@0.1.0&quot;,
+    &quot;JLS26&quot;: &quot;Z8.JLS26@0.1.0&quot;,
+    &quot;JLS27&quot;: &quot;Z8.JLS27@0.1.0&quot;,
+    &quot;JLS28&quot;: &quot;Z8.JLS28@0.1.0&quot;,
+    &quot;JLS29&quot;: &quot;Z8.JLS29@0.1.0&quot;,
+    &quot;JLS30&quot;: &quot;Z8.JLS30@0.1.0&quot;,
+    &quot;JLS31&quot;: &quot;Z8.JLS31@0.1.0&quot;,
+    &quot;JLS32&quot;: &quot;Z8.JLS32@0.1.0&quot;,
+    &quot;JLS33&quot;: &quot;Z8.JLS33@0.1.0&quot;,
+    &quot;JLS34&quot;: &quot;Z8.JLS34@0.1.0&quot;,
+    &quot;JLS35&quot;: &quot;Z8.JLS35@0.1.0&quot;,
+    &quot;JLS36&quot;: &quot;Z8.JLS36@0.1.0&quot;,
+    &quot;JLS37&quot;: &quot;Z8.JLS37@0.1.0&quot;,
+    &quot;JLS39&quot;: &quot;Z8.JLS39@0.1.0&quot;,
+    &quot;JLS40&quot;: &quot;Z8.JLS40@0.1.0&quot;,
+    &quot;JLS41&quot;: &quot;Z8.JLS41@0.1.0&quot;,
+    &quot;JLS42&quot;: &quot;Z8.JLS42@0.1.0&quot;,
+    &quot;JLS43&quot;: &quot;Z8.JLS43@0.1.0&quot;,
+    &quot;JLS44&quot;: &quot;Z8.JLS44@0.1.0&quot;,
+    &quot;JLS45&quot;: &quot;Z8.JLS45@0.1.0&quot;,
+    &quot;JLS46&quot;: &quot;Z8.JLS46@0.1.0&quot;,
+    &quot;JLS47&quot;: &quot;Z8.JLS47@0.1.0&quot;,
+    &quot;JLS48&quot;: &quot;Z8.JLS48@0.1.0&quot;,
+    &quot;JLS49&quot;: &quot;Z8.JLS49@0.1.0&quot;,
+    &quot;JLS50&quot;: &quot;Z8.JLS50@0.1.0&quot;,
+    &quot;JLS51&quot;: &quot;Z8.JLS51@0.1.0&quot;,
+    &quot;JLS52&quot;: &quot;Z8.JLS52@0.1.0&quot;,
+    &quot;JLS53&quot;: &quot;Z8.JLS53@0.1.0&quot;,
+    &quot;JPL37&quot;: &quot;Z8.JPL37@0.1.0&quot;,
+    &quot;JYP06&quot;: &quot;Z8.JYP06@0.1.0&quot;
+  },
+  &quot;windows&quot;: [
+    &quot;2021-10-06&quot;,
+    &quot;2025-09-05&quot;,
+    &quot;2026-12-10&quot;
+  ]
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>c26ce6a458b195c7dbb730c4d31ddef0d1b252bfb7680172d81b660f18dfea42</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;Z8.JLS-report&quot;
+}</pre></details></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># JLR96 资金占用和深回撤复核
+
+2026 年 12 月 28 日　｜　52 条新路径，3 个独立对照，1 条原版对账路径。结论只适用于已见历史。
+
+## 一　占用降下来了，深回撤仍在
+
+没有一个版本同时改善无 HYPE 段、保住年化和半导体深跌收益、减少两档 20% 回撤且不加深最大回撤。仅 JLS33 同时把两类第三仓均值降到 10% 至 12% 且提高前段两档年化。它可以用作资金分配对照。正式 JYP06 保留，JLR96 继续作为精简母版。没有可晋升方案。
+
+2021-10-06 至 2026-12-10，共 1300 个共同收益期。固定 75000 U 执行，每期扣费收益按比例复合为指数。指数年化和终值倍数不代表按不断增长的账户下单。现金单独累计。主／压成本沿用 10／30 基点和原资金费、调拨费用、成交及结算模型。决策等纽约收盘与 UTC 20 时加密信号均完成，既有北京时间 08 时流程和第三仓次开。分钟数据只用于成交，未引入小时买卖点。长窗沿用冻结上游，含半导体代理，94 期原生另起账。
+
+|版本|组／项|指数年化|日历最大回撤|超过20%次数|至少20%天数|第三仓持仓名义|预留本金|总名义|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|40／71|351.87%／314.76%|22.69%／24.31%|1／2|2／14|10.76%／10.99%|13.61%／13.82%|75.41%／75.59%|
+|JPL37|38／65|358.82%／320.49%|22.40%／24.02%|1／2|2／13|10.73%／10.88%|13.55%／13.68%|75.69%／75.81%|
+|JLR96|20／32|362.72%／322.13%|21.90%／23.74%|4／4|10／26|15.32%／15.44%|16.95%／17.09%|79.37%／79.48%|
+|JLS02|20／33|355.22%／316.50%|22.52%／23.99%|4／4|18／42|10.93%／11.02%|11.79%／11.89%|76.56%／76.64%|
+|JLS06|20／34|326.82%／290.91%|22.86%／24.76%|4／4|19／56|11.72%／11.79%|12.65%／12.73%|75.78%／75.67%|
+|JLS20|20／33|364.99%／326.02%|23.46%／25.07%|4／4|19／45|10.82%／10.94%|12.15%／12.25%|77.03%／77.15%|
+|JLS21|20／34|297.04%／261.66%|23.43%／24.92%|3／3|17／50|10.82%／10.94%|12.15%／12.25%|74.23%／74.19%|
+|JLS33|20／33|364.34%／325.74%|23.58%／25.18%|4／4|19／46|10.25%／10.35%|11.54%／11.62%|76.69%／76.80%|
+|JLS40|20／35|351.75%／312.39%|22.55%／23.99%|3／4|16／37|10.25%／10.35%|11.54%／11.62%|75.34%／75.27%|
+|JLS41|20／35|340.58%／301.81%|22.55%／23.99%|3／3|15／29|10.25%／10.35%|11.54%／11.62%|74.11%／74.02%|
+
+左主右压。深度按自然日估值，从前高回到前高算一段，反复跨线只记一次。持仓名义按实际模拟持有的第三仓市值，预留本金含未支用承诺和未退出旧仓，两者分开观察，不相加。它们都不是交易所保证金。原第三仓可用上限为实际闲余空间与 50% 上限的较小值，开仓先 2.5 点、后续最多 5 点，未卖出资金不可动用。
+
+## 二　五行和周期如何转成可检验的约束
+
+水看可动用资金。JLS02 给原可用上限固定乘 55%。JLS20 和 JLS33 先看两核心与旧仓占用后的当日净空，再将上限乘以 min(1, 净空 / 50%) 的 2 次方或 2.5 次方。空间达到一半沿用原上限。这里只调整同一供给公式，原第三仓月度选强和 1.5 倍许可保留。11% 是事前核查区间中心，不把全窗均值反馈给当日交易。
+
+木和火看趋势许可及延续。保留 JLR96 加密状态和半导体原 DEEP 进攻。土和金看风险承载与限制。JLS06 取消增强投票，账户回撤从 5% 到 15% 时对 V7 渐进收紧至 25%，与仓龄取严。JLS21 在 JLS20 上把每日半导体方向敏感度上限设为 2。JLS40 和 JLS41 只在普通反弹 ATTACK 期间把这一上限设为 1.5 和 1。以负三倍 SOXS、正三倍 SOXL、正一倍 SPY 的有符号名义合计取绝对值，再除以账户金额。与原压力约束取严，共用一次审批和恢复，第一步 6.25 点、续步 12.5 点。旧仓仍计风险。
+
+JLS21 相对 JLS20 的主成本半导体净现金损失主要来自普通趋势 NORMAL。持续压低所有状态会丢失强趋势。只在 ATTACK 限额能保留后段大部分趋势，但当年深跌后的反弹也参与了盈利。解除后的分步恢复可能延续到 DEEP。
+
+## 三　分段检验
+
+无 HYPE，2021-10-06 至 2025-09-05，982 期
+
+|版本|组／项|指数年化|日历最大回撤|超过20%次数|至少20%天数|第三仓持仓名义|预留本金|总名义|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|40／71|271.63%／239.78%|22.69%／24.31%|1／2|2／14|11.33%／11.63%|14.45%／14.73%|75.53%／75.76%|
+|JPL37|38／65|278.49%／245.35%|22.40%／24.02%|1／2|2／13|11.30%／11.49%|14.37%／14.55%|75.88%／76.03%|
+|JLR96|20／32|272.43%／238.96%|21.66%／23.74%|3／3|8／24|15.55%／15.73%|17.35%／17.56%|79.42%／79.56%|
+|JLS33|20／33|276.17%／244.29%|23.58%／25.18%|3／3|17／44|11.06%／11.19%|12.46%／12.56%|77.08%／77.20%|
+|JLS40|20／35|262.74%／230.08%|22.55%／23.99%|2／3|14／35|11.06%／11.19%|12.46%／12.56%|75.29%／75.18%|
+|JLS41|20／35|250.93%／218.94%|22.55%／23.99%|2／2|13／27|11.06%／11.19%|12.46%／12.56%|73.66%／73.52%|
+
+含 HYPE，2025-09-05 至 2026-12-10，318 期
+
+|版本|组／项|指数年化|日历最大回撤|超过20%次数|至少20%天数|第三仓持仓名义|预留本金|总名义|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|40／71|728.69%／669.83%|19.75%／19.96%|0／0|0／0|8.98%／9.00%|11.02%／11.03%|75.03%／75.06%|
+|JPL37|38／65|733.53%／674.38%|19.75%／19.96%|0／0|0／0|8.97%／8.98%|11.01%／11.02%|75.12%／75.14%|
+|JLR96|20／32|807.26%／733.85%|21.90%／22.25%|1／1|2／2|14.61%／14.55%|15.71%／15.64%|79.20%／79.25%|
+|JLS33|20／33|792.30%／722.65%|21.87%／22.22%|1／1|2／2|7.74%／7.77%|8.68%／8.74%|75.49%／75.56%|
+|JLS40|20／35|792.30%／722.65%|21.87%／22.22%|1／1|2／2|7.74%／7.77%|8.68%／8.74%|75.49%／75.56%|
+|JLS41|20／35|792.30%／722.65%|21.87%／22.22%|1／1|2／2|7.74%／7.77%|8.68%／8.74%|75.49%／75.56%|
+
+延用连续库存，只在统计时重置分段峰值。前后时期同时改变了行情和篮子，不能把前后差归因给 HYPE。JLS33 对 JLR96 的前段相对终值 +3.98%／+6.30%，仍低于 JPL37 的前段年化。后段相对终值 −2.08%／−1.69%。后段没有 ATTACK 和 DEEP，三个版本后段相同，不能当作三份独立支持。
+
+|版本|指数终值倍数|Calmar|Sharpe|Sortino|尾损|上涨捕获|年换手|费用 U|资金费 U|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|2461.41／1579.41|15.51／12.95|2.88／2.72|5.48／5.15|6.69%／6.74%|97.63%／97.76%|41.05／40.80|12571／37206|-12103／-11979|
+|JPL37|2663.81／1695.67|16.02／13.34|2.90／2.74|5.53／5.19|6.70%／6.74%|98.21%／98.31%|40.99／40.74|12538／37125|-12153／-12013|
+|JLR96|2783.12／1730.33|16.56／13.57|2.86／2.70|5.46／5.10|6.88%／6.96%|100.00%／100.00%|43.48／43.09|12934／38135|-12011／-11882|
+|JLS33|2833.94／1808.18|15.45／12.94|2.83／2.67|5.38／5.05|7.00%／7.06%|101.27%／101.37%|42.75／42.45|12471／36859|-12170／-12066|
+|JLS40|2458.03／1533.19|15.61／13.02|2.84／2.68|5.40／5.07|6.81%／6.84%|98.78%／98.50%|43.53／43.22|12944／38335|-12210／-12110|
+|JLS41|2159.18／1340.30|15.12／12.58|2.84／2.69|5.40／5.06|6.73%／6.74%|96.37%／95.95%|43.30／43.00|12990／38493|-12211／-12111|
+
+Calmar 分母采用共同收盘回撤，和表中日历最大回撤分开。尾损、捕获和成本口径沿用原三仓账本。
+
+## 四　深跌收益和回撤代价
+
+|版本|深跌期 V7 净额 U|普通反弹期 V7 净额 U|相对原版加密 U|V7 U|第三仓 U|组合净差 U|同预留下第三仓相对现金终值|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|18492／19133|36584／36216|-3187／-2907|-8352／-7407|-994／220|-12533／-10094|67.04%／57.55%|
+|JPL37|18492／19133|36874／36535|1679／1596|-6969／-6529|-893／527|-6183／-4406|67.30%／58.25%|
+|JLR96|18024／18635|38017／37822|0／0|0／0|0／0|0／0|67.19%／55.21%|
+|JLS33|19129／19726|37794／37765|5089／5935|6374／6726|-7676／-6859|3787／5801|52.60%／43.19%|
+|JLS40|19432／19810|27144／25547|2463／3142|-5209／-6975|-7676／-6859|-10423／-10692|52.60%／43.19%|
+|JLS41|17932／18336|18681／16512|2574／3181|-17889／-20132|-7676／-6859|-22991／-23810|52.60%／43.19%|
+
+半导体净现金含对应调拨费用，按母版状态归集整仓当期损益，不能解释为只移除一个方向分支的因果收益。同预留现金固定实际核心仓与调拨费，只将第三仓净交易替换成无息现金。
+
+|DEEP 决策至结算|期数|JLR96 净额 U|JLS33|JLS40|JLS41|
+|---|---:|---:|---:|---:|---:|
+|2022-09-29 至 2022-10-03|2|0／-8|-1／-11|-1／-11|-1／-11|
+|2022-10-07 至 2022-10-28|15|12505／12902|13679／14061|13679／14061|13679／14061|
+|2022-10-31 至 2022-11-01|1|1045／1085|1035／1076|882／881|613／610|
+|2022-11-02 至 2022-11-04|2|4476／4656|4416／4600|4872／4879|3641／3675|
+
+20 个决策日全部集中在 2022 年秋季，四段有共同冲击。这里最多支持保留原规则，无法证实换一个深跌周期仍然占优。
+
+|版本|超过18%|超过19%|超过20%|超过21%|超过22%|至少15%天数|最长水下跨度|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JYP06|5／6|3／4|1／2|1／2|1／2|101／131|140／173|
+|JPL37|5／6|3／4|1／2|1／2|1／2|100／132|140／171|
+|JLR96|6／5|4／4|4／4|4／4|0／4|126／152|146／172|
+|JLS33|7／6|5／5|4／4|4／4|2／4|138／167|144／172|
+|JLS40|6／6|5／5|3／4|3／4|2／3|130／165|144／172|
+|JLS41|5／5|4／4|3／3|2／3|1／2|112／139|144／172|
+
+JLS41 两档均少一次超过 20% 的回撤，但主／压水下至少 20% 的天数为 15／29，原版是 10／26。只减少跨线次数可能掩盖了更久的重亏。JLS33 在 2024 年底另有一段主成本峰谷跌幅约 19.97%，对次数的判断尤其要看邻线。
+
+|主成本|峰值日|低点日|恢复日|深度|加密 U|V7 U|第三仓 U|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JLR96|2021-11-06|2022-01-27|2022-04-01|21.51%|-9979|-240|-1086|
+|JLR96|2022-11-15|2022-12-28|2023-01-09|21.66%|-2125|-14632|-114|
+|JLR96|2023-02-07|2023-04-25|2023-05-25|21.16%|-1224|-13741|107|
+|JLR96|2026-05-11|2026-05-19|2026-05-25|21.90%|-852|-16481|0|
+|JLS33|2021-11-06|2022-01-27|2022-03-30|22.55%|-10290|-813|-1175|
+|JLS33|2022-11-15|2022-12-28|2023-01-09|23.58%|-2621|-15951|-109|
+|JLS33|2023-03-31|2023-04-25|2023-05-25|21.44%|769|-18176|1|
+|JLS33|2026-05-11|2026-05-19|2026-05-25|21.87%|-852|-16455|0|
+|JLS41|2021-11-06|2022-01-27|2022-03-30|22.55%|-10290|-813|-1175|
+|JLS41|2022-11-15|2022-12-28|2023-01-09|20.41%|-2621|-13321|-109|
+|JLS41|2026-05-11|2026-05-19|2026-05-25|21.87%|-852|-16455|0|
+
+自然日峰谷含周末。分仓现金按包住峰谷的共同收盘范围折算，跨周末时可能多含相邻时段。累计现金和复合峰谷比例不能直接相加。
+
+## 五　等敞口和执行反证
+
+|候选|对照|实际重演终值差|Calmar 差|回撤差|匹配后次数|对照次数|恒定现金配平终值差|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JLS33|JYP06|2.45%／2.56%|-0.12／-0.07|0.31%／0.29%|4／4|1／2|2.37%／3.18%|
+|JLS33|JPL37|-2.74%／-2.50%|-0.61／-0.45|0.73%／0.69%|4／4|1／2|-2.92%／-2.03%|
+|JLS33|JLR96|45.23%／41.83%|-0.31／-0.27|2.51%／2.61%|4／4|3／4|29.20%／30.50%|
+|JLS40|JYP06|-0.14%／-0.40%|0.10／0.10|-0.14%／-0.20%|3／4|1／2|0.53%／-0.27%|
+|JLS40|JPL37|-5.21%／-4.32%|-0.39／-0.27|0.28%／0.22%|3／4|1／2|-4.63%／-5.27%|
+|JLS40|JLR96|55.34%／49.88%|0.33／0.24|1.95%／1.97%|3／4|2／4|26.50%／25.68%|
+|JLS41|JYP06|0.27%／-1.35%|-0.30／-0.26|0.48%／0.41%|3／3|1／2|-1.08%／-2.84%|
+|JLS41|JPL37|-5.58%／-6.50%|-0.78／-0.65|0.82%／0.78%|3／3|1／2|-6.08%／-7.63%|
+|JLS41|JLR96|62.14%／58.92%|0.13／0.04|2.45%／2.66%|3／3|1／4|24.09%／22.06%|
+
+实际重演缩小原平均总名义更高一侧的两核心申请，每次均从头成交，平均敞口差不超过 0.10 个百分点。第三仓会重新争用额度。JLS33 对缩小后的 JLR96 终值差很大，同时最大回撤更深且 Calmar 较低。现金配平则按原成交收益与无息现金恒定混合，避免改变内部调拨。两种配平下 JLS33 都未跑赢 JPL37。终值差为相对比例，回撤差为两个回撤率之差。
+
+|候选|相对原版终值|延迟一期|换仓阻塞|核心减仓半量|第三仓半量|剔除布油|原生 94 期|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|JLS06|-34.17%／-32.83%|-32.28%／-34.23%|-36.00%／-35.02%|-39.94%／-39.19%|-22.20%／-23.65%|-34.15%／-32.92%|-8.17%／-8.12%|
+|JLS21|-54.73%／-55.09%|-40.60%／-43.37%|-55.83%／-56.61%|-56.35%／-57.67%|-48.79%／-49.93%|-57.70%／-58.15%|-5.15%／-5.45%|
+|JLS33|1.83%／4.50%|3.43%／3.47%|1.69%／1.17%|-0.75%／-0.30%|8.47%／9.64%|-5.16%／-2.84%|-5.98%／-6.24%|
+|JLS40|-11.68%／-11.39%|-13.10%／-15.06%|-14.92%／-16.94%|-13.93%／-15.14%|-7.05%／-7.26%|-17.74%／-17.62%|-5.98%／-6.24%|
+|JLS41|-22.42%／-22.54%|-23.16%／-24.95%|-24.90%／-26.68%|-24.25%／-25.66%|-16.59%／-17.32%|-27.74%／-27.98%|-5.98%／-6.24%|
+
+均和同情景 JLR96 比。JLS33 常态主压审批和收盘无 100% 缺口。延迟一期最大回撤 30.72%／32.83%。2024-02-29 核心减仓半量时两档审批压力约 100.54%，2025-09-12 延迟一期压力成本约 100.03%。原版同样出现。压力越线是损失模型警报，不能解释成真实强平概率或实际爆仓记录。原生段使用合约历史模拟，未取得独立实盘成交。
+
+## 六　抗过拟合
+
+|版本|126 首|126 尾|252 首|252 尾|最大正段|前三占比|修正 DSR|扩窗终值差|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|JLS06|20.00%／20.00%|10.00%／10.00%|0.00%／20.00%|0.00%／20.00%|75.24%／44.95%|100.00%／100.00%|100.00%／100.00%|-24.80%／-24.09%|
+|JLS21|20.00%／20.00%|20.00%／30.00%|20.00%／20.00%|20.00%／20.00%|88.48%／86.79%|100.00%／100.00%|100.00%／100.00%|-49.27%／-48.58%|
+|JLS33|40.00%／40.00%|30.00%／40.00%|40.00%／40.00%|20.00%／40.00%|38.55%／36.21%|92.06%／89.92%|100.00%／100.00%|-3.44%／-1.21%|
+|JLS40|40.00%／40.00%|30.00%／40.00%|40.00%／40.00%|20.00%／40.00%|36.26%／34.73%|86.60%／86.25%|100.00%／100.00%|-3.58%／-1.60%|
+|JLS41|30.00%／30.00%|30.00%／40.00%|40.00%／40.00%|20.00%／40.00%|40.89%／38.25%|97.66%／95.01%|100.00%／100.00%|-6.47%／-5.46%|
+
+相对原 JLR96。非重叠窗口以共同收盘 Calmar 计胜，分头尾两个方向。504 期后每 126 期验证，选择只看前缀且隔离一期。DSR 针对绝对收益流，不能证明相对增益。在 55 条本轮路径中八块 PBO 为 12.86%，合并旧研究共 349 条，去重 345 条，六／八块 PBO 升至 30.00%／61.43%。不因局部过关忽略累计选择偏差。
+
+|与原版比较|撤最佳后终值差|撤前三后终值差|邻域通过|结论|
+|---|---:|---:|---:|---:|
+|JLS33|-6.60%／-3.88%|-16.62%／-14.54%|0/2|不通过|
+|JLS40|-19.07%／-18.57%|-27.75%／-27.60%|0/8|不通过|
+|JLS41|-28.90%／-28.81%|-36.53%／-36.70%|未预设|不通过|
+
+13 个预先合并的历史区段。最佳段是 2021-10-06 至 2022-10-25。仅在指定区段恢复 JLR96 资金公式和审批，跨段保留库存，实际重演。JLS33 撤回最佳后两档均落后。该段也包含最重要的半导体深跌样本。另对各版本与每个基准逐年扣账、分段计算现金配平、重放代表版本的异常成交。
+
+## 七　研究决定
+
+保持 JYP06 和原 JLR96 各自用途。资金紧张时让第三仓让位能改善前段资金效率，但会把部分波动转回双核心。JLS33 主成本第三仓少赚约 7676 U，双核心分别多赚约 5089 和 6374 U。下一步只在新增独立恢复期核查提前还款和反弹亏损，优先分清归还现金与允许双核心立刻再放大的影响。停止在 2022 年一个周期上继续择线。
+
+核验采用 z2-robustness@1.0.0，要求 PBO 至多 20%、DSR 至少 95%、126 与 252 首尾胜率各至少 60%、单段与前三正贡献至多 30% 与 60%、邻域至少 70%，另查延迟、等敞口、撤最佳、扩窗及独立前瞻。所有轮次都看过相同历史，独立前瞻为零。
+
+JLS00 在两档对齐 JLR96 的净值、自然日曲线、持仓账本、目标和压力路径。JLS38 预检查需 36 项，未运行。JLS33 首次阻塞压力在序号 1247 遇到正预留低于数值零的断言。原失败包留存。重算只将未承诺现金向上取整，最多 0.000075 U，目标和原校验不变，常态及已成功的 3 条压力路径关键数组逐项相同。
+
+## 八　已冻结版本
+
+|对照策略|版本|
+|---|---:|
+|JYP06|Z8.JYP06@0.1.0|
+|JPL37|Z8.JPL37@0.1.0|
+|JLR96|Z8.JLR96@0.1.0|
+
+|研究策略|版本|组|项|完整参数见 variants.json|
+|---|---:|---:|---:|---:|
+|JLS00|Z8.JLS00@0.1.0|20|32|z8-jls-sim0_20261228|
+|JLS01|Z8.JLS01@0.1.0|20|33|z8-jls-sim1_20261228|
+|JLS02|Z8.JLS02@0.1.0|20|33|z8-jls-sim0_20261228|
+|JLS03|Z8.JLS03@0.1.0|20|33|z8-jls-sim1_20261228|
+|JLS04|Z8.JLS04@0.1.0|20|32|z8-jls-sim0_20261228|
+|JLS05|Z8.JLS05@0.1.0|19|32|z8-jls-sim1_20261228|
+|JLS06|Z8.JLS06@0.1.0|20|34|z8-jls-sim0_20261228|
+|JLS07|Z8.JLS07@0.1.0|20|34|z8-jls-sim1_20261228|
+|JLS08|Z8.JLS08@0.1.0|20|34|z8-jls-sim0_20261228|
+|JLS09|Z8.JLS09@0.1.0|20|34|z8-jls-sim1_20261228|
+|JLS10|Z8.JLS10@0.1.0|20|34|z8-jls-sim0_20261228|
+|JLS11|Z8.JLS11@0.1.0|20|34|z8-jls-sim1_20261228|
+|JLS12|Z8.JLS12@0.1.0|20|34|z8-jls-sim0_20261228|
+|JLS13|Z8.JLS13@0.1.0|20|34|z8-jls-sim1_20261228|
+|JLS14|Z8.JLS14@0.1.0|20|33|z8-jls-sim0_20261228|
+|JLS15|Z8.JLS15@0.1.0|20|33|z8-jls-sim1_20261228|
+|JLS16|Z8.JLS16@0.1.0|20|33|z8-jls-sim0_20261228|
+|JLS17|Z8.JLS17@0.1.0|19|31|z8-jls-sim1_20261228|
+|JLS18|Z8.JLS18@0.1.0|20|34|z8-jls-sim0_20261228|
+|JLS19|Z8.JLS19@0.1.0|20|34|z8-jls-sim1_20261228|
+|JLS20|Z8.JLS20@0.1.0|20|33|z8-jls-flow0_20261228|
+|JLS21|Z8.JLS21@0.1.0|20|34|z8-jls-flow1_20261228|
+|JLS22|Z8.JLS22@0.1.0|20|34|z8-jls-flow0_20261228|
+|JLS23|Z8.JLS23@0.1.0|20|34|z8-jls-flow1_20261228|
+|JLS24|Z8.JLS24@0.1.0|20|34|z8-jls-flow0_20261228|
+|JLS25|Z8.JLS25@0.1.0|20|34|z8-jls-flow1_20261228|
+|JLS26|Z8.JLS26@0.1.0|20|34|z8-jls-flow0_20261228|
+|JLS27|Z8.JLS27@0.1.0|20|34|z8-jls-flow1_20261228|
+|JLS28|Z8.JLS28@0.1.0|20|34|z8-jls-flow0_20261228|
+|JLS29|Z8.JLS29@0.1.0|20|34|z8-jls-flow1_20261228|
+|JLS30|Z8.JLS30@0.1.0|20|34|z8-jls-flow0_20261228|
+|JLS31|Z8.JLS31@0.1.0|20|33|z8-jls-flow1_20261228|
+|JLS32|Z8.JLS32@0.1.0|20|33|z8-jls-flow0_20261228|
+|JLS33|Z8.JLS33@0.1.0|20|33|z8-jls-flow1_20261228|
+|JLS34|Z8.JLS34@0.1.0|20|34|z8-jls-flow0_20261228|
+|JLS35|Z8.JLS35@0.1.0|20|34|z8-jls-flow1_20261228|
+|JLS36|Z8.JLS36@0.1.0|20|34|z8-jls-flow0_20261228|
+|JLS37|Z8.JLS37@0.1.0|20|34|z8-jls-flow1_20261228|
+|JLS39|Z8.JLS39@0.1.0|19|33|z8-jls-flow0_20261228|
+|JLS40|Z8.JLS40@0.1.0|20|35|z8-jls-stage0_20261228|
+|JLS41|Z8.JLS41@0.1.0|20|35|z8-jls-stage1_20261228|
+|JLS42|Z8.JLS42@0.1.0|20|35|z8-jls-stage0_20261228|
+|JLS43|Z8.JLS43@0.1.0|20|35|z8-jls-stage1_20261228|
+|JLS44|Z8.JLS44@0.1.0|20|35|z8-jls-stage0_20261228|
+|JLS45|Z8.JLS45@0.1.0|20|35|z8-jls-stage1_20261228|
+|JLS46|Z8.JLS46@0.1.0|20|35|z8-jls-stage0_20261228|
+|JLS47|Z8.JLS47@0.1.0|20|35|z8-jls-stage1_20261228|
+|JLS48|Z8.JLS48@0.1.0|20|35|z8-jls-stage0_20261228|
+|JLS49|Z8.JLS49@0.1.0|20|35|z8-jls-stage1_20261228|
+|JLS50|Z8.JLS50@0.1.0|20|34|z8-jls-stage0_20261228|
+|JLS51|Z8.JLS51@0.1.0|20|35|z8-jls-stage1_20261228|
+|JLS52|Z8.JLS52@0.1.0|20|35|z8-jls-stage0_20261228|
+|JLS53|Z8.JLS53@0.1.0|20|33|z8-jls-stage1_20261228|
+</pre><p><a href="../../research/z8-jls-report_20261228/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z8-jls-report_20261228/protocol.json">protocol.json</a></td><td><code>a27ed4b7476afa9781011654f78030ec6eff18ab04b69564a552f596dd63e7e0</code></td></tr><tr><td><a href="../../research/z8-jls-report_20261228/report.md">report.md</a></td><td><code>24d6bc4f7c5cf22fcc045b2eeaee72ceed624cf72baf0beef8c06f1787fcc29b</code></td></tr><tr><td><a href="../../research/z8-jls-report_20261228/results.json">results.json</a></td><td><code>8446e99348278f410869cbd5bda8cbe8576a6290554df62c1167322ff7a04c82</code></td></tr><tr><td><a href="../../research/z8-jls-report_20261228/state.json">state.json</a></td><td><code>65953ce147b4bcbdf6a487a1daaa116cd02475f444319435f66e44a6c1444f10</code></td></tr></tbody></table></div></section></main></body></html>

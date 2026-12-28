@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLS21,main,single,single-main-JLS21.npz
+JLS21,stress,single,single-stress-JLS21.npz
+JLS21,main,stuck,stuck-main-JLS21.npz
+JLS21,stress,stuck,stuck-stress-JLS21.npz
+JLS21,main,half,half-main-JLS21.npz
+JLS21,stress,half,half-stress-JLS21.npz
+JLS21,main,half3,half3-main-JLS21.npz
+JLS21,stress,half3,half3-stress-JLS21.npz
+JLS21,main,exOil,exOil-main-JLS21.npz
+JLS21,stress,exOil,exOil-stress-JLS21.npz
+JLS21,main,native,native-main-JLS21.npz
+JLS21,stress,native,native-stress-JLS21.npz

@@ -1,0 +1,13 @@
+﻿key,cost,case,file
+JLS40,main,single,single-main-JLS40.npz
+JLS40,stress,single,single-stress-JLS40.npz
+JLS40,main,stuck,stuck-main-JLS40.npz
+JLS40,stress,stuck,stuck-stress-JLS40.npz
+JLS40,main,half,half-main-JLS40.npz
+JLS40,stress,half,half-stress-JLS40.npz
+JLS40,main,half3,half3-main-JLS40.npz
+JLS40,stress,half3,half3-stress-JLS40.npz
+JLS40,main,exOil,exOil-main-JLS40.npz
+JLS40,stress,exOil,exOil-stress-JLS40.npz
+JLS40,main,native,native-main-JLS40.npz
+JLS40,stress,native,native-stress-JLS40.npz

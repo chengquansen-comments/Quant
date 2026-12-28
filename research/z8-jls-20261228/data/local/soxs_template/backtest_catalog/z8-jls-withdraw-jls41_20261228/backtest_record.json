@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jls-withdraw-jls41_20261228",
+  "title": "z8-jls-withdraw-jls41_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "b5d8dee1b8685abad265dbf98c0f14f0df6a01c56a5390993c24389e7dcb4dc3",
+  "method_sources": {
+    "协议 · protocol.json": "65af7f08427bb7d12ef6006b9b59c6878948168342013ca7af411de4d698597a",
+    "结果内记录 · results.json": "ea80a03a81d1f7fc40ad40b0a40c934a99f504a950b07729fe1b0f526f31c2ca"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "65af7f08427bb7d12ef6006b9b59c6878948168342013ca7af411de4d698597a"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "65af7f08427bb7d12ef6006b9b59c6878948168342013ca7af411de4d698597a",
+    "results.json": "8d2cef9e79e86ce930600400c39190d943cb407065e5259b61a229d9efed2a1e"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"regime.npz":"59a02d0bc2de83a63f421304673132694a56f481694211a2483e09eedd6e2570","support.csv":"945020e8fd03614c5d79b56b4bbe2b3caf2af35478c3d2bd1db87b997aa731f0"},"audit_code":null,"protocol_sha256":"18a5733ea713cbeeac600ccce5029c72664bfe109be682f33edead1b769d778c","results":{"forward":0,"orders":false},"strategy_id":"Z8.JLS-inputs","strategy_version":"0.1.0"}

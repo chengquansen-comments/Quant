@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jls-sim1_20261228",
+  "title": "z8-jls-sim1_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "125a370104f15512513ff56e224e9715c19cce4c699b04dad62cb3f953e57600",
+  "method_sources": {
+    "协议 · protocol.json": "efd777996155c2cb31f1994cd8aadad6906cd3a62bed7d6847132c7f8968fe7b",
+    "结果内记录 · results.json": "02856a2cdb01a0382c09f6183731f823db2a5de40c809aef9d2c8b48f9adf8ba"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "efd777996155c2cb31f1994cd8aadad6906cd3a62bed7d6847132c7f8968fe7b"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "efd777996155c2cb31f1994cd8aadad6906cd3a62bed7d6847132c7f8968fe7b",
+    "results.json": "a000d1df0ed7111a858d7217b3e26650dbd315a32d79f7027b446d5dc22fbf67"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
