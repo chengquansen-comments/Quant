@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jyp-lock-jyp09-r1_20261228",
+  "title": "z8-jyp-lock-jyp09-r1_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "a13d47fd8ea5be01d331d9402063a11cc430d468498492858ec38598570c97f1",
+  "method_sources": {
+    "协议 · protocol.json": "486549fefd15f8cbe41f9a54f7360c21835f76485fa3f9822e9608175781d3b9",
+    "结果内记录 · results.json": "e0a1c1c5456e65f56689cbb95310536acb844ebcffefbc1ecd66eb1f054e924d"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "486549fefd15f8cbe41f9a54f7360c21835f76485fa3f9822e9608175781d3b9"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "486549fefd15f8cbe41f9a54f7360c21835f76485fa3f9822e9608175781d3b9",
+    "results.json": "21e0848e11a1008a6107bc8ad1e65c49ce5f91ae47310f568bdee0d09b965f60"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

@@ -1,0 +1,1 @@
+{"reason":"walk table queried hard-control score outside two-way selection set. audit-r1 exports all four scores with selection still limited to 05 and 06."}

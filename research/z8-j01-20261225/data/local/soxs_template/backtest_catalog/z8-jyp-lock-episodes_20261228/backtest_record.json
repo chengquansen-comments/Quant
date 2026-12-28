@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jyp-lock-episodes_20261228",
+  "title": "z8-jyp-lock-episodes_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "b3591f283d9cb69f9ebb4c8ad9d75eb4820f28bdc1a572df127c5bee6925ef08",
+  "method_sources": {
+    "协议 · protocol.json": "4dbbb857bbc11e59add1114a07c9707817cde246508849c16575ad6236fb1978",
+    "结果内记录 · results.json": "822b4bdc4e71cc13531918acde3f02986f9bb20b2ca87530ab9d1e19269c4f1c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "4dbbb857bbc11e59add1114a07c9707817cde246508849c16575ad6236fb1978"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "4dbbb857bbc11e59add1114a07c9707817cde246508849c16575ad6236fb1978",
+    "results.json": "51ac95c2da587b5e9100e201c2793844ee00496dbf7f23c63accbf99686b94ab"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

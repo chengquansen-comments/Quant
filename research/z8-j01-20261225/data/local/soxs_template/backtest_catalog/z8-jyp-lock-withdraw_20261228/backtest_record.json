@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jyp-lock-withdraw_20261228",
+  "title": "z8-jyp-lock-withdraw_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "fd3a43eb4042030ff36d76addfb53cb0e183ad982cc2e53ffbf083a220de34c2",
+  "method_sources": {
+    "协议 · protocol.json": "394171a630a40f5b771a6a882694bf69840cc3af96d803553c3cb349ea38aa5f",
+    "结果内记录 · results.json": "75a29f093034c1a7af83118513ccb690185fbb6df76d96c621e22da071c3271c"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "394171a630a40f5b771a6a882694bf69840cc3af96d803553c3cb349ea38aa5f"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "394171a630a40f5b771a6a882694bf69840cc3af96d803553c3cb349ea38aa5f",
+    "results.json": "4d3bdeae2195454d843711f1ab2eeb1dea7de64a70ed2a9d8e8e1e0c31d6b642"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

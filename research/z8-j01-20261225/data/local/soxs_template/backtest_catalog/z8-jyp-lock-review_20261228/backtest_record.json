@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jyp-lock-review_20261228",
+  "title": "换仓阻塞时的 V7 新增审批与连续仓龄复核",
+  "status": "有结构化结果",
+  "methodology_sha256": "29122f558974d43cb396965a388847be78ff938401cb41cc072b5d10f749aa8a",
+  "method_sources": {
+    "协议 · protocol.json": "49e590adb86a2330a9655b316add82398d5b0e788287d8867ce856cd7a74b0ff",
+    "结果内记录 · results.json": "1b36927b062960248c456c0da6c2fca9859ea022b27a2267b07e30bee1f898af"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "49e590adb86a2330a9655b316add82398d5b0e788287d8867ce856cd7a74b0ff"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "49e590adb86a2330a9655b316add82398d5b0e788287d8867ce856cd7a74b0ff",
+    "report.md": "bb3e20b00eadb092a95cf85ccf8b4bfcbc178ec89a2f6fc79f28076883b94f69",
+    "results.json": "b409df6bddf67bf78fcde0e79a01c1fb1655ab9f2370640d2c8bf94c29209a2c",
+    "state.json": "7aa29785559bf0dfb468bce46539be593247ee019ef99ad151b8cee79560a792"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

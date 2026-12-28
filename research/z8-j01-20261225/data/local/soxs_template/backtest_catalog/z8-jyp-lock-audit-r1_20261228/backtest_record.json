@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-jyp-lock-audit-r1_20261228",
+  "title": "z8-jyp-lock-audit-r1_20261228",
+  "status": "有结构化结果",
+  "methodology_sha256": "52e471805c89fe591ebb2d1e8f495bfed2a79dcad7c3b518ff5669b9cebb0f0b",
+  "method_sources": {
+    "协议 · protocol.json": "3ecb3d9dc819efd4abd9886b00691432ff43fd93c48f7965de324d8d2762d8cb",
+    "结果内记录 · results.json": "9654f6b4638a8915a56f5a1f678148b6edffdf3891d127316e9d7014c7634c2f"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "3ecb3d9dc819efd4abd9886b00691432ff43fd93c48f7965de324d8d2762d8cb"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "3ecb3d9dc819efd4abd9886b00691432ff43fd93c48f7965de324d8d2762d8cb",
+    "results.json": "ea0ebc56d23772f5d76b69b2dbe583a5cf3910a698eccdca1bfb7e5f852f4faf"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
