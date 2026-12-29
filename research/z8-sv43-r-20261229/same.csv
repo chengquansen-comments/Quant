@@ -1,0 +1,11 @@
+﻿layer,cost,case,fields,errors
+semi,main,normal,9,0
+combo,main,normal,20,0
+semi,main,delay,9,0
+semi,main,early,9,0
+semi,main,gauge,9,0
+semi,stress,normal,9,0
+combo,stress,normal,20,0
+semi,stress,delay,9,0
+semi,stress,early,9,0
+semi,stress,gauge,9,0
