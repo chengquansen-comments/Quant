@@ -1,0 +1,8 @@
+﻿key,id,full,pre,post,allMetrics,neighborWins,qualified
+42,Z8.MS42@0.1.0,False,True,False,False,0,False
+43,Z8.MS43@0.1.0,False,False,False,False,0,False
+44,Z8.MS44@0.1.0,False,True,False,False,0,False
+45,Z8.MS45@0.1.0,False,False,False,False,0,False
+46,Z8.MS46@0.1.0,False,True,False,False,1,False
+47,Z8.MS47@0.1.0,False,False,False,False,1,False
+51,Z8.MS51@0.1.0,False,True,False,False,1,False
