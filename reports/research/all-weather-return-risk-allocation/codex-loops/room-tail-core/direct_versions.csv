@@ -1,0 +1,7 @@
+key,name,version
+OLD-FILL,直接使用可行增量,RTC2-OLD-FILL@1.0.0
+OLD-GATE,经双成本年度筛选,RTC2-OLD-GATE@1.0.0
+H-FILL,直接使用可行增量,RTC2-H-FILL@1.0.0
+H-GATE,经双成本年度筛选,RTC2-H-GATE@1.0.0
+M-FILL,直接使用可行增量,RTC2-M-FILL@1.0.0
+M-GATE,经双成本年度筛选,RTC2-M-GATE@1.0.0
