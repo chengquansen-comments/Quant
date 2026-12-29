@@ -1,0 +1,22 @@
+[
+  {
+    "symbol": "LLY",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/LLY?period1=1420070400&period2=1640995200&interval=1d&events=div%2Csplits",
+    "sha": "0801c22a0200404241944ae58c56f8aee5608fddeb986064021e92c0e90fd2bc"
+  },
+  {
+    "symbol": "GLD",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=1420070400&period2=1640995200&interval=1d&events=div%2Csplits",
+    "sha": "c7d83895071c80b8e4c8a0b257a5a7f656e8b2b14d71798a26e231e8042f162d"
+  },
+  {
+    "symbol": "SLV",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SLV?period1=1420070400&period2=1640995200&interval=1d&events=div%2Csplits",
+    "sha": "4fb50d0393d66db0b670269cbe5b9e9a4bb898dc6228f6c16ae500ae3d7bcfd4"
+  },
+  {
+    "symbol": "BNO",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/BNO?period1=1420070400&period2=1640995200&interval=1d&events=div%2Csplits",
+    "sha": "0f4477b2048d98cdbceee1801c49ba2980175de0db464afa2ed91f81c353dcc2"
+  }
+]

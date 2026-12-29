@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-r10-audit_20261229",
+  "title": "R 三仓十年回测 · 2021 年前仅持 ETH",
+  "status": "有结构化结果",
+  "methodology_sha256": "64bd811f06711be3717a3c42d4f9e7c37331978c4aa92c200378aa13fa0cc8ba",
+  "method_sources": {
+    "协议 · protocol.json": "265a5fc008fd9973abb26b145656759a9a5114576311c9cee3938a907e3a5a17",
+    "结果内记录 · results.json": "1f42ab6a3cdcf2cd8479e1b09e9afb22a9c9a83a8cb97770e6dfa59de3729450"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "265a5fc008fd9973abb26b145656759a9a5114576311c9cee3938a907e3a5a17"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "265a5fc008fd9973abb26b145656759a9a5114576311c9cee3938a907e3a5a17",
+    "report.md": "021e04bd2cf5972a43c60710c6ec6fc8ce071407e9dbbb4ded828715148f7605",
+    "results.json": "825154649b9b641ce948923411fd83ad8644555364fe55341b985208ab148f96"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
