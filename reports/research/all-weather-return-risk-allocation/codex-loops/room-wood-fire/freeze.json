@@ -1,0 +1,17 @@
+{
+  "anchors_results.csv": "0dd340c8db26cf7056b5706e716b13c4bd7edc7fea230d9a33793bd57300357a",
+  "anchors_returns.csv": "e09cdee6f5f07b1f81c6a83c27eea8d32168e2f48c9e003eb1df10d77b6b3e01",
+  "anchors_targets.csv": "f7615d8065a638b79e02ef1cf0fb9184585de263450369fda27a4ec596cf6a7d",
+  "parent/engine/data/etf_prices.csv": "1b8dcc92a3f2b816fe107ec9c3615974abc0649ea0598a57b30281f836570a7c",
+  "parent/engine/protocol.json": "c5d15d947472cf2fcdf47eb07244d86f34177b52f6d11b4317948065e30680ad",
+  "parent/engine/run.py": "b4260365a104fb13834403b751a4e8213d30f625deeedc588880d68eedd156b6",
+  "parent/engine/strategy.py": "4567de20fccc2618534bf33f84d37f2136604efee40ebcecc5ab660a8d79c916",
+  "parent/experiment.py": "4d0a8403ba80154b947784c573cce4657a679ffec005b6807e1497e905899844",
+  "parent/freeze.json": "155f9d280db837a0674da6d0b409142d72c5664c957405747ee19afe99193b79",
+  "parent/plan.md": "c7347ad9cb317385e382a755ee5eee7999ec4494cbf8945573cc5fa274bb3600",
+  "parent/reference.csv": "edc365016119c2c738e8bbbe96f851935627efa839df0b37d1d50169ebc3eb41",
+  "parent/versions.csv": "ad29d4c73ca14337848b3062f037f9849a8dd5d9750c2ef2cddf9aed81682368",
+  "parent/windows.csv": "b7575156d316d7115331bb6fdf0f0984fe06470d872e6233e7417ec8d0d35f3a",
+  "plan.md": "e314f99e592f0ab3091e1764a849f67f49054e28420e9139a81d15dc550b0427",
+  "versions.csv": "38d052b6dcbbc3a3ee6725ad3f50d069fc08112eaca9c8160355518f59c151bf"
+}
