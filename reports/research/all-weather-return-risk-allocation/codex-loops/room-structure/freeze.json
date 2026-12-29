@@ -1,0 +1,17 @@
+{
+  ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "anchors.csv": "e515a8f7b93bbf40b30caa7f9d82f3cb613f3a96a2d8755b63bdeaf46ae02edb",
+  "anchor_returns.csv": "ec6502489b3de30e3c6849e941f79ada12f9a24b84ebc4611194dbeac621d245",
+  "plan.md": "41647edfcb64c0d5c745f750b626e5598a1361568319a41ca09743af1b08059c",
+  "versions.csv": "ca47c99bf39b4a4deb0cf5cc1299e07d82892a80f85ba2867951446c4d8010c4",
+  "parent/experiment.py": "4d0a8403ba80154b947784c573cce4657a679ffec005b6807e1497e905899844",
+  "parent/freeze.json": "155f9d280db837a0674da6d0b409142d72c5664c957405747ee19afe99193b79",
+  "parent/plan.md": "c7347ad9cb317385e382a755ee5eee7999ec4494cbf8945573cc5fa274bb3600",
+  "parent/reference.csv": "edc365016119c2c738e8bbbe96f851935627efa839df0b37d1d50169ebc3eb41",
+  "parent/versions.csv": "ad29d4c73ca14337848b3062f037f9849a8dd5d9750c2ef2cddf9aed81682368",
+  "parent/windows.csv": "b7575156d316d7115331bb6fdf0f0984fe06470d872e6233e7417ec8d0d35f3a",
+  "parent/engine/protocol.json": "c5d15d947472cf2fcdf47eb07244d86f34177b52f6d11b4317948065e30680ad",
+  "parent/engine/run.py": "b4260365a104fb13834403b751a4e8213d30f625deeedc588880d68eedd156b6",
+  "parent/engine/strategy.py": "4567de20fccc2618534bf33f84d37f2136604efee40ebcecc5ab660a8d79c916",
+  "parent/engine/data/etf_prices.csv": "1b8dcc92a3f2b816fe107ec9c3615974abc0649ea0598a57b30281f836570a7c"
+}
