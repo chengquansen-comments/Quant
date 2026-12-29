@@ -1,0 +1,40 @@
+{
+  "hash_comparison": "identical",
+  "engine": "Python 3.12.14",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "checks": [
+    "PASS  25 accounts | 5550 month-end targets | 11847 orders | 116350 account days",
+    "6368 intra-month signals | 250 scenario windows | 2 x 5 anchor paths",
+    "Max NAV gap USD 1.69e-09 | max positive Euler overshoot 2e-10"
+  ],
+  "reproduced": {
+    "attribution.csv": "deeb2963471331c459e71370f06d7615433e6109054cb7a43bb4f035d8d6591b",
+    "bootstrap.csv": "3b3232388bd346499831c0aec77e1722978c2d51a502c94bef2f92687675fe39",
+    "capacity.csv": "4d0ade8bd0b07ffc0b65507358788e90956bded60e8e1f483fad21c94c3857b5",
+    "check.csv": "29698e3202b8d84c3af7dd057da7e629246271d14fcce05ff5472dbdce926777",
+    "commodity_restore.csv": "7ed60b5904a87ec5b825768bb0f3ffe83c2d5b3c0ea9522e6241f0cda7ba9ce3",
+    "elements.csv": "628dc412ea739a53d593c7abd003d8ee9fa2051493d3f8b19ad142338e4aca56",
+    "equal_vol.csv": "53107a12c1c856dc94466c8fff0f39a4467e6efd27d5259e577a0e4bfef1b01e",
+    "events.csv": "ae618966dd0263c221f2eff4826ef91d1a595e51bd447c3ce2018333105cecb8",
+    "fee_bridge.csv": "52e7c8654bdf89d7763d5b5336f9d05f5ad275da9ef89b3f616c76f013782169",
+    "influence.csv": "81476c72ac1523f69d6a2ebfdad9d8548a5e2c9e3c29452bbee2f56f19dbfc8f",
+    "interaction.csv": "de13803fe0cb0553bab5705ae2d55fa4dd49deb249029804372c7ca532d1bcc8",
+    "ledger.csv.gz": "1c8c5f4ff501b0de5421ae9e3850caf2c61cdee5bd025c0fcaeb3a8888448efb",
+    "matching.csv": "f152e2cb3e0ffe87152b2d831c2253b17f35cce38e5a749e4d35062591313192",
+    "nav.csv": "dccfa790ada35871892f1ec60115d317a649e9a56c11406e31d0d1c16a602761",
+    "opportunity.csv": "47c1913bde01a278138956b7d9ebb08ebe4b9d5a0d86a2f528121cb0af1d6d62",
+    "orders.csv.gz": "034da8c5ea1bf37586d2a264fa537dd700860b397b3d2838615466c5f60088b8",
+    "regimes.csv": "80a5c34e233e0fdafd77170d7a1334b1a841444f91dd14c479f79d920f9bb714",
+    "repair_events.csv": "f6d24229a76f52418d59ca2b41e4e4863e99fa07378659d220c8c87cc94f8258",
+    "results.csv": "e89b8a0dbdb82ce9e3ffd70cdd69c61feb8c13497e0421050b9b9b0a3f462039",
+    "returns.csv.gz": "810a95c5850d03772972555c6097609d5104f9612ebbd27dbf26b811acd5ed1e",
+    "screen.csv": "1499719517a5bd42b91f1a878b5f7e012d77190ae9653fd19d69317eeabebb87",
+    "selection.csv": "561e5687755d4084c046939163626361dedbe08d2773baf0ef16941756ddffd1",
+    "targets.csv": "9e1947f8a07db0da1a5d3ed8167e7f2948782edd50d31e9f8371c6d3fa8568f5",
+    "training.csv": "b4597f144b4340e510f6abc63f66623bef96b28091ed1d9d6e8046266421fd63",
+    "water.csv": "2efc616a184a661901add5f18e5d0a468daca4c6073010f9e535a49342332b3f",
+    "windows.csv": "51d388ee09f3729a67cd4d5f5221cbd70619b9966fc575487c11c0e655a7b6ac",
+    "wood.csv": "ed009872cd1ae547d787008c0c50ab0d12d4086316755e8a9028037e49762e8d"
+  }
+}
