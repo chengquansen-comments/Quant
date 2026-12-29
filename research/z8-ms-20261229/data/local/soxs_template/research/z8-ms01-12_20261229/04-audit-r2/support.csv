@@ -1,0 +1,5 @@
+﻿key,cost,requests,episodes,actual,approval
+03A,main,17,8,110,114
+03B,main,25,8,116,121
+03A,stress,17,8,107,112
+03B,stress,25,8,118,123

@@ -1,0 +1,149 @@
+﻿key,cost,group,period,gain
+03A,main,month,2025-09,0.0
+03A,main,month,2025-10,0.0
+03A,main,month,2025-11,0.0
+03A,main,month,2025-12,0.0
+03A,main,month,2026-01,0.0
+03A,main,month,2026-02,0.0
+03A,main,month,2026-03,0.0
+03A,main,month,2026-04,0.0
+03A,main,month,2026-05,-5.542603329465442e-05
+03A,main,month,2026-06,-0.0006823451191654666
+03A,main,month,2026-07,0.0013086721449325342
+03A,main,month,2026-08,3.473504722652384e-05
+03A,main,month,2026-09,2.4812957284972245e-05
+03A,main,month,2026-10,-2.6592012350635792e-05
+03A,main,month,2026-11,0.00018042629746135212
+03A,main,month,2026-12,0.00037986453781235416
+03A,main,quarter,2025Q3,0.0
+03A,main,quarter,2025Q4,0.0
+03A,main,quarter,2026Q1,0.0
+03A,main,quarter,2026Q2,-0.000737771152460121
+03A,main,quarter,2026Q3,0.00136822014944403
+03A,main,quarter,2026Q4,0.0005336988229230705
+03A,main,cycle,proxy,0.0
+03A,main,cycle,1,0.0
+03A,main,cycle,2,0.0
+03A,main,cycle,3,0.0
+03A,main,cycle,4,0.0
+03A,main,cycle,5,0.0
+03A,main,cycle,6,0.0
+03A,main,cycle,7,0.0
+03A,main,cycle,8,0.0
+03A,main,cycle,9,0.0
+03A,main,cycle,preCycle,0.0
+03A,main,cycle,2025 fall,0.0
+03A,main,cycle,2026 Q1,0.0
+03A,main,cycle,2026 Apr-Aug,0.0006056360396989362
+03A,main,cycle,2026 Sep-Dec,0.0005585117802080427
+03B,main,month,2025-09,0.0
+03B,main,month,2025-10,0.0
+03B,main,month,2025-11,0.0
+03B,main,month,2025-12,0.0
+03B,main,month,2026-01,0.0
+03B,main,month,2026-02,0.0
+03B,main,month,2026-03,0.0
+03B,main,month,2026-04,0.0
+03B,main,month,2026-05,-0.00013386283511536423
+03B,main,month,2026-06,-0.0007040316760900151
+03B,main,month,2026-07,0.0018105917339301604
+03B,main,month,2026-08,4.7865183464782554e-05
+03B,main,month,2026-09,4.7622569463067616e-05
+03B,main,month,2026-10,-2.0527916518906994e-05
+03B,main,month,2026-11,7.119058738798011e-05
+03B,main,month,2026-12,0.00019686903771112927
+03B,main,quarter,2025Q3,0.0
+03B,main,quarter,2025Q4,0.0
+03B,main,quarter,2026Q1,0.0
+03B,main,quarter,2026Q2,-0.0008378945112053793
+03B,main,quarter,2026Q3,0.0019060794868580107
+03B,main,quarter,2026Q4,0.0002475317085802024
+03B,main,cycle,proxy,0.0
+03B,main,cycle,1,0.0
+03B,main,cycle,2,0.0
+03B,main,cycle,3,0.0
+03B,main,cycle,4,0.0
+03B,main,cycle,5,0.0
+03B,main,cycle,6,0.0
+03B,main,cycle,7,0.0
+03B,main,cycle,8,0.0
+03B,main,cycle,9,0.0
+03B,main,cycle,preCycle,0.0
+03B,main,cycle,2025 fall,0.0
+03B,main,cycle,2026 Q1,0.0
+03B,main,cycle,2026 Apr-Aug,0.0010205624061895642
+03B,main,cycle,2026 Sep-Dec,0.00029515427804327
+03A,stress,month,2025-09,0.0
+03A,stress,month,2025-10,0.0
+03A,stress,month,2025-11,0.0
+03A,stress,month,2025-12,0.0
+03A,stress,month,2026-01,0.0
+03A,stress,month,2026-02,0.0
+03A,stress,month,2026-03,0.0
+03A,stress,month,2026-04,0.0
+03A,stress,month,2026-05,-2.2595629573480537e-05
+03A,stress,month,2026-06,-0.000645207577905286
+03A,stress,month,2026-07,0.0015146153948506255
+03A,stress,month,2026-08,3.539944742201554e-05
+03A,stress,month,2026-09,2.3658390920805895e-05
+03A,stress,month,2026-10,-1.2000114347911965e-05
+03A,stress,month,2026-11,0.00020716290892558312
+03A,stress,month,2026-12,0.00041140349305846175
+03A,stress,quarter,2025Q3,0.0
+03A,stress,quarter,2025Q4,0.0
+03A,stress,quarter,2026Q1,0.0
+03A,stress,quarter,2026Q2,-0.0006678032074787666
+03A,stress,quarter,2026Q3,0.001573673233193446
+03A,stress,quarter,2026Q4,0.0006065662876361329
+03A,stress,cycle,proxy,0.0
+03A,stress,cycle,1,0.0
+03A,stress,cycle,2,0.0
+03A,stress,cycle,3,0.0
+03A,stress,cycle,4,0.0
+03A,stress,cycle,5,0.0
+03A,stress,cycle,6,0.0
+03A,stress,cycle,7,0.0
+03A,stress,cycle,8,0.0
+03A,stress,cycle,9,0.0
+03A,stress,cycle,preCycle,0.0
+03A,stress,cycle,2025 fall,0.0
+03A,stress,cycle,2026 Q1,0.0
+03A,stress,cycle,2026 Apr-Aug,0.000882211634793873
+03A,stress,cycle,2026 Sep-Dec,0.0006302246785569388
+03B,stress,month,2025-09,0.0
+03B,stress,month,2025-10,0.0
+03B,stress,month,2025-11,0.0
+03B,stress,month,2025-12,0.0
+03B,stress,month,2026-01,0.0
+03B,stress,month,2026-02,0.0
+03B,stress,month,2026-03,0.0
+03B,stress,month,2026-04,0.0
+03B,stress,month,2026-05,-0.00010075791756871888
+03B,stress,month,2026-06,-0.0006705047486422538
+03B,stress,month,2026-07,0.0018674590134794547
+03B,stress,month,2026-08,4.90729239971204e-05
+03B,stress,month,2026-09,3.6777538673688544e-05
+03B,stress,month,2026-10,-6.961890465870301e-06
+03B,stress,month,2026-11,7.75114112151953e-05
+03B,stress,month,2026-12,0.00021809215790189298
+03B,stress,quarter,2025Q3,0.0
+03B,stress,quarter,2025Q4,0.0
+03B,stress,quarter,2026Q1,0.0
+03B,stress,quarter,2026Q2,-0.0007712626662109728
+03B,stress,quarter,2026Q3,0.0019533094761502636
+03B,stress,quarter,2026Q4,0.000288641678651218
+03B,stress,cycle,proxy,0.0
+03B,stress,cycle,1,0.0
+03B,stress,cycle,2,0.0
+03B,stress,cycle,3,0.0
+03B,stress,cycle,4,0.0
+03B,stress,cycle,5,0.0
+03B,stress,cycle,6,0.0
+03B,stress,cycle,7,0.0
+03B,stress,cycle,8,0.0
+03B,stress,cycle,9,0.0
+03B,stress,cycle,preCycle,0.0
+03B,stress,cycle,2025 fall,0.0
+03B,stress,cycle,2026 Q1,0.0
+03B,stress,cycle,2026 Apr-Aug,0.001145269271265602
+03B,stress,cycle,2026 Sep-Dec,0.0003254192173249065

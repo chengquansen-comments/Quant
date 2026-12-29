@@ -1,0 +1,15 @@
+﻿cost,key,version,case,n,fields,navError,exact
+stress,01,Z8.MS01@0.1.0,normal,1300,20,0.0,True
+stress,02,Z8.MS02@0.1.0,normal,1300,20,0.0,True
+stress,01,Z8.MS01@0.1.0,single,1300,20,0.0,True
+stress,02,Z8.MS02@0.1.0,single,1300,20,0.0,True
+stress,01,Z8.MS01@0.1.0,half,1300,20,0.0,True
+stress,02,Z8.MS02@0.1.0,half,1300,20,0.0,True
+stress,01,Z8.MS01@0.1.0,stuck,1300,20,0.0,True
+stress,02,Z8.MS02@0.1.0,stuck,1300,20,0.0,True
+stress,01,Z8.MS01@0.1.0,half3,1300,20,0.0,True
+stress,02,Z8.MS02@0.1.0,half3,1300,20,0.0,True
+stress,01,Z8.MS01@0.1.0,exOil,1300,20,0.0,True
+stress,02,Z8.MS02@0.1.0,exOil,1300,20,0.0,True
+stress,01,Z8.MS01@0.1.0,native,94,7,0.0,True
+stress,02,Z8.MS02@0.1.0,native,94,7,0.0,True
