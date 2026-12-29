@@ -1,0 +1,8 @@
+﻿cost,case,n,fields,error,accrual
+main,normal,1300,20,0,503
+main,single,1300,20,0,562
+main,stuck,1300,20,0,514
+main,half,1300,20,0,525
+main,half3,1300,20,0,125
+main,exOil,1300,20,0,503
+main,native,94,7,0,33
