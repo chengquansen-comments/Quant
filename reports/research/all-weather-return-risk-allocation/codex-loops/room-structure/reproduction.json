@@ -1,0 +1,28 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "sha256": {
+    "attribution.csv": "42f2bab0183fe500e28727845d8f6545c2eb90b57b767fb26614de6fe8fe8005",
+    "bootstrap.csv": "1a4458d6ad28f7e91a3228c8aeb58ae466d2e60354d0044c715969e757044355",
+    "checks.csv": "66c85199407ec6e7131a9bb6d8d384e5476436b5fe9001ee52e84c7997cdccba",
+    "design.csv": "b8d18a0b6b4509f83e16552ad3cf6f45f5a3bbcd7c1bf929258eab99386d6a3e",
+    "equal_vol.csv": "c22c7896d72ff0d8252d65a1e84bfbaf200a61bc32024f437a16946f2f287c69",
+    "influence.csv": "a29b08fa840d5a229ca574f1eec48c5b601c7423612cab8e6ab5f2bbaa2d55c0",
+    "ledger.csv.gz": "831e78ff0437951f130b5cbf67e1a323d7857d787512aa2a8fd73ab0843e661b",
+    "nav.csv": "a238ee632cdb08a8a354fa374faf5c8eede8105f78c6d06a2699ef3d7db5ef67",
+    "orders.csv.gz": "06b98478416a3dfc62af4b4eb9f5d537ec678bdd920ec618d0cfef9ae2d0baa9",
+    "portfolio.csv": "99ff3176961aac415dfc44afa779f51575275e6fd545400f835cbb82f109797f",
+    "results.csv": "8c55fc35b3c79c36f86b8bc925bd4da017a066ee04fa16f6c08cd47e77824690",
+    "returns.csv.gz": "68d07731dbca2dea7f058b1c23c1fed160d78f4d85162f4c6837aa640d9f35a4",
+    "screen.csv": "d53c1f9dd5e252ec1d6f922d3baaba14753118c7d92c149071666a05ba1b713b",
+    "selection.csv": "eb6841fffa92842ef5aa2408565a62020c51bc90acbc9d80dc7a0c9a4fa251ca",
+    "selection_audit.csv": "779eebf325dbd110eb29a18389027326340d3f3353227e51ee6a057900b43102",
+    "sleeves.csv": "9633640cb8529ee855a559ff4f667e367e5f47b7e09e2d0326b2ce2ed76e531b",
+    "tail.csv": "5fef78aee0973a4c6fa02f5c1ade45c9055d0d8655e210317bbf3360d8e69d7a",
+    "targets.csv": "6464e9567f119e2c2953485556cb36336a08183947537770061160b6087964bc",
+    "training.csv": "7d101a42b667a0e6def185fd27af1ee4deef47d3dd3d933e29f21106d7b9c2c8",
+    "verified.json": "01c22302276f416294b2da2d0c0ea3baeeacffea2c0de99b1927c08bdf3f5f62",
+    "windows.csv": "b00cc21424de0b676c952d47adff573c0fed936d2e797246471973af94442860"
+  }
+}

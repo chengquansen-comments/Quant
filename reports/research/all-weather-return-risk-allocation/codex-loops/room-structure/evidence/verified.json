@@ -1,0 +1,10 @@
+{
+  "accounts": 26,
+  "days": 4654,
+  "account_days": 121004,
+  "orders": 6994,
+  "targets": 5772,
+  "scenarios": 260,
+  "max_nav_error": 2.0954757928848267e-09,
+  "selection_checked": 19
+}
