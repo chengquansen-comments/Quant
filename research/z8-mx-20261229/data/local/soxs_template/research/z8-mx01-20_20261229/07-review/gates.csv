@@ -1,0 +1,5 @@
+﻿key,ref,full,both_phases,match,delay,hit126,hit252,omit,omit3,event,neighbor,passNeighbor,dsr,pbo,walk,forward,qualified
+07,R,True,False,True,True,True,True,True,False,False,1.0,True,True,False,True,0,False
+07,B,True,False,True,True,True,True,True,False,True,1.0,True,True,False,True,0,False
+10,R,True,False,True,True,True,True,True,False,False,1.0,True,True,False,True,0,False
+10,B,True,False,True,False,True,True,True,False,False,1.0,True,True,False,True,0,False
