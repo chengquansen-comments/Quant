@@ -1,0 +1,17 @@
+﻿cost,period,rule,on,off,runs,other
+main,pre,rise20,571,411,56,57
+main,pre,fall5,431,551,110,110
+main,pre,fade,170,812,70,71
+main,pre,lossAfterRise,238,744,138,139
+main,post,rise20,254,64,14,15
+main,post,fall5,109,209,37,36
+main,post,fade,67,251,30,31
+main,post,lossAfterRise,100,218,62,63
+stress,pre,rise20,548,434,60,61
+stress,pre,fall5,451,531,114,114
+stress,pre,fade,174,808,74,75
+stress,pre,lossAfterRise,245,737,142,143
+stress,post,rise20,251,67,14,15
+stress,post,fall5,112,206,38,37
+stress,post,fade,70,248,31,32
+stress,post,lossAfterRise,99,219,61,62
