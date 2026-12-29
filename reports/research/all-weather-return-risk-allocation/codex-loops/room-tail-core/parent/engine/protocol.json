@@ -1,0 +1,62 @@
+{
+  "version": "COURSE-REPLAY@1.0.0",
+  "strategies": {
+    "fund": "SW-ROOM@1.0.0",
+    "SPY": "aw-x1-spy@1.0.0",
+    "60/40": "COURSE-6040@1.0.0",
+    "B0": "COURSE-CLASSIC@1.0.0"
+  },
+  "symbols": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "capital": 100000,
+  "first_day": "2008-06-02",
+  "end_day": "2026-11-30",
+  "cost_one_side": 0.001,
+  "clock": "XNYS month-end close, next regular open. DBC state inspected every close. USD total returns.",
+  "parameters": {
+    "lookback": 210,
+    "shrink": 0.25,
+    "momentum_skip": 21,
+    "tilt": 0.4375,
+    "max_gold_shift": 0.05,
+    "strength": 126,
+    "volatility": 63,
+    "maximum_bonus": 0.1,
+    "ma": [
+      20,
+      120
+    ],
+    "commodity_haircut": 0.5,
+    "capital_caps": [
+      0.65,
+      0.65,
+      0.3,
+      0.3
+    ],
+    "equity_floor_for_limit": 0.55,
+    "reserve_scale": 0.95,
+    "strategic_stock": [
+      0.4,
+      0.6
+    ]
+  },
+  "raw_panel_sha256": "8e9ca0c8f616b983ec266184e2c3229745352a0dc16019171cc462915dc02ff0",
+  "price_sha256": "1b8dcc92a3f2b816fe107ec9c3615974abc0649ea0598a57b30281f836570a7c",
+  "evidence_sha256": "97cb1a0df46f76f0c1f090a1e7cdbeb34e14d93d462c52496382fcf6f3563c61",
+  "s95_expected": [
+    188,
+    34
+  ],
+  "nav_rows": 4654,
+  "decision_months": 222,
+  "attack_months": 64,
+  "no_extra_leverage": true,
+  "no_shorts": true
+}

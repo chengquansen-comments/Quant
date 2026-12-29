@@ -1,0 +1,21 @@
+{
+  ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "anchor_returns.csv": "78f1e4923f2708aa90f1ca24122e6b5a5a6e5b0d75a7ee9de61b796b46f7ecf2",
+  "anchors.csv": "b79faac30c0df6b1d6b4580d46ca7c660d45e34685ee3525552c930213052acf",
+  "annual_choices.csv": "eb6841fffa92842ef5aa2408565a62020c51bc90acbc9d80dc7a0c9a4fa251ca",
+  "fixed_candidates.csv": "630b8a22ea0b7430984a39bd884fbd436720d7b4af9fbd723f94a543f85b8c06",
+  "parent/engine/data/etf_prices.csv": "1b8dcc92a3f2b816fe107ec9c3615974abc0649ea0598a57b30281f836570a7c",
+  "parent/engine/protocol.json": "c5d15d947472cf2fcdf47eb07244d86f34177b52f6d11b4317948065e30680ad",
+  "parent/engine/run.py": "b4260365a104fb13834403b751a4e8213d30f625deeedc588880d68eedd156b6",
+  "parent/engine/strategy.py": "4567de20fccc2618534bf33f84d37f2136604efee40ebcecc5ab660a8d79c916",
+  "parent/experiment.py": "4d0a8403ba80154b947784c573cce4657a679ffec005b6807e1497e905899844",
+  "parent/freeze.json": "155f9d280db837a0674da6d0b409142d72c5664c957405747ee19afe99193b79",
+  "parent/plan.md": "c7347ad9cb317385e382a755ee5eee7999ec4494cbf8945573cc5fa274bb3600",
+  "parent/reference.csv": "edc365016119c2c738e8bbbe96f851935627efa839df0b37d1d50169ebc3eb41",
+  "parent/versions.csv": "ad29d4c73ca14337848b3062f037f9849a8dd5d9750c2ef2cddf9aed81682368",
+  "parent/windows.csv": "b7575156d316d7115331bb6fdf0f0984fe06470d872e6233e7417ec8d0d35f3a",
+  "plan.md": "5450979f881ecfeccb1361a87c483e2561ec35c3298e9468542e3c7dba42e374",
+  "shadow_versions.csv": "5412b7b00a024afd7c49f31a7e92d644fa5383fc6bd22e297e1fa4ace0758361",
+  "verify.py": "aa12601693276a249259f213d7375f413a4fbdb2bde1d40288a0f385d2c51219",
+  "versions.csv": "be1df7a7f7cff46cfe38d259a13513282d8562ee618ca626b461317c685bac33"
+}
