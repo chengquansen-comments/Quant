@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-window-may_20261229",
+  "title": "三仓回测起点核验",
+  "status": "有结构化结果",
+  "methodology_sha256": "dfb39a15a6525fa92e11aa19fa3ce6fe0b879644c6abba2f232717efa0d878ac",
+  "method_sources": {
+    "协议 · protocol.json": "d7ea3aec7f44dee80fc51d6c30ad3dda4f08962af4668624cbd38acac9d524dc",
+    "结果内记录 · results.json": "c20c66d4c4d1043eed2375c061ea8f50e92eec9bdcf85a6d30047b468e49ac13"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "d7ea3aec7f44dee80fc51d6c30ad3dda4f08962af4668624cbd38acac9d524dc"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "d7ea3aec7f44dee80fc51d6c30ad3dda4f08962af4668624cbd38acac9d524dc",
+    "report.md": "caef4f1a5a70479daf483197eccd4cc1897c4ae1fdbb53a08f2b6ef9fb3dc477",
+    "results.json": "4108da88d926f1c905e03261c4d37ec127b3e867af7ef34220b3ae4a4c2d7f25"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}

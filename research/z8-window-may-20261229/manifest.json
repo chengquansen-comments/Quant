@@ -1,0 +1,15 @@
+{
+ "README.md": "b22fdded55775c60247a2da29537e32dff818944f21ee2c5cd6bebf2f8e52b8a",
+ "data/local/soxs_template/backtest_catalog/z8-window-may_20261229/backtest.html": "a37a62e3c7d09b03ed865372b5d7255d8b126083c2dcf0e9b79c1b7b748d5547",
+ "data/local/soxs_template/backtest_catalog/z8-window-may_20261229/backtest_record.json": "418451491e8c1aaa21b464b7bba18158d0a878182c0aa708a0d2571782516c4e",
+ "data/local/soxs_template/backtest_catalog/z8-window-may_20261229/window.binding.json": "2f10a9c7474d789dc8bc44d56974a5c114964bc0b0f83faa4133ac7da7d96116",
+ "data/local/soxs_template/backtest_catalog/z8-window-may_20261229/window.html": "18b8e085d790c0544db94325df0f64c6c9fa9ba7bca47e4f0cce36c5df6ffd62",
+ "data/local/soxs_template/research/z8-window-may_20261229/ledger.csv": "463659d7e43246047282c41b72498cd4e09b6a08a80735d2b6acbdbbff8d3305",
+ "data/local/soxs_template/research/z8-window-may_20261229/protocol.json": "d7ea3aec7f44dee80fc51d6c30ad3dda4f08962af4668624cbd38acac9d524dc",
+ "data/local/soxs_template/research/z8-window-may_20261229/report.md": "caef4f1a5a70479daf483197eccd4cc1897c4ae1fdbb53a08f2b6ef9fb3dc477",
+ "data/local/soxs_template/research/z8-window-may_20261229/results.json": "4108da88d926f1c905e03261c4d37ec127b3e867af7ef34220b3ae4a4c2d7f25",
+ "tools/soxs_template/test_z8_window.py": "98da6cc8f6d53b13d38e494e8830c15ed119ac133ebfc5ea039a7bc6a461e256",
+ "tools/soxs_template/z8_window.py": "93331c1e6df458275469d36e999ccb3ced94661eedee7b8aba87c3a82b404a3b",
+ "tools/soxs_template/z8_window_may.py": "84840430541b2cb8d97a80a294ee68cc31e1d267fee17145482f51dcbc5d9441",
+ "workspace.md": "ea9eea4e9522d9deb9e84b9d8bb06b35df5478d5d63e07704c12d3ca0e791442"
+}

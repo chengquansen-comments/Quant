@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三仓回测起点核验</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>三仓回测起点核验</h1><div>z8-window-may_20261229 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>dfb39a15a6525fa92e11aa19fa3ce6fe0b879644c6abba2f232717efa0d878ac</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>d7ea3aec7f44dee80fc51d6c30ad3dda4f08962af4668624cbd38acac9d524dc</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z8.R10-B@0.1.1&quot;,
+  &quot;capital&quot;: 75000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;binding&quot;: &quot;eacafa9d6e9ffc495d2467e91ca926ae6daaf3c9fa1525d466fd916987fdd4e6&quot;,
+    &quot;code&quot;: &quot;84840430541b2cb8d97a80a294ee68cc31e1d267fee17145482f51dcbc5d9441&quot;,
+    &quot;policy&quot;: &quot;93331c1e6df458275469d36e999ccb3ced94661eedee7b8aba87c3a82b404a3b&quot;,
+    &quot;source&quot;: {
+      &quot;z8-r10-audit_20261229&quot;: &quot;825154649b9b641ce948923411fd83ad8644555364fe55341b985208ab148f96&quot;,
+      &quot;z8-r10-book-r1_20261229&quot;: &quot;edf91e31c64588cfe67896f1b6bdfa88c9b091ac75a52953cfad4a4150fc9301&quot;,
+      &quot;z8-r10-delay_20261229&quot;: &quot;a2c60331017ee5bdab555ee04a100944fce6f9ad1f685fdfc1b98306fd8f39e4&quot;,
+      &quot;z8-r10-panel_20261229&quot;: &quot;1c6c03f1b924adbbbc6df8cb9e5a23ae219736f5ea7d9f2f445b6a48d58e1dfb&quot;,
+      &quot;z8-r10-semi_20261229&quot;: &quot;5f58d95fe328b4b36634c6137459afa548afbd0a724184fd974a5ee0f4192470&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;复用原逐期现金与日历估值，承接仓位、在途和交接成本。&quot;,
+  &quot;parameters&quot;: {
+    &quot;rebased_only&quot;: true,
+    &quot;rule&quot;: &quot;z8-window@1.0.0&quot;
+  },
+  &quot;scoring&quot;: &quot;首个共同收盘净值为1，自下一期计分。日历回撤含周末，Calmar 分母取共同收盘最大回撤。仅作区间校验。&quot;,
+  &quot;strategy_id&quot;: &quot;Z8.window-may&quot;,
+  &quot;strategy_version&quot;: &quot;1.0.0&quot;,
+  &quot;variants&quot;: {
+    &quot;B&quot;: &quot;Z8.R10-B@0.1.1&quot;,
+    &quot;R&quot;: &quot;Z8.R10-R@0.1.0&quot;
+  },
+  &quot;windows&quot;: {
+    &quot;end&quot;: &quot;2026-12-10&quot;,
+    &quot;first&quot;: &quot;2021-05-03&quot;,
+    &quot;hype&quot;: &quot;2025-09-05&quot;,
+    &quot;transition&quot;: &quot;2021-10-06&quot;
+  }
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>c20c66d4c4d1043eed2375c061ea8f50e92eec9bdcf85a6d30047b468e49ac13</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;Z8.window-may&quot;
+}</pre></details></section><section><h2>结果指标</h2><p>数值保留原始单位。样本、窗口及成本情景见列中的结果路径。展示 4 / 4 条指标记录，完整结果可从原件查阅。</p><div class="table"><table><thead><tr><th scope="col">原件</th><th scope="col">结果路径</th><th scope="col">cagr</th><th scope="col">calmar</th></tr></thead><tbody><tr><td><a href="../../research/z8-window-may_20261229/results.json">results.json</a></td><td>results / metrics / #1</td><td>3.5567746</td><td>15.142818</td></tr><tr><td><a href="../../research/z8-window-may_20261229/results.json">results.json</a></td><td>results / metrics / #2</td><td>3.5682237</td><td>15.603421</td></tr><tr><td><a href="../../research/z8-window-may_20261229/results.json">results.json</a></td><td>results / metrics / #3</td><td>3.1550352</td><td>13.292496</td></tr><tr><td><a href="../../research/z8-window-may_20261229/results.json">results.json</a></td><td>results / metrics / #4</td><td>3.1734261</td><td>13.453515</td></tr></tbody></table></div></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># 三仓回测起点核验
+
+仅半导体独立回测保留十年。其他场景从 2021 年 5 月各自第一个有效收盘起算。加密自然日为 5 月 1 日，纽约共同收盘为 5 月 3 日。
+
+本表从 2021-05-03 收盘归一净值和高水位，首期结算 05-04，至 2026-12-10 共 1,409 期。原仓位、仓龄、在途和调拨费用延续，固定 75,000 U 执行规模，指数逐期复利。
+
+| 冻结研究版本 | 成本 | 年化 | 日历最大回撤 | 共同收盘最大回撤 | 共同收盘 Calmar | ≥20% 次数 / 天数 |
+|---|---|---:|---:|---:|---:|---:|
+| Z8.R10-B@0.1.1 | main | 355.68% | 23.49% | 23.49% | 15.14 | 5 / 18 |
+| Z8.R10-R@0.1.0 | main | 356.82% | 22.87% | 22.87% | 15.60 | 5 / 16 |
+| Z8.R10-B@0.1.1 | stress | 315.50% | 23.74% | 23.74% | 13.29 | 5 / 35 |
+| Z8.R10-R@0.1.0 | stress | 317.34% | 23.59% | 23.59% | 13.45 | 5 / 26 |
+
+B 对应 JLR96，R 对应 JLC60-R。前 109 期采用历史成交代理，2021-10-06 起承接 1,300 期原冻结路径。早段缺完整挂单与永续资金费。仅重算既有历史的评价区间，未重建交易或重新验收。
+</pre><p><a href="../../research/z8-window-may_20261229/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z8-window-may_20261229/protocol.json">protocol.json</a></td><td><code>d7ea3aec7f44dee80fc51d6c30ad3dda4f08962af4668624cbd38acac9d524dc</code></td></tr><tr><td><a href="../../research/z8-window-may_20261229/report.md">report.md</a></td><td><code>caef4f1a5a70479daf483197eccd4cc1897c4ae1fdbb53a08f2b6ef9fb3dc477</code></td></tr><tr><td><a href="../../research/z8-window-may_20261229/results.json">results.json</a></td><td><code>4108da88d926f1c905e03261c4d37ec127b3e867af7ef34220b3ae4a4c2d7f25</code></td></tr></tbody></table></div></section></main></body></html>
