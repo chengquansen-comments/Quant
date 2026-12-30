@@ -1,0 +1,117 @@
+{
+  "key": "P07c",
+  "strategy": "PR10-07-TV@1.0.0",
+  "implementation": "PR10-TV20-LITE@1.0.0",
+  "source": "69931c889f2d5ea3f1b2f46f07c1645e6b06cb69",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1"
+  },
+  "exact": [
+    {
+      "table": "orders",
+      "rows": 2425,
+      "fields": 20,
+      "max_abs_error": 0.0,
+      "unequal_cells": 0
+    },
+    {
+      "table": "ledger",
+      "rows": 4654,
+      "fields": 18,
+      "max_abs_error": 0.0,
+      "unequal_cells": 0
+    },
+    {
+      "table": "metrics",
+      "rows": 10,
+      "fields": 28,
+      "max_abs_error": 0.0,
+      "unequal_cells": 0
+    },
+    {
+      "table": "returns",
+      "rows": 4654,
+      "fields": 7,
+      "max_abs_error": 0.0,
+      "unequal_cells": 0
+    },
+    {
+      "table": "targets",
+      "rows": 439,
+      "fields": 22,
+      "max_abs_error": 0.0,
+      "unequal_cells": 0
+    },
+    {
+      "table": "annual",
+      "rows": 19,
+      "fields": 2,
+      "max_abs_error": 0.0,
+      "unequal_cells": 0
+    },
+    {
+      "table": "states",
+      "rows": 4654,
+      "fields": 4,
+      "max_abs_error": 0.0,
+      "unequal_cells": 0
+    },
+    {
+      "table": "upstream",
+      "rows": 2442,
+      "fields": 11,
+      "max_abs_error": 0.0,
+      "unequal_cells": 0
+    }
+  ],
+  "boundary_cases": 288,
+  "prefix_tests": [
+    [
+      "2013-01-04",
+      113,
+      1158
+    ],
+    [
+      "2020-03-19",
+      248,
+      2971
+    ],
+    [
+      "2022-09-27",
+      320,
+      3607
+    ],
+    [
+      "2026-02-05",
+      416,
+      4449
+    ]
+  ],
+  "levels": [
+    2428,
+    1057,
+    600,
+    569
+  ],
+  "cuts": 115,
+  "restores": 112,
+  "simple_bucket_mismatch": 712,
+  "cap_before_scaled": 28,
+  "cap_after_scaled": 25,
+  "ending": 393830.82003127655,
+  "normal_orders": {
+    "month": 222,
+    "event": 217,
+    "guard": 46
+  },
+  "fees_by_kind": {
+    "event": 20796.44362498709,
+    "guard": 634.1860330112904,
+    "month": 8413.380707242044
+  },
+  "minimum_notional": 733.14407695759,
+  "only_pre_mismatch_gt_1e-9": 25,
+  "only_post_mismatch_gt_1e-9": 6
+}

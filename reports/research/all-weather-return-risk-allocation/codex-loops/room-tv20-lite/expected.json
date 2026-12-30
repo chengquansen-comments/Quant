@@ -1,0 +1,42 @@
+{
+  "orders": {
+    "rows": 2425,
+    "fields": 20,
+    "sha256": "2fe2762f2297a7adb77ac7c00eb6398f118fef2a303b6b864d716a7688f06ae8"
+  },
+  "ledger": {
+    "rows": 4654,
+    "fields": 18,
+    "sha256": "570b87ef4fa1981470128a97b49b87ab60adaab9246fa047f25db9d2c866c6d5"
+  },
+  "metrics": {
+    "rows": 10,
+    "fields": 28,
+    "sha256": "52abaece762fd62967cd66e7b24ba48c6d675a6d7d26b2c1a186ec0d04594fd6"
+  },
+  "returns": {
+    "rows": 4654,
+    "fields": 7,
+    "sha256": "1b7a95cc996348203a171c8051ea68fab349601318a0ebeefab2e2c5934f5983"
+  },
+  "targets": {
+    "rows": 439,
+    "fields": 22,
+    "sha256": "a50a062448da76245d5035b0581e17d4a192986641fd246a2f11630c164db654"
+  },
+  "annual": {
+    "rows": 19,
+    "fields": 2,
+    "sha256": "da9b556abd6d4b6418dea4c1a9896514d5d682b70eb9e1399b7ac693f455b993"
+  },
+  "states": {
+    "rows": 4654,
+    "fields": 4,
+    "sha256": "40f4cd711da87cf077d5911144dff4179fdd43509ccad7b4bff14122f273e4e3"
+  },
+  "upstream": {
+    "rows": 2442,
+    "fields": 11,
+    "sha256": "eb3536a60b99aa425b4d140fcbf44675308b71f0338b3d71298dc0e8d8d2e955"
+  }
+}
