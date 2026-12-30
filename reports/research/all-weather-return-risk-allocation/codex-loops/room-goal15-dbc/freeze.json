@@ -1,0 +1,17 @@
+{
+  "versions.csv": "284b3292c58837c114a7ed610b9e1e82ac8cad2c63306e7902e871f14196737c",
+  "plan.md": "a2841b0c20e43289469b95c7fd539e516da0a323a667c36435d4bea19d27fee2",
+  "room-goal15/study.py": "95574a03bd974b91dcc448d6b0f826bacbb05a76e9be308828845cd293d7fb2d",
+  "room-goal15/freeze.json": "7677acc3bf4ef0d6be37c35d4d656c875399165a8949b6738e123e3b915da421",
+  "room-goal15/evidence/screen.csv": "5722333e99a6246573a2848ac5e401b5e838d13884b4ceb78779451a4b7fd031",
+  "room-goal15/evidence/nav.csv": "249c22caa8b0e8affd1af0924d860fe89c7effc73bce33e2dab86b9cc4615e8c",
+  "room-goal15/evidence/targets.csv": "1070cd5d5a690d932ecc681d55a77901ab609f10af53559390e67ab3f0470743",
+  "room-goal15/annual_choices.csv": "eb6841fffa92842ef5aa2408565a62020c51bc90acbc9d80dc7a0c9a4fa251ca",
+  "room-goal15/five.py": "89106e4eaa15dfe4aa48a5f89559455fe26d01ad0b5ac2c0bd86cdcc6353fc7c",
+  "room-goal15-dec/protocol.json": "2debeb67a287920a17e5de9b3fc1425bb196560742247a427ea8ff00f8f02bfe",
+  "room-goal15-dec/result/accounts.csv": "410d562b0aa0d309cb21207f5e49479e8c091a294004a6a89a342b402ef80a10",
+  "room-goal15-dec/result/daily.csv": "c440d9aa32edcc1b9c49f80ab66f9459540cfa36c7ca0f3450f3fff8f3a0345f",
+  "room-goal15-dec/data/distributions.json": "14385217fd7f4f2922d0aad36919fbf0c25173bc2b021f690605ef533ef10227",
+  "room-goal15-dec/data/prices.csv": "2a157fc0ef00d0eb8708bd954f3d67c5089f96f735ee54883e45d5f809f077fe",
+  "room-goal15-dec/data/history_nav.csv": "77d94f0e4ada400a7dce7cbc0b750466bd2bf77a84b22423b3aa41f6cf95e50f"
+}

@@ -1,0 +1,12 @@
+key,version,name
+BASE,GT15-02-any@1.0.0,延后部分卖出原版
+WALK,RS-W@1.0.0,原年度滚动
+CORE,G15-DBC-CORE@1.0.0,分步撤回高于风险底仓的商品加成
+BLOCK,G15-DBC-BLOCK@1.0.0,保护期统一加深减仓
+WEAK,G15-DBC-W63@1.0.0,保护期跑输短债再减仓
+FAST,G15-DBC-W42@1.0.0,相对短债42日
+SLOW,G15-DBC-W84@1.0.0,相对短债84日
+HALF,G15-DBC-W126@1.0.0,相对短债126日
+CLEAR,G15-DBC-CLEAR@1.0.0,相对强度恢复后月末撤去额外保护
+PROMPT,G15-DBC-PROMPT@1.0.0,原均线保护解除即恢复原商品上限
+MATCH,G15-DBC-MATCH@1.0.0,同平均目标的固定缩减诊断
