@@ -1,0 +1,1 @@
+{"error":"Traceback (most recent call last):\n  File \"H:\\Quant\\tools\\soxs_template\\z8_mtf_audit.py\", line 217, in main\n    if borders:assert abs(log[:cut+borders[0]].sum())<1.e-8\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n","protocol_sha256":"5dce11de9317d125eae550c06145bda2d3b32a5c3ad22bb89532bcb002a889d5"}
