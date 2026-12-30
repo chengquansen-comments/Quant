@@ -1,0 +1,13 @@
+﻿scope,phase,blocks,total,unique,pbo,ties
+local,full,6,31,30,0.15,0
+local,full,8,31,30,0.15714285714285714,0
+local,pre,6,31,30,0.6,0
+local,pre,8,31,30,0.7,0
+local,post,6,31,28,0.2,0
+local,post,8,31,28,0.38571428571428573,0
+history,full,6,364,339,0.5,0
+history,full,8,364,339,0.4857142857142857,0
+history,pre,6,364,209,0.45,0
+history,pre,8,364,209,0.6428571428571429,0
+history,post,6,364,324,1.0,0
+history,post,8,364,324,0.9714285714285714,0
