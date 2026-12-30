@@ -1,0 +1,47 @@
+{
+  "version": "GT15-02-any-PAPER@1.0.0",
+  "strategy": "GT15-02-any@1.0.0",
+  "reference": "b6f90930357f1f4e870ccee02e26a7c651c52c3a",
+  "baseline": "RS-W@1.0.0",
+  "window": [
+    "2026-12-01",
+    "2026-12-29"
+  ],
+  "history_end": "2026-11-30",
+  "fee": 0.001,
+  "capital": 100000,
+  "symbols": [
+    "SPY",
+    "TLT",
+    "IEF",
+    "GLD",
+    "DBC",
+    "QQQ",
+    "BIL"
+  ],
+  "legacy": [
+    0.31526416239248145,
+    0.09835394826065576,
+    0.18527461020149266,
+    0.1011072791453701,
+    0.15,
+    0,
+    0.15000000000000002
+  ],
+  "room": [
+    0.1628311643962535,
+    0.0866248075432169,
+    0.168519564467186,
+    0.0908667457175806,
+    0.139163276739754,
+    0.1628311643962535,
+    0.18916327673975553
+  ],
+  "sha256": {
+    "course_checks.csv": "0348fe35b2dce124ee4ac1ed35f36d661a6e5ed1b7fa960299de2f53329a21b1",
+    "distributions.json": "14385217fd7f4f2922d0aad36919fbf0c25173bc2b021f690605ef533ef10227",
+    "history_nav.csv": "77d94f0e4ada400a7dce7cbc0b750466bd2bf77a84b22423b3aa41f6cf95e50f",
+    "prices.csv": "2a157fc0ef00d0eb8708bd954f3d67c5089f96f735ee54883e45d5f809f077fe",
+    "sources.json": "e17f4f88deae2dff662462cedc8f5e26013e211824c621b945d462de1bf8d559"
+  }
+}
