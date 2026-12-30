@@ -1,0 +1,19 @@
+{
+  "run": "SH5-DEC@1.0.0",
+  "focus": "SH5-S01@1.0.0",
+  "other": [
+    "PR10-06@1.0.0",
+    "GT15-02-any@1.0.0",
+    "ROOM",
+    "SPY"
+  ],
+  "source": "4560527e0dfc99a234292ee27a92a8f3fd6e6581",
+  "capital": 100000,
+  "fee": 0.001,
+  "decision": "2026-11-30",
+  "entry": "2026-12-01",
+  "as_of": "2026-12-11",
+  "archived_scenario_only": "2026-12-29",
+  "clock": "signal at prior close, trade next open, carry November shadow state. Independent 10bp L02c shadow. Ex date entitlement based on prior close positions; receivables unavailable until payment. No December 1 entitlement for new funds.",
+  "method": "Match course whole shares: floor(prior equity * target / prior raw close / 1.001), cash check, sales before buys. Same nominal target Euler cap. Actual drift recorded. Separately show fractional continuation from November 30. No new optimisation."
+}

@@ -1,0 +1,14 @@
+{
+  ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "README.md": "04612fd5df53cca90a0562655cca1489be9b1b7505d5ef9d30c9027f5cd2e87f",
+  "protocol.json": "f790145f64d860fe7e64029a980a201368bb91a6e3dac7ab20308ef9eb47f440",
+  "check.py": "c3c3bd1928a47a8e12b0131c976d93052f98a29007c7c36521ea906cd57fc330",
+  "december.py": "eca97e2985326437ceb82cca8126d1444c378d42a9d058e3009ba05e7af3ee2f",
+  "result/signals.csv": "e1e275aa42f1e753e722c315d180c9206a4e73b7b7ed57b0a96ea2ef56471902",
+  "result/continuation.csv": "a109455690c8b71ea94cbff3e2e3d67a05c90f83ae0abbb025f822377bbc96b4",
+  "result/holdings.csv": "15feaaae20068e54b3095f274427f13c04c279deff150a1bb19abc0ec2d6650c",
+  "result/targets.csv": "13c886d5bd1c194db7d481926a2bc50468fcca56b7e1d3ea5f61d2dd16a82d7d",
+  "result/trades.csv": "899d6b4a270020f4b1cec6ea49af1db82c9656d9260842ede2855ae04fc784c2",
+  "result/daily.csv": "0c961e0010ad0ccdda2c323e9d3e7d67891bb96dfee210ced9db79f3647654d9",
+  "result/summary.csv": "b51293b1cd546e33037989e529f777f42dc79cd3ca4182182cf9e2156729f506"
+}
