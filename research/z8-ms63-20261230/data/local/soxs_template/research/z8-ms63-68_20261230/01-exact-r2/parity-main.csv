@@ -1,0 +1,15 @@
+﻿key,cost,parent,case,n,fields,maxError,changed,pending,arrival
+63L,main,61,normal,1300,25,0,20.0,1,1
+63L,main,61,single,1300,23,0,14.0,3,0
+63L,main,61,stuck,1300,24,0,21.0,1,1
+63L,main,61,half,1300,24,0,21.0,0,1
+63L,main,61,half3,1300,24,0,15.0,1,1
+63L,main,61,exOil,1300,24,0,20.0,1,1
+63L,main,61,native,94,8,0,0.0,0,0
+63J,main,62b,normal,1300,24,0,40.0,4,0
+63J,main,62b,single,1300,23,0,37.0,4,0
+63J,main,62b,stuck,1300,23,0,45.0,5,0
+63J,main,62b,half,1300,23,0,33.0,1,0
+63J,main,62b,half3,1300,23,0,36.0,4,0
+63J,main,62b,exOil,1300,23,0,40.0,4,0
+63J,main,62b,native,94,8,0,0.0,0,0
