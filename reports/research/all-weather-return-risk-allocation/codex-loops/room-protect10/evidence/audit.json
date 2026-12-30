@@ -1,0 +1,10 @@
+{
+  "targets": 20534,
+  "transfer_checks": 11353,
+  "variance_error": 3.506795548391395e-13,
+  "nominal_exceeded": 7,
+  "original_variance_rose_after_trim": 19,
+  "selection_changes": 0,
+  "original_higher_than_capacity": 0.06144818652083847,
+  "primary_goal_count": 0
+}
