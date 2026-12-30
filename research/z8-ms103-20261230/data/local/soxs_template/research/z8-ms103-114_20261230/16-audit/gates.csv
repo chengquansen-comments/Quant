@@ -1,0 +1,32 @@
+﻿key,item,criteria,result,evidence
+109,full,两成本年化、日历回撤、Calmar、Sortino 不劣于 MS102,未通过,15-comparison/metrics.csv
+109,PBO-full,累计去重八块不高于20%,未通过,15-comparison/pbo.csv
+109,pre,两成本年化、日历回撤、Calmar、Sortino 不劣于 MS102,未通过,15-comparison/metrics.csv
+109,PBO-pre,累计去重八块不高于20%,未通过,15-comparison/pbo.csv
+109,post,两成本年化、日历回撤、Calmar、Sortino 不劣于 MS102,未通过,15-comparison/metrics.csv
+109,PBO-post,累计去重八块不高于20%,未通过,15-comparison/pbo.csv
+109,DSR,自相关修正双成本至少95%,通过,15-comparison/dsr.csv
+109,W126-full,首尾对齐双成本胜率均至少60%，少于四窗证据不足,未通过,15-comparison/windows.csv
+109,W252-full,首尾对齐双成本胜率均至少60%，少于四窗证据不足,未通过,15-comparison/windows.csv
+109,W126-pre,首尾对齐双成本胜率均至少60%，少于四窗证据不足,未通过,15-comparison/windows.csv
+109,W252-pre,首尾对齐双成本胜率均至少60%，少于四窗证据不足,未通过,15-comparison/windows.csv
+109,W126-post,首尾对齐双成本胜率均至少60%，少于四窗证据不足,不足,15-comparison/windows.csv
+109,W252-post,首尾对齐双成本胜率均至少60%，少于四窗证据不足,不足,15-comparison/windows.csv
+109,top,最大正贡献不超过30%，前三不超过60%,未通过,15-comparison/concentration.csv
+109,omit1,撤回前1段仍双成本领先,未通过,14-falsify/restore-*.csv
+109,omit3,撤回前3段仍双成本领先,未通过,14-falsify/restore-*.csv
+109,neighbors,相邻压力或衰减设置双成本至少70%改善,未通过,15-comparison/metrics.csv
+109,equal,重算等总名义后两档 Calmar 均改善,未通过,14-falsify/equal-*.csv
+109,delay,延迟一期双成本 Calmar 改善,未通过,15-comparison/execution.csv
+109,walk,扩展、滚动历史选模双成本 Calmar 改善,未通过,14-falsify/walk-*.csv
+109,risk,1.3倍六情景四时点无超限,通过,15-comparison/union.csv
+109,minute-equity,四类执行分钟压力小于100%,通过,15-comparison/minute.csv
+109,minute-pending,四类执行分钟压力小于100%,通过,15-comparison/minute.csv
+109,minute-buy_first,四类执行分钟压力小于100%,通过,15-comparison/minute.csv
+109,independent,独立前瞻行情,不足,0
+109,versus-69J-full,两成本四指标同时守住 MS69J,未通过,15-comparison/metrics.csv
+109,versus-69J-pre,两成本四指标同时守住 MS69J,未通过,15-comparison/metrics.csv
+109,versus-69J-post,两成本四指标同时守住 MS69J,未通过,15-comparison/metrics.csv
+109,versus-85-full,两成本四指标同时守住 MS85,未通过,15-comparison/metrics.csv
+109,versus-85-pre,两成本四指标同时守住 MS85,未通过,15-comparison/metrics.csv
+109,versus-85-post,两成本四指标同时守住 MS85,未通过,15-comparison/metrics.csv

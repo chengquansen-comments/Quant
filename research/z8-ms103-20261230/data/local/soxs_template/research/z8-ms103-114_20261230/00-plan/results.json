@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"support.csv":"24688c5614cd0221f65dff326db7c3963d7ed8d5db4bf4b9586e047c2ef1c813"},"audit_code":null,"protocol_sha256":"d9cf16be5eb77946fd018ff80ab11db3b2cef9d0c91f8145cd98d605cc6d866c","results":{"baseline":"Z8.MS102@0.1.0","forward":0,"orders":false,"promotion":false},"strategy_id":"Z8.MS103-114-plan","strategy_version":"1.0.0"}
