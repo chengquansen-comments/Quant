@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"check.csv":"a9d94f72c698aaf7402bd224d8fc8e514cddd1f6682f84adb7c8a6f6b24fb4d8"},"audit_code":null,"protocol_sha256":"a0cc0b025109aea7f0449040d0642f9deb650e6f0634aab966c096e43e7db5e7","results":{"forward":0,"orders":false,"promotion":false,"raw":3053,"synthetic":19404},"strategy_id":"Z8.MS69-input","strategy_version":"1.0.0"}

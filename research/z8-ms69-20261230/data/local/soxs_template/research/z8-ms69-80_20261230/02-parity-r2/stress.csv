@@ -1,0 +1,15 @@
+﻿key,cost,case,n,arrays,arrival,error,shadow
+69L,stress,normal,1300,25,1,0,982
+69L,stress,single,1300,23,0,0,982
+69L,stress,stuck,1300,24,1,0,982
+69L,stress,half,1300,24,1,0,982
+69L,stress,half3,1300,24,1,0,982
+69L,stress,exOil,1300,24,1,0,982
+69L,stress,native,94,8,0,0,0
+69J,stress,normal,1300,24,0,0,982
+69J,stress,single,1300,23,0,0,982
+69J,stress,stuck,1300,23,0,0,982
+69J,stress,half,1300,23,0,0,982
+69J,stress,half3,1300,23,0,0,982
+69J,stress,exOil,1300,23,0,0,982
+69J,stress,native,94,8,0,0,0
