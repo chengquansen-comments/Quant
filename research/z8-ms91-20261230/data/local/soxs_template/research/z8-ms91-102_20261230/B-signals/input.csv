@@ -1,0 +1,17 @@
+﻿tag,cost,changed,err
+baseline,main,0,0
+gain,main,87,0
+gainStep,main,87,0
+plainStep,main,8,0
+baseline,stress,0,0
+gain,stress,83,0
+gainStep,stress,83,0
+plainStep,stress,7,0
+one02,main,158,6.661338147750939e-16
+one02,stress,158,6.661338147750939e-16
+no02,main,191,2.220446049250313e-16
+no02,stress,191,2.220446049250313e-16
+one03B,main,158,6.661338147750939e-16
+one03B,stress,158,6.661338147750939e-16
+no03B,main,191,2.220446049250313e-16
+no03B,stress,191,2.220446049250313e-16
