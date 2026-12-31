@@ -1,0 +1,8 @@
+﻿symbol,price_url,dividend_url
+SPY,https://stockanalysis.com/etf/spy/history/,https://stockanalysis.com/etf/spy/dividend/
+QQQ,https://stockanalysis.com/etf/qqq/history/,https://stockanalysis.com/etf/qqq/dividend/
+TLT,https://stockanalysis.com/etf/tlt/history/,https://stockanalysis.com/etf/tlt/dividend/
+IEF,https://stockanalysis.com/etf/ief/history/,https://stockanalysis.com/etf/ief/dividend/
+GLD,https://stockanalysis.com/etf/gld/history/,https://stockanalysis.com/etf/gld/
+DBC,https://stockanalysis.com/etf/dbc/history/,https://stockanalysis.com/etf/dbc/dividend/
+BIL,https://stockanalysis.com/etf/bil/history/,https://stockanalysis.com/etf/bil/dividend/

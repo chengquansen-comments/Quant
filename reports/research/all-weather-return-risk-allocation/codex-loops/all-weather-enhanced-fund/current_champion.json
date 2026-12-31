@@ -1,0 +1,16 @@
+{
+  "project": "ai-all-weather",
+  "course": "北京大学软件与微电子学院《量化投资》课程",
+  "group": "第13组",
+  "display_name": "全天候增强基金",
+  "strategy_id": "SH5-S01-DBC0@1.0.0",
+  "registration": "bf14c83f5346020a7f6a74198dce2850cceecf2e",
+  "champion": "FROZEN_USER_SELECTED",
+  "scope": "research_only",
+  "allow_production": false,
+  "allow_orders": false,
+  "prior_metrics_preserved": true,
+  "history_end": "2026-11-30",
+  "simulation_end": "2026-12-30",
+  "sha256": "3cff2e4916b0725469e361d7e25593c52d52e7accc69d1b5a112e59854692ce1"
+}
