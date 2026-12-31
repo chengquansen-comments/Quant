@@ -1,0 +1,5 @@
+﻿key,cost,series,fields,minuteFields,returns,minutes
+187L,main,raw,34,22,1409,2723100
+187L,main,risk,34,22,1409,2723100
+187L,stress,raw,34,22,1409,2723100
+187L,stress,risk,34,22,1409,2723100

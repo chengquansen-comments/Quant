@@ -1,0 +1,64 @@
+﻿key,item,status,rule
+185EM,match,通过,事前两档净收益波动误差不超过0.5%
+185EM,raw-full,通过,年化与索提诺不降，回撤不升，双成本 Calmar 提高
+185EM,material,未通过,原年化双档增加20点或回撤降低5点
+185EM,raw-late,未通过,年化与索提诺不降，回撤不升，双成本 Calmar 提高
+185EM,raw-pre,通过,年化与索提诺不降，回撤不升，双成本 Calmar 提高
+185EM,raw-post,未通过,年化与索提诺不降，回撤不升，双成本 Calmar 提高
+185EM,raw-full-126,未通过,首尾双档各至少四窗且胜率不低于60%
+185EM,raw-full-252,通过,首尾双档各至少四窗且胜率不低于60%
+185EM,raw-pre-126,通过,首尾双档各至少四窗且胜率不低于60%
+185EM,raw-pre-252,通过,首尾双档各至少四窗且胜率不低于60%
+185EM,raw-post-126,证据不足,首尾双档各至少四窗且胜率不低于60%
+185EM,raw-post-252,证据不足,首尾双档各至少四窗且胜率不低于60%
+185EM,raw-events,未通过,正段至少五个，最大和前三占比不超过30%和60%
+185EM,raw-fixed,未通过,正段至少五个，最大和前三占比不超过30%和60%
+185EM,raw-delay,通过,同延迟一期双档终值、Calmar 均提高
+185EM,raw-standard-pressure,通过,1.3 倍无缺口
+185EM,raw-heavy,未通过,1.5 倍固定本金六项日期并集不高于同条件正式版
+185EM,raw-all-pressure,通过,1.3 倍无缺口
+185EM,raw-slow,通过,同一场景年化不降、两成本 Calmar 同时优于两个对照
+185EM,raw-half3,通过,同一场景年化不降、两成本 Calmar 同时优于两个对照
+185EM,raw-stuck,通过,同一场景年化不降、两成本 Calmar 同时优于两个对照
+185EM,risk-full,通过,年化与索提诺不降，回撤不升，双成本 Calmar 提高
+185EM,risk-late,未通过,年化与索提诺不降，回撤不升，双成本 Calmar 提高
+185EM,risk-pre,通过,年化与索提诺不降，回撤不升，双成本 Calmar 提高
+185EM,risk-post,未通过,年化与索提诺不降，回撤不升，双成本 Calmar 提高
+185EM,risk-full-126,未通过,首尾双档各至少四窗且胜率不低于60%
+185EM,risk-full-252,通过,首尾双档各至少四窗且胜率不低于60%
+185EM,risk-pre-126,通过,首尾双档各至少四窗且胜率不低于60%
+185EM,risk-pre-252,通过,首尾双档各至少四窗且胜率不低于60%
+185EM,risk-post-126,证据不足,首尾双档各至少四窗且胜率不低于60%
+185EM,risk-post-252,证据不足,首尾双档各至少四窗且胜率不低于60%
+185EM,risk-events,未通过,正段至少五个，最大和前三占比不超过30%和60%
+185EM,risk-fixed,未通过,正段至少五个，最大和前三占比不超过30%和60%
+185EM,risk-delay,通过,同延迟一期双档终值、Calmar 均提高
+185EM,risk-standard-pressure,通过,1.3 倍无缺口
+185EM,risk-heavy,通过,1.5 倍固定本金六项日期并集不高于同条件正式版
+185EM,risk-all-pressure,通过,1.3 倍无缺口
+185EM,risk-slow,通过,同一场景年化不降、两成本 Calmar 同时优于两个对照
+185EM,risk-half3,通过,同一场景年化不降、两成本 Calmar 同时优于两个对照
+185EM,risk-stuck,通过,同一场景年化不降、两成本 Calmar 同时优于两个对照
+185EM,PBO-full,通过,八块累计族 PBO 不高于20%
+185EM,PBO-pre,通过,八块累计族 PBO 不高于20%
+185EM,PBO-post,未通过,八块累计族 PBO 不高于20%
+185EM,PBO-late,未通过,八块累计族 PBO 不高于20%
+185EM,DSR,通过,双档及自相关修正 DSR 均至少95%
+185EM,neighbor,通过,两个邻档双成本 Calmar 胜出
+185EM,withdraw-1,通过,两档各选贡献段交叉撤回，要求终值及 Calmar 同时胜出
+185EM,withdraw-3,通过,两档各选贡献段交叉撤回，要求终值及 Calmar 同时胜出
+185EM,expand,未通过,按时间重选，双档 Calmar 均高于正式版
+185EM,roll,未通过,按时间重选，双档 Calmar 均高于正式版
+185EM,parent-full,通过,同标尺配平后相对 MS168C 双档 Calmar 改善、终值不降和回撤不升
+185EM,parent-pre,通过,同标尺配平后相对 MS168C 双档 Calmar 改善、终值不降和回撤不升
+185EM,parent-post,未通过,同标尺配平后相对 MS168C 双档 Calmar 改善、终值不降和回撤不升
+185EM,parent-late,未通过,同标尺配平后相对 MS168C 双档 Calmar 改善、终值不降和回撤不升
+185EM,parent-withdraw-1,通过,撤相对 MS168C 最佳及前三，双档超过母版
+185EM,parent-withdraw-3,通过,撤相对 MS168C 最佳及前三，双档超过母版
+185EM,same-full,通过,相同审批结构下对原25%母版双成本改善且收益回撤不劣
+185EM,same-pre,通过,相同审批结构下对原25%母版双成本改善且收益回撤不劣
+185EM,same-post,未通过,相同审批结构下对原25%母版双成本改善且收益回撤不劣
+185EM,same-late,未通过,相同审批结构下对原25%母版双成本改善且收益回撤不劣
+185EM,same-withdraw-1,未通过,相对同结构25%撤最佳及前三后终值及Calmar双胜
+185EM,same-withdraw-3,未通过,相对同结构25%撤最佳及前三后终值及Calmar双胜
+185EM,family-integrity,证据不足,前序家族有两项未完尝试，未生成完整经济路径的尝试不虚构收益，家族指标仅作诊断
