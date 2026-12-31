@@ -1,0 +1,87 @@
+"""Paired counterfactual attribution, event windows and uncertainty."""
+from study import *
+def analyze(out):
+    check_files();a.build()
+    load=lambda name:read(out/(name+'.csv'))
+    ret=read(out/'returns.csv.gz');led=read(out/'ledger.csv.gz')
+    d=a.dates;n=len(d);T=years(d)
+    guard=a.guard[a.start-1:-1];edges=episode.spans(guard);assert len(edges)==25
+    overnight=a.op[a.start:]/a.cl[a.start-1:-1];day=a.cl[a.start:]/a.op[a.start:]
+    records=[];attribution=[];boot=[];comparison=[];influence=[];state=[]
+    tgs=load('targets')
+    stress=read(origin/'parent/windows.csv').window.tolist()[3:]
+    def match(r,target,cap=1.):
+        lo=0.;hi=cap
+        for _ in range(60):
+            k=(lo+hi)/2
+            if (a.rf+(r-a.rf)*k).std()<=target:lo=k
+            else:hi=k
+        return lo
+    def attributed(k):
+        f=led[led.key==k]
+        assert np.array_equal(d,f.date.values)
+        ledger=episode.inventory(f,d,overnight,day)
+        y=ledger['overnight_legs']+ledger['intraday_legs']
+        z=np.c_[y,ledger['cost']]
+        np.testing.assert_allclose(z.sum(1),ledger['net'],atol=1e-10)
+        return ledger,z
+    for k,b in pairs.items():
+        adj,con=attributed(k);ref,basecon=attributed(b)
+        change=con-basecon
+        diff=adj['net']-ref['net']
+        # Paired log wealth, preserving overnight ownership and the two boundary fees.
+        def account(tag,x):
+            return dict(key=k,ref=b,window=tag,log_diff=x.sum(),**dict(zip(SY+['fees'],x)))
+        for j,(l,h) in enumerate(edges):
+            c=episode.decompose(adj,ref,l,h)
+            r=episode.decompose(ref,ref,l,h)
+            z=np.r_[c['legs']-r['legs'],c['cost']-r['cost']]
+            assert abs(z.sum()-(c['net']-r['net']))<1e-10
+            span=a.op[a.start+h]/a.op[a.start+l]-1
+            records.append(dict(**account('guard'+str(j+1),z),entry=d[l],exit=d[h],length=h-l,
+                dbc_return=span[4],bil_return=span[6],underlying_spread=span[4]-span[6],
+                new_return=np.expm1(c['net']),old_return=np.expm1(r['net']),delta=np.expm1(c['net'])-np.expm1(r['net']),
+                remaining_log=diff.sum()-z.sum()))
+        subtotal=pd.DataFrame([rec for rec in records if rec['key']==k])[SY+['fees']].sum().values
+        attribution.extend([account('protected',subtotal),account('outside',change.sum(0)-subtotal),account('full',change.sum(0))])
+        assert abs(sum(subtotal)-sum(r['log_diff'] for r in records if r['key']==k))<1e-9
+        for title,mask in {**a.win,**{str(y):a.yr==y for y in np.unique(a.yr)}}.items():
+            attribution.append(account(title,change[mask].sum(0)))
+            if title in stress or title.isdecimal():
+                influence.append(dict(key=k,ref=b,scope='year' if title.isdecimal() else 'fixed',period=title,
+                 contribution=diff[mask].sum(),remaining_log=diff[~mask].sum(),remaining_wealth=np.expm1(diff[~mask].sum())))
+        x=led[led.key==k];y=led[led.key==b];tg=tgs[(tgs.key==k)&(tgs.guard==1)]
+        z=tg[tg.stock_to_BIL>1e-8]
+        state.append(dict(key=k,exposed_days=int(guard.sum()),full_actions=len(tg),extra_stock_cuts=len(z),mean_direct=tg.direct_to_BIL.mean(),
+            average_stock_cut=tg.stock_to_BIL.mean(),peak_cut=tg.stock_to_BIL.max(),base_dbc_during_guard=y.loc[guard,'DBC'].mean(),
+            new_dbc_during_guard=x.loc[guard,'DBC'].mean(),base_cash=y.BIL.mean(),new_cash=x.BIL.mean()))
+        for m in costs:
+            r=ret[k+'_'+m].values;s=ret[b+'_'+m].values
+            sigma=min(r.std(),s.std())
+            for kind in (['raw','vol','funds'] if m=='regular' else ['raw','vol']):
+                u=v=1.
+                if kind=='vol':
+                    u=match(r,sigma);v=match(s,sigma)
+                if kind=='funds':
+                    g1=1-x.BIL.mean();g2=1-y.BIL.mean();u=min(g1,g2)/g1;v=min(g1,g2)/g2
+                lhs=a.risk(a.rf+u*(r-a.rf),a.win['全期']);rhs=a.risk(a.rf+v*(s-a.rf),a.win['全期'])
+                if kind=='vol':assert abs(lhs['volatility']-rhs['volatility'])<1e-10
+                comparison.append(dict(key=k,ref=b,mode=m,match=kind,factor=u,base_factor=v,cagr=lhs['cagr'],base_cagr=rhs['cagr'],
+                    delta=lhs['cagr']-rhs['cagr'],vol=lhs['volatility'],base_vol=rhs['volatility'],dd=lhs['max_drawdown'],base_dd=rhs['max_drawdown']))
+        logs=np.log1p(ret[[k+'_regular',b+'_regular']].values)
+        prefix=np.vstack([np.zeros(2),np.tile(logs,(2,1)).cumsum(0)])
+        for block in (21,63,126):
+            rng=np.random.default_rng(51130)
+            length=np.minimum(block,n-np.arange(0,n,block))
+            ix=rng.integers(0,n,size=(10000,len(length)))
+            c=np.expm1((prefix[ix+length]-prefix[ix]).sum(1)/T)
+            delta=c[:,0]-c[:,1]
+            lo,hi=np.quantile(delta,[.025,.975])
+            boot.append(dict(key=k,ref=b,block=block,n=10000,lo=lo,hi=hi,positive=(delta>0).mean()))
+    for f,z in [('episodes',records),('attribution',attribution),('bootstrap',boot),('matched',comparison),('leave_out',influence),('changes',state)]:
+        save(out/(f+'.csv'),z)
+    print('PASS',len(records),'reconciled pairs')
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,default=base/'replay')
+    analyze(parser.parse_args().out)
+

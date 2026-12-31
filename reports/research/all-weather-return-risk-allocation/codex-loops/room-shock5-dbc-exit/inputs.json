@@ -1,0 +1,52 @@
+{
+  "history": {
+    "protect.py": "447616b440ada71318b2a9c40a4fe3fdf9ba700e97f6f50f8ed16192cb4bc644",
+    "episode.py": "d3ae17cfcfac1656e020b8c2f52c7fa68956dbe213847cd33ea36bb34aea7fe9",
+    "verify.py": "8a3669260eebd9479c6daefb1dd7bab2c9918c1e5235de5679d46cf3f28d2338",
+    "five.py": "89106e4eaa15dfe4aa48a5f89559455fe26d01ad0b5ac2c0bd86cdcc6353fc7c",
+    "evidence/returns.csv.gz": "69942f9bf07ea3186491ca257d0123428c896e10ccfa7341f44fc59e0d96bbba",
+    "evidence/targets.csv": "b0afa4385cd3fb72901d23959a8b9611c16baf796daef1c9d9424a997e048467",
+    "freeze.json": "d360d07926b9ce63443a3c3ee146f5b93ab141384b5e1ff1fa450ed62681c78d",
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "anchors.csv": "b79faac30c0df6b1d6b4580d46ca7c660d45e34685ee3525552c930213052acf",
+    "annual_choices.csv": "eb6841fffa92842ef5aa2408565a62020c51bc90acbc9d80dc7a0c9a4fa251ca",
+    "five_notes.md": "589ceffbbd6d4f04b216b437d90c732704e485a8b6b546edc60decc4a75e29bc",
+    "parent/engine/data/etf_prices.csv": "1b8dcc92a3f2b816fe107ec9c3615974abc0649ea0598a57b30281f836570a7c",
+    "parent/engine/protocol.json": "c5d15d947472cf2fcdf47eb07244d86f34177b52f6d11b4317948065e30680ad",
+    "parent/engine/run.py": "b4260365a104fb13834403b751a4e8213d30f625deeedc588880d68eedd156b6",
+    "parent/engine/strategy.py": "4567de20fccc2618534bf33f84d37f2136604efee40ebcecc5ab660a8d79c916",
+    "parent/experiment.py": "4d0a8403ba80154b947784c573cce4657a679ffec005b6807e1497e905899844",
+    "parent/freeze.json": "155f9d280db837a0674da6d0b409142d72c5664c957405747ee19afe99193b79",
+    "parent/plan.md": "c7347ad9cb317385e382a755ee5eee7999ec4494cbf8945573cc5fa274bb3600",
+    "parent/reference.csv": "edc365016119c2c738e8bbbe96f851935627efa839df0b37d1d50169ebc3eb41",
+    "parent/versions.csv": "ad29d4c73ca14337848b3062f037f9849a8dd5d9750c2ef2cddf9aed81682368",
+    "parent/windows.csv": "b7575156d316d7115331bb6fdf0f0984fe06470d872e6233e7417ec8d0d35f3a",
+    "plan.md": "1d0fa26ccd068292ad7500b4884e6271c9ce8e83c9b93ce85c5682bb2d7dcae2",
+    "pr10.csv.gz": "e4d9a7c661c67ac5a0a8e15fc637a322d7925a9a1c16ba64e798701205f2ebe3",
+    "ref_results.csv": "82a299fc93c52b634be611899912682ed3cc4b3ba8b4c5f7d81958132e154ebd",
+    "ref_returns.csv": "8db105f5f82ed782d4db61519ce46b0b0b26d1a224911e156727af75227f8e12",
+    "ref_targets.csv": "bb506c5237192ae25135a102e0ae4b5797c0fa58d4721eafc249a5eb785607cd",
+    "versions.csv": "469c12d2627c15dd5634fb35ebdcedfdc8d0653437f7c8b0bc8ece68b013441d"
+  },
+  "course": {
+    "data/prices.csv": "2a157fc0ef00d0eb8708bd954f3d67c5089f96f735ee54883e45d5f809f077fe",
+    "data/distributions.json": "14385217fd7f4f2922d0aad36919fbf0c25173bc2b021f690605ef533ef10227",
+    "result/guard.csv": "95110762ae965c6f044c399bd99763edaf637e6252af2a25df078cfb25cfc574",
+    "result/signal.csv": "a6d618a33ace9823f7b93725454bd4429e1fd654319bbc580c43b0587afe322f",
+    "result/risk.json": "11164dee6ec9454759205658a907ac05f1d3225e9e181d9c683e4d94bc4fab92"
+  },
+  "dec": {
+    "result/targets.csv": "13c886d5bd1c194db7d481926a2bc50468fcca56b7e1d3ea5f61d2dd16a82d7d",
+    "result/signals.csv": "e1e275aa42f1e753e722c315d180c9206a4e73b7b7ed57b0a96ea2ef56471902",
+    "result/trades.csv": "899d6b4a270020f4b1cec6ea49af1db82c9656d9260842ede2855ae04fc784c2"
+  },
+  "close": {
+    "closes.csv": "5a33b9d1a0461ddca684bddf5aea26f6d1672fb501ead5111d714ac782c919a5",
+    "actions.json": "8a58a70fed6588f9574b483d6276f49d25ebd3771ddeca5d2263c8fc2d83db85",
+    "result/daily.csv": "5150e19f5519148be53298403944ef75709ead5b58a731e224563616f329283d",
+    "result/summary.csv": "a057fbd8aad157fa5461876c30c2842879f2e9275ad7d925d5d966b2e7a81153"
+  },
+  "base": {
+    "plan.md": "1fab4bb678b0c45687fb4bf0eeefe9ae125350f0ec0997dce5f0e70d27005b67"
+  }
+}
