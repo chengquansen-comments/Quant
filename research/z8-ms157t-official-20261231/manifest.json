@@ -1,0 +1,13 @@
+{
+ "README.md": "8f9db60c8e274a045fb4b84cb76c461f9d7decb21ef06cb4157c0bac5830c39f",
+ "data/local/soxs_template/research_champions/MS157T-v0.1.0.json": "86f6370b2a392b30f7bb44a50ac8a01667a02d1394a6b0954c5f6b0346d9ad6e",
+ "data/local/soxs_template/research_champions/active_ms157t.json": "86da53fe21ba55ddfeb293ce6317c69a58a42e8f28392d6b0a5ebb84feab401e",
+ "data/local/soxs_template/research_champions/ms157t-v0.1.0/parity.json": "8d357fb29a5fc5d9ba5414127151fda4c16d084c0a07c674d8c1a9708c205609",
+ "review.patch": "80ccf5e553bb4980d0df07adfde40aad429df2e5630531ec45a0cdf386ce5427",
+ "runbooks/ms157t-official-review.md": "17a4793edcd389823bbb70c167971f6be76f03a75c9844bcbbc3667dfdd9a81d",
+ "tools/soxs_template/test_z8_ms157t_official.py": "2d1f02009ea87306b6d5132a7884e0e38b1c8e436f79030489ddc6888d8edec3",
+ "tools/soxs_template/z8_ms157t_official.py": "cf891a096639dac2d5397c11fe06563bd813eb3f4ffc6748943f69e31b30af8b",
+ "tools/soxs_template/z8_ms157t_proof.py": "0c3038355c0f0bee84b2ae141cd339c0976639d469bb1d31fa6e5facd6cfad71",
+ "tools/soxs_template/z8_ms157t_review.py": "34eac226228d48cfa4e165ff3189d6af634120eff602bbf1954bcc0d05e69747",
+ "verify.py": "767331dd7fd86eb2934f32a8b70ce15eba0c0eeec924f32f3d8e19b667d8d1d2"
+}
