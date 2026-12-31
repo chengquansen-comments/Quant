@@ -1,0 +1,17 @@
+﻿scope,phase,blocks,total,unique,pbo,ties
+local,full,6,10,10,0.45,0
+local,full,8,10,10,0.5428571428571428,0
+local,pre,6,10,10,0.45,0
+local,pre,8,10,10,0.4142857142857143,0
+local,post,6,10,10,0.45,0
+local,post,8,10,10,0.24285714285714285,0
+local,late,6,10,10,0.5,0
+local,late,8,10,10,0.5285714285714286,0
+union,full,6,675,627,0.0,0
+union,full,8,675,627,0.04285714285714286,0
+union,pre,6,675,465,0.1,0
+union,pre,8,675,465,0.1,0
+union,post,6,675,597,0.6,0
+union,post,8,675,597,0.5,0
+union,late,6,675,601,0.2,0
+union,late,8,675,601,0.3142857142857143,0
