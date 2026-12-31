@@ -1,0 +1,1 @@
+{"error":"Traceback (most recent call last):\n  File \"H:\\Quant\\tools\\soxs_template\\z8_mtj_blocks.py\", line 48, in run\n    end(blocksdir,'重采样与年度撤回只反映已见数据的不确定性，事件有依赖时不作显著性承诺。',selected=lead())\nTypeError: 'numpy.ndarray' object is not callable\n","protocol_sha256":"1637d3cd687d1ef06191021e7d3b6027fdbe46b9ad13b665d0edf9e9169a592e"}

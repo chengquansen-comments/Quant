@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"support.csv":"70448227b4416d12583fbc26f649e84036f4e58326d798d7d320449bb1b260f6"},"audit_code":null,"protocol_sha256":"7b7feee722c5ec8e8db6a3225b266370921643e7a662d3ac25706f9920ecbd09","results":{"forward":0,"orders":false,"production":false,"review":"冻结十轮。全程禁止根据留后结果重选。"},"strategy_id":"Z8.MS144-153-plan","strategy_version":"0.1.0"}
