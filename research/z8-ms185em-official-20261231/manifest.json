@@ -1,0 +1,15 @@
+{
+ "README.md": "3d26fa78b40e04a0f65307e13bc412ba75271f0d1a0d90000e0475cabcc2150e",
+ "data/local/soxs_template/research_champions/MS185EM-v0.1.0.json": "3f469be15e39657cd4f83e5ba0383cd25bfd5bd0efa20b42e38876f7e5942dcc",
+ "data/local/soxs_template/research_champions/active_ms185em.json": "20c70cf822dd3fa24559456731c44bdb47971adfc1e743c0d3c3bcef50bdabed",
+ "data/local/soxs_template/research_champions/ms185em-v0.1.0/parity.json": "5bd055f652a02a4b6cd6856f95554ab882428b66668ceecb4a4be32ad1d7195b",
+ "review-rule.md": "6789e0367ab641b83c48374f9b762bdee55402e4c36d38145cc8b16557b0e1c4",
+ "runbooks/ms185em-official-review.md": "6fd4d13ea3bf4797d5c3f874f4cc08e7001a2dc0745664c5f0fc724f4526a320",
+ "smoke_test.py": "06d73b73c21291de50b0a9d229fc9bec2879972b5f44ad42a907c0f44e6481b9",
+ "strategy-rule.md": "8b77036eadf3ef34a0e514186f4ebc81ea7d9152d612db80bd5818a74f88302c",
+ "tools/soxs_template/z8_ms185em_kernel.py": "36484a362e14a3b7ce174f07438fc74c7493402f0f4c88baa3bbedde292c40eb",
+ "tools/soxs_template/z8_ms185em_official.py": "7c7bc4ca7ed45ef770f4cb506ba5cd20da28d8757bb840f49dd1f0580d08a316",
+ "tools/soxs_template/z8_ms185em_proof.py": "b5098c53414b92c6326e79862214cb0c91a807e3171d3543d8b85fd87ae46220",
+ "tools/soxs_template/z8_ms185em_review.py": "135dc73bbf13040691258bffe8fe499b64b25325b01c0cb0eb303280e4474ae7",
+ "verify.py": "d6fe64df149e3fdca983d17492149f6ea3475e3b47d9ff3647d2e2656c12d670"
+}
