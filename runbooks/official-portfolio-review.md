@@ -4,6 +4,8 @@
 
 ## 检阅顺序
 
+用户批准首次接管后，MS185EM 实仓检阅按[接管与续账手册](ms185em-handoff.md)办理。下文第三、四步的收据和目标对 MS185EM 专指 account_ledger 和接管分支的 verify、net。verification 保留原版结果。两个账本禁止混用。
+
 在 H:/Quant 的同一个 PowerShell 进程中运行以下命令，保留 Python 断言。
 
 ```powershell

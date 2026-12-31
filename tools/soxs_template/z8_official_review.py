@@ -55,6 +55,23 @@ def resolve(role_file=ROLE, registry=REG):
     return role
 
 
+def review_ledger(role, report):
+    # A user-authorized account handoff is distinct from the immutable registration.
+    if role["strategy"] != "Z8.MS185EM@0.1.0":
+        return None
+    from . import z8_ms185em_handoff as branch
+    if report["independent_records"] != 0:
+        raise ValueError("原版账本已有收据，须先核实独立账本的唯一性")
+    last, checksum = branch.receipts()
+    if resolve() != role:
+        raise ValueError("接管核验期间正式版本切换")
+    recorded = last["day"] if last else None
+    return dict(strategy=branch.ID, recorded=recorded, checksum=checksum if last else None,
+                complete=bool(recorded and recorded == report["asof"] == report["upstream"]
+                              == branch.clock.latest(branch.rv.account.now())),
+                orders_enabled=False)
+
+
 def verify():
     role = resolve()
     process = subprocess.run(
@@ -69,8 +86,10 @@ def verify():
     current = (report["complete"] is True and bool(report["asof"])
                and report["asof"] == report["recorded"] == report["upstream"]
                and report["independent_records"] > 0)
+    ledger = review_ledger(role, report)
     return dict(**role, **SAFETY, default_review=True, daily_review=True,
-                receipts_current=current, verification=report)
+                receipts_current=ledger["complete"] if ledger else current,
+                account_ledger=ledger, verification=report)
 
 
 if __name__ == "__main__":
