@@ -1,5 +1,11 @@
 # QuantSaaS Agent Guide
 
+## 唯一正式组合检阅
+
+自北京时间 2026-12-31 用户指定起，手动默认「仓位检阅」与每日北京时间 05:20 检阅共用 [唯一正式策略](runbooks/official-portfolio-review.json)。本次指定 MS185EM。此后用户明确更换正式策略时，核实新版本独立登记和检阅手册后一次替换该文件，手动及每日任务自动跟随。同一时间只允许一个版本，不自动晋升、并列、合并或回退。
+
+先读 [日常检阅规则](runbooks/official-portfolio-review.md)，在指定 Python 环境运行 `python -B -m tools.soxs_template.z8_official_review verify`，再按返回的本版手册及独立入口办理。旧版登记及其默认、并列、接管说明仅用于历史复核。其他版本仅可按要求独立对照，研究基准与独立影子观察保留，均不得给正式检阅供给目标或账户前态。禁止自动接管、改写旧账、交易与划拨。独立前态、共同收盘或本版实仓在途核对未齐，只列核实的事实和缺口。
+
 ## Scope
 
 Use only the three design documents in `docs/` as implementation truth:
