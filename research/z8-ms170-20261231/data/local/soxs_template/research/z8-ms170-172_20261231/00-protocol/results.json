@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"support.csv":"7109b97d1fd7fabf292da20e50c33c336cd02ac4c18c6437d8733ba9f9892133"},"audit_code":null,"protocol_sha256":"1a6795485191fab4aaf640349c0cc20af085ff269bf5ee8f3ccf4e87d123f0d4","results":{"forward":0,"orders":false,"production":false,"review":"冻结三轮与执行拆分，已见历史。","selected":"168C"},"strategy_id":"Z8.MS170-172-protocol","strategy_version":"0.1.0"}

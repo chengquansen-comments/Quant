@@ -1,0 +1,13 @@
+﻿cost,tag,n,pre,post,groups
+main,available,510,386,124,8
+main,occupied,790,596,194,8
+main,exit,211,160,51,14
+main,both,130,115,15,15
+main,freeAgree,315,247,68,11
+main,freeOther,195,139,56,8
+stress,available,515,390,125,8
+stress,occupied,785,592,193,8
+stress,exit,211,163,48,15
+stress,both,131,117,14,16
+stress,freeAgree,323,250,73,11
+stress,freeOther,192,140,52,9
