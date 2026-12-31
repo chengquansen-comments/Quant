@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"support.csv":"2e096deb66118f4245327375bdb58e6932836e762219f5959fcea2a22ea4506b"},"audit_code":null,"protocol_sha256":"1692956b157c801f65271d1550cd9d5cb438dd80950a800d4a7f0859543fe2cc","results":{"forward":0,"orders":false,"production":false,"review":"冻结三条上限阶梯及一轮简化。","selected":"challenge"},"strategy_id":"Z8.MS180-183-plan","strategy_version":"0.1.0"}
