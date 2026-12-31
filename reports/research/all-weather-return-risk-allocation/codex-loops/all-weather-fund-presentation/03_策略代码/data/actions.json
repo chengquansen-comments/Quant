@@ -1,0 +1,107 @@
+[
+  {
+    "symbol": "SPY",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "closes": [
+      "736.27",
+      "729.61"
+    ],
+    "events": {},
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1798502400&period2=1798675200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "6df16baf7a957f9c8bf8173e31a0a3af964018910f0688732151fd2544b4ab7b",
+    "captured": "2026-12-30T22:16:36.662572+00:00"
+  },
+  {
+    "symbol": "QQQ",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "closes": [
+      "674.72",
+      "669.63"
+    ],
+    "events": {},
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1798502400&period2=1798675200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "f9b8d9d771e477265fe809ca23221ed57d64fc84f3af42690db800d8c844e6b4",
+    "captured": "2026-12-30T22:16:36.512906+00:00"
+  },
+  {
+    "symbol": "TLT",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "closes": [
+      "79.45",
+      "79.17"
+    ],
+    "events": {},
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=1798502400&period2=1798675200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "88defb69f9c102863218a21a6b5fdbb253876ba5acda66851f98abb202fb1fe0",
+    "captured": "2026-12-30T22:16:36.391843+00:00"
+  },
+  {
+    "symbol": "IEF",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "closes": [
+      "90.51",
+      "90.54"
+    ],
+    "events": {},
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=1798502400&period2=1798675200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "e838cb2d3e8ff45cce9ac9fc5fd9bcb3dc7f694ee2f6442489a537e2f1ff1029",
+    "captured": "2026-12-30T22:16:36.607187+00:00"
+  },
+  {
+    "symbol": "GLD",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "closes": [
+      "324.24",
+      "322.23"
+    ],
+    "events": {},
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=1798502400&period2=1798675200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "58d4e470ea206e3e5dc32223ed2534042d69ad61a63912b7902219f0717a40e1",
+    "captured": "2026-12-30T22:16:37.016842+00:00"
+  },
+  {
+    "symbol": "DBC",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "closes": [
+      "27.80",
+      "27.51"
+    ],
+    "events": {},
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=1798502400&period2=1798675200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "9979e7f1026fa0f7c17546d52a3b61206e622c23f526b27ba94f8069c8a56db5",
+    "captured": "2026-12-30T22:16:37.150314+00:00"
+  },
+  {
+    "symbol": "BIL",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "closes": [
+      "91.35",
+      "91.37"
+    ],
+    "events": {},
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/BIL?period1=1798502400&period2=1798675200&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "dd4b446b48994eecd279ea1806cb700f11b1e29fd5ad34fd354a43f35ce968f8",
+    "captured": "2026-12-30T22:16:37.257624+00:00"
+  }
+]

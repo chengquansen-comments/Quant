@@ -1,0 +1,44 @@
+{
+  "SPY": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1795996800&period2=1798588800&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "96a6d2e83151e3decb9a951aeb3f1b109984b16d3e8c17a4ae57ea861e7ee698",
+    "history_check": "https://stockanalysis.com/etf/spy/history/",
+    "dividend_check": "https://stockanalysis.com/etf/spy/dividend/"
+  },
+  "TLT": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=1795996800&period2=1798588800&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "1ead3ddb62570e0e035223d6f91d3fd9f86ca4e95b8f21bf61b1d149232f28b5",
+    "history_check": "https://stockanalysis.com/etf/tlt/history/",
+    "dividend_check": "https://stockanalysis.com/etf/tlt/dividend/"
+  },
+  "IEF": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=1795996800&period2=1798588800&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "7694c6b1da14ab74bed41c8f6b57a0078323995a86942b454c1d28f0bb92b6a0",
+    "history_check": "https://stockanalysis.com/etf/ief/history/",
+    "dividend_check": "https://stockanalysis.com/etf/ief/dividend/"
+  },
+  "GLD": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=1795996800&period2=1798588800&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "6cffd3859f1309826b1002a2e05bdfc4d097a1b18ac467760a9d58753e221a9f",
+    "history_check": "https://stockanalysis.com/etf/gld/history/",
+    "dividend_check": "https://stockanalysis.com/etf/gld/dividend/"
+  },
+  "DBC": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/DBC?period1=1795996800&period2=1798588800&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "1cf0f12a0b125bc77d0e389b06e007ac669daf29c3c779331701b7a9e6a76125",
+    "history_check": "https://stockanalysis.com/etf/dbc/history/",
+    "dividend_check": "https://stockanalysis.com/etf/dbc/dividend/"
+  },
+  "QQQ": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1795996800&period2=1798588800&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "c87a77075e8ccd2162d54ca728dba654e9ac2f53bac45b9fec997369efa28d3a",
+    "history_check": "https://stockanalysis.com/etf/qqq/history/",
+    "dividend_check": "https://stockanalysis.com/etf/qqq/dividend/"
+  },
+  "BIL": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/BIL?period1=1795996800&period2=1798588800&interval=1d&events=div%2Csplits%2CcapitalGains&includeAdjustedClose=true",
+    "sha256": "32294e313236c3646d143535923a66a779df88d7671c5a41a65cdef24b77124d",
+    "history_check": "https://stockanalysis.com/etf/bil/history/",
+    "dividend_check": "https://stockanalysis.com/etf/bil/dividend/"
+  }
+}

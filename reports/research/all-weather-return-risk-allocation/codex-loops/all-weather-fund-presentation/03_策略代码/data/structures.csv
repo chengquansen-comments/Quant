@@ -1,0 +1,9 @@
+key,name,version,fund,route,structure,guard
+V-PAIR,等波动债券加股金,RS-VP@1.0.0,V50,pair,origin,no
+H-PAIR,保留股跌对冲后加股金,RS-HP@1.0.0,H50,pair,origin,no
+ADD-TAIL,按下行损失拆分追加股仓,RS-AT@1.0.0,raw,stock,tail,no
+PAIR,原短债配对股金,RS-P@1.0.0,raw,pair,origin,no
+JOINT,债券等波动压缩与追加股仓分离,RS-J@1.0.0,V50,pair,tail,no
+GUARD,原追加仓受尾损上限约束,RS-G@1.0.0,raw,stock,origin,yes
+JOINT-G,分仓并限制联合尾损,RS-JG@1.0.0,V50,pair,tail,yes
+HEDGE-G,同时保持历史对冲与尾损,RS-HG@1.0.0,H50,pair,tail,yes

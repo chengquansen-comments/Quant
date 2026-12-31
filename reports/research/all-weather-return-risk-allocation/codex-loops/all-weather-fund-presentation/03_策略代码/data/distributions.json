@@ -1,0 +1,65 @@
+[
+  {
+    "symbol": "TLT",
+    "ex": "2026-12-01",
+    "pay": "2026-12-04",
+    "rate": 0.32528,
+    "source": "https://stockanalysis.com/etf/tlt/dividend/"
+  },
+  {
+    "symbol": "IEF",
+    "ex": "2026-12-01",
+    "pay": "2026-12-04",
+    "rate": 0.30579,
+    "source": "https://stockanalysis.com/etf/ief/dividend/"
+  },
+  {
+    "symbol": "BIL",
+    "ex": "2026-12-01",
+    "pay": "2026-12-04",
+    "rate": 0.29709,
+    "source": "https://stockanalysis.com/etf/bil/dividend/"
+  },
+  {
+    "symbol": "TLT",
+    "ex": "2026-12-18",
+    "pay": "2026-12-23",
+    "rate": 0.32564,
+    "source": "https://stockanalysis.com/etf/tlt/dividend/"
+  },
+  {
+    "symbol": "IEF",
+    "ex": "2026-12-18",
+    "pay": "2026-12-23",
+    "rate": 0.33391,
+    "source": "https://stockanalysis.com/etf/ief/dividend/"
+  },
+  {
+    "symbol": "SPY",
+    "ex": "2026-12-18",
+    "pay": "2027-01-29",
+    "rate": 2.33653,
+    "source": "https://stockanalysis.com/etf/spy/dividend/"
+  },
+  {
+    "symbol": "QQQ",
+    "ex": "2026-12-21",
+    "pay": "2027-01-11",
+    "rate": 1.18121,
+    "source": "https://stockanalysis.com/etf/qqq/dividend/"
+  },
+  {
+    "symbol": "DBC",
+    "ex": "2026-12-21",
+    "pay": "2026-12-28",
+    "rate": 0.8643,
+    "source": "https://stockanalysis.com/etf/dbc/dividend/"
+  },
+  {
+    "symbol": "BIL",
+    "ex": "2026-12-22",
+    "pay": "2026-12-28",
+    "rate": 0.31876,
+    "source": "https://stockanalysis.com/etf/bil/dividend/"
+  }
+]
