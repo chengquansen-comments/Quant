@@ -1,0 +1,13 @@
+﻿scope,phase,n,records,unique,pbo,ties
+union,full,6,1525,1371,0.25,0
+union,full,8,1525,1371,0.2714285714285714,0
+union,actual,6,1525,1356,0.15,0
+union,actual,8,1525,1356,0.2857142857142857,0
+union,late,6,1525,1336,0.45,0
+union,late,8,1525,1336,0.6,0
+union,pre,6,1525,1206,0.4,0
+union,pre,8,1525,1206,0.3,0
+union,dual,6,1525,1191,0.45,0
+union,dual,8,1525,1191,0.5285714285714286,0
+union,post,6,1525,1330,0.85,0
+union,post,8,1525,1330,0.7,0
