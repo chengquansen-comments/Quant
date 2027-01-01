@@ -1,0 +1,63 @@
+{
+  "baseline": "Z8.MS275E@0.1.0",
+  "models": {
+    "275E": "Z8.MS275E@0.1.0",
+    "280B": "Z8.MS280B@0.1.0",
+    "280Bthin": "Z8.MS280Bthin@0.1.0",
+    "280Bwide": "Z8.MS280Bwide@0.1.0",
+    "281L": "Z8.MS281L@0.1.0",
+    "281Lhi": "Z8.MS281Lhi@0.1.0",
+    "281Llo": "Z8.MS281Llo@0.1.0",
+    "281Lmax": "Z8.MS281Lmax@0.1.0",
+    "282J": "Z8.MS282J@0.1.0",
+    "282Jhi": "Z8.MS282Jhi@0.1.0",
+    "282Jlo": "Z8.MS282Jlo@0.1.0",
+    "282Jmax": "Z8.MS282Jmax@0.1.0",
+    "282Jthin": "Z8.MS282Jthin@0.1.0",
+    "282Jwide": "Z8.MS282Jwide@0.1.0",
+    "283A": "Z8.MS283A@0.1.0",
+    "283AB": "Z8.MS283AB@0.1.0",
+    "283E": "Z8.MS283E@0.1.0",
+    "283EB": "Z8.MS283EB@0.1.0"
+  },
+  "selected": [
+    "275E",
+    "280B",
+    "281L",
+    "282J"
+  ],
+  "hype": {
+    "280B": 0,
+    "280Bthin": 0,
+    "280Bwide": 0,
+    "281L": 0,
+    "281Lhi": 0,
+    "281Llo": 0,
+    "281Lmax": 0,
+    "282J": 0,
+    "282Jhi": 0,
+    "282Jlo": 0,
+    "282Jmax": 0,
+    "282Jthin": 0,
+    "282Jwide": 0,
+    "283A": 2,
+    "283AB": 0,
+    "283E": 0,
+    "283EB": 0
+  },
+  "seals": {
+    "00-design": "9ca2f753e3b8fdd8a2c0a2898db745f9d1db40af6c2b09d640c1fe53b3d7fe70",
+    "01d-screen": "0454a147a79b7aa5fcbf9803b64324527ec94eb607ba0547bd342e02d56c306d",
+    "02-match": "fdc672e4948acfdd7484743439f3d2482220cf738ab7318480bb34394eb5e1d4",
+    "03-execution": "dbb9e07e4170f5d3a525855223f18a6db7d88adcbf458cd4d5f90c33475a79e4",
+    "02b-statistics": "a5ed47724cb19f9f83f1b7992bbf1f8214fafa76119d95bb01e03c2eda1d585f",
+    "04-review": "1660f3823875cd8507208858245e655efe6bef95ad85ec9f2b5c6c52982867ea",
+    "05-leg": "33c55ba19ecc8d1a8223245eeffc0ec3772f81708bde883ebd3580a7f20370b6"
+  },
+  "frozen_end": "2026-12-10",
+  "goal": "按正式双成本波动配平并提高共同收盘Calmar，HYPE段四格不落后",
+  "conclusion": "保留正式 MS275E，三个代表均违反 HYPE 底线。",
+  "orders": false,
+  "promoted": false,
+  "next": "若另立假设，优先验证基础放大在风险高峰的收缩，独立BTC需先证明对留现和原生轮换的净增量。"
+}

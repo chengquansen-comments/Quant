@@ -1,0 +1,17 @@
+﻿key,id,cost,mode,goal_le_rights,continuous,covered
+275E,Z8.MS275E@0.1.0,main,raw,True,True,True
+280B,Z8.MS280B@0.1.0,main,raw,True,True,True
+281L,Z8.MS281L@0.1.0,main,raw,True,True,True
+282J,Z8.MS282J@0.1.0,main,raw,True,True,True
+275E,Z8.MS275E@0.1.0,stress,raw,True,True,True
+280B,Z8.MS280B@0.1.0,stress,raw,True,True,True
+281L,Z8.MS281L@0.1.0,stress,raw,True,True,True
+282J,Z8.MS282J@0.1.0,stress,raw,True,True,True
+275E,Z8.MS275E@0.1.0,main,risk,True,True,True
+280B,Z8.MS280B@0.1.0,main,risk,True,True,True
+281L,Z8.MS281L@0.1.0,main,risk,True,True,True
+282J,Z8.MS282J@0.1.0,main,risk,True,True,True
+275E,Z8.MS275E@0.1.0,stress,risk,True,True,True
+280B,Z8.MS280B@0.1.0,stress,risk,True,True,True
+281L,Z8.MS281L@0.1.0,stress,risk,True,True,True
+282J,Z8.MS282J@0.1.0,stress,risk,True,True,True

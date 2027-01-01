@@ -1,0 +1,13 @@
+﻿cost,key,mode,count,rate,near
+main,280B,raw,2,0.0,280Bthin 280Bwide
+main,280B,risk,2,0.0,280Bthin 280Bwide
+stress,280B,raw,2,1.0,280Bthin 280Bwide
+stress,280B,risk,2,0.5,280Bthin 280Bwide
+main,281L,raw,2,0.0,281Llo 281Lhi
+main,281L,risk,2,1.0,281Llo 281Lhi
+stress,281L,raw,2,0.0,281Llo 281Lhi
+stress,281L,risk,2,1.0,281Llo 281Lhi
+main,282J,raw,4,0.0,282Jlo 282Jhi 282Jthin 282Jwide
+main,282J,risk,4,0.0,282Jlo 282Jhi 282Jthin 282Jwide
+stress,282J,raw,4,0.0,282Jlo 282Jhi 282Jthin 282Jwide
+stress,282J,risk,4,0.5,282Jlo 282Jhi 282Jthin 282Jwide
