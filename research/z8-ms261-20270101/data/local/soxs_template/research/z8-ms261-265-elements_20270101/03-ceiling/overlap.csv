@@ -1,0 +1,9 @@
+﻿ref,mode,cost,earth,metal,both,nominal
+185EM,raw,main,217,59,14,0.19929827011509194
+185EM,raw,stress,232,47,12,0.15
+185EM,risk,main,217,59,14,0.19929827011509194
+185EM,risk,stress,232,47,12,0.15
+254C,raw,main,236,69,12,0.1625
+254C,raw,stress,251,65,12,0.175
+254C,risk,main,233,69,12,0.1625
+254C,risk,stress,245,65,12,0.17500000000000002

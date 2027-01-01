@@ -1,0 +1,5 @@
+﻿ref,cost,navError,orderError,quoteAttempts,minutes
+185EM,main,0.0,0.0,1139.0,2723100
+185EM,stress,0.0,0.0,1133.0,2723100
+254C,main,0.0,0.0,1120.0,2723100
+254C,stress,0.0,0.0,1120.0,2723100
