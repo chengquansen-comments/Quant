@@ -1,0 +1,17 @@
+﻿cost,condition,side,n,train,pre,post,clusters10,clusters21
+main,positive,0,469,309,359,110,24,9
+main,positive,1,392,260,308,84,23,10
+main,above,0,639,415,481,158,21,7
+main,above,1,222,154,186,36,20,17
+main,below,0,708,476,558,150,17,5
+main,below,1,153,93,109,44,24,14
+main,belowAny,0,692,464,546,146,18,5
+main,belowAny,1,169,105,121,48,24,13
+stress,positive,0,469,309,359,110,24,9
+stress,positive,1,393,260,309,84,22,10
+stress,above,0,641,417,484,157,21,7
+stress,above,1,221,152,184,37,20,17
+stress,below,0,707,474,556,151,17,5
+stress,below,1,155,95,112,43,24,14
+stress,belowAny,0,691,462,544,147,18,5
+stress,belowAny,1,171,107,124,47,24,13

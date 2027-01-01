@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"signed.csv":"07ac43af6bc6ab449170b292828b74b3bdad251613e288def4a20557c97f7a84"},"audit_code":null,"protocol_sha256":"cff4451423a90731902532f24db83ecc669fe69723438dfa98eddf236ba08348","results":{"orders":false,"promoted":false,"records":264},"strategy_id":"Z8.MS260-16-sign","strategy_version":"0.1.0"}
