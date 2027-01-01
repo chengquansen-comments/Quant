@@ -1,0 +1,1 @@
+{"error":"Traceback (most recent call last):\n  File \"H:\\Quant\\tools\\soxs_template\\z8_mui_sales.py\", line 52, in run\n    end(salesC,diagnostic=True)\nTypeError: 'int' object is not callable\n","protocol":"5a99c4fa5b83977af2ca1e84a8fa2466d09d0a02daa85f880b2a04e4326e8e60"}
