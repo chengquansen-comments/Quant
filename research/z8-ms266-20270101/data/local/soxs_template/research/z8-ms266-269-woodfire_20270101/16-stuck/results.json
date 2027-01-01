@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"events.csv":"91306687f01c3d81fa6246b965460839eddff441be6286ee8d002c6456b8707c"},"audit_code":null,"protocol_sha256":"e96180ae5de3f2c83233a8a7aa8d1c6fc5df1f5e6307616df2a9642b91aaef62","results":{"dates":["2022-04-08","2024-09-30","2024-09-27"],"orders":false,"postHoc":true,"promoted":false},"strategy_id":"Z8.MS269-16-stuck","strategy_version":"0.1.0"}

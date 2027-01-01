@@ -1,0 +1,17 @@
+﻿mode,cost,filter,step,yesExpand,yes,noExpand,no,p
+raw,main,signal,2,7,13,2,10,0.19679633867276888
+raw,main,signal,3,5,9,2,8,0.334841628959276
+raw,main,second,2,3,4,6,19,0.2600790513833992
+raw,main,second,3,3,5,4,12,0.5927601809954751
+raw,stress,signal,2,7,13,2,10,0.19679633867276888
+raw,stress,signal,3,5,9,2,8,0.334841628959276
+raw,stress,second,2,3,4,6,19,0.2600790513833992
+raw,stress,second,3,3,5,4,12,0.5927601809954751
+risk,main,signal,2,7,13,2,10,0.19679633867276888
+risk,main,signal,3,5,9,2,8,0.334841628959276
+risk,main,second,2,3,4,6,19,0.2600790513833992
+risk,main,second,3,3,5,4,12,0.5927601809954751
+risk,stress,signal,2,7,13,2,10,0.19679633867276888
+risk,stress,signal,3,5,9,2,8,0.334841628959276
+risk,stress,second,2,3,4,6,19,0.2600790513833992
+risk,stress,second,3,3,5,4,12,0.5927601809954751
