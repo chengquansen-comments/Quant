@@ -1,0 +1,17 @@
+{
+  "README.md": "c0b43bad914d5ab6cb3fe4a852e6dfdd9399bded2d1f64538b6e5b9728c0406c",
+  "data/local/soxs_template/research_champions/MS275E-v0.1.0.json": "415035a8f0b359939dc2e959a9c3dae3b1a8d3ae41812fa285389347cb6d3d65",
+  "data/local/soxs_template/research_champions/active_ms275e.json": "0d0a1883a6b5f1d0f1afc7a8ef2b34b3726ac2e1aae74a24b88d4a397a35a030",
+  "data/local/soxs_template/research_champions/ms275e-v0.1.0/parity.json": "6223cbf7041583ba1bf4925261945eb49a4402976ac26ecfb422adaa8b889081",
+  "policy.md": "529d292f5aed462b12e4a0e66a389e97d60953039344a70443f1ffbd673dfb0d",
+  "runbooks/ms275e-official-review.md": "f98fd2658cd127e2cdf338645ef0bdd6002d2cecbf56ba30b01b761cfaa96f0e",
+  "runbooks/official-portfolio-review.json": "4c1d6a3504c12b010a635d6a4e30ecbb3780ee5529a2ff0dbda1a536dc04177d",
+  "runbooks/official-portfolio-review.md": "1a8b69d2aae3bac29eb08c42cb2f32e15464ee98e31e92c60699a1c7d5e4ee39",
+  "tools/soxs_template/test_z8_ms275e_official.py": "23abe0a9a1447e514a37fb4f15bd88f1831689527128eee5970faf79460ae4f8",
+  "tools/soxs_template/test_z8_official_review.py": "d1a8e1500b1ffeac8da836d3e6e985e5cfb59312dac24267796ab9195ef9caa0",
+  "tools/soxs_template/z8_ms275e_official.py": "d3402f1bc76894520d4ca4de68cc8947ae6b6c2aa144edbd02c3c94bf503fdbc",
+  "tools/soxs_template/z8_ms275e_proof.py": "744df2651dd34eebc8414f6818d7dbac53fdaa44f6c7589f2a7329baaad83458",
+  "tools/soxs_template/z8_ms275e_review.py": "b12698c597b56b14c02f4dd0b1677a12cb1e0c695d80c2d052d6d24250fe284c",
+  "tools/soxs_template/z8_official_review.py": "f9b4258beae8427d82ad77b3a162bbeb482f536fababb64d7b05d19d0d52ba55",
+  "verify.py": "f77f9dd7fa4d5dba789d60795a29467b1f42763ca826cda358b40080db4b72b3"
+}

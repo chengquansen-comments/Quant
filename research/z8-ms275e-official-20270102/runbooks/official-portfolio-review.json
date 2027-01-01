@@ -1,0 +1,7 @@
+{
+  "strategy": "Z8.MS275E@0.1.0",
+  "pointer": "active_ms275e.json",
+  "registration": "415035a8f0b359939dc2e959a9c3dae3b1a8d3ae41812fa285389347cb6d3d65",
+  "runbook": "ms275e-official-review.md",
+  "entry_point": "tools.soxs_template.z8_ms275e_official"
+}
