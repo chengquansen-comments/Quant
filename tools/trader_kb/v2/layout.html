@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交易知识库 V2.0</title><style>
+body{margin:auto;max-width:950px;background:#f1f4f4;color:#142f42;font:16px/1.75 system-ui;padding:4vw}header{background:#10364a;color:white;padding:30px;border-radius:14px}h1,h2{line-height:1.35;margin:.5em 0}small,a,b{color:#087368;font-weight:600}section{background:white;padding:26px;margin:20px 0;border-radius:12px}nav{background:#f1f4f4;position:sticky;top:0;padding:12px 0}input,select{font:inherit;max-width:90%;padding:7px;border-radius:7px;border:1px solid #adc2ca}summary{cursor:pointer;font-weight:bold}article{border-top:1px solid #ddd;padding:12px 0}article div{font-size:14px;color:#537185}details{background:#eff9f7;padding:14px;border-radius:8px}
+</style><header>TRADING KB　 /　02<h1>八个交易决策</h1>@SUMMARY<br>命中数只代表检索覆盖。下列规则是日线研究假设，尚未回测。</header>
+<nav><input id="query" placeholder="搜索问题、观点或标题"><select id="channel"><option value="">全部频道</option>@CHANNELS</select>　<span id="count"></span></nav>
+<main>@BODY</main>
+<footer>频道筛选保留完整比较，只显示所选频道的证据。访谈仅代表当段发言人。点击链接回到原视频片段。</footer>
+<script>
+const box=document.querySelector('#query'),sel=document.querySelector('#channel')
+function filter(){
+let n=0
+for(const s of document.querySelectorAll('section')){
+let m=0
+for(const a of s.querySelectorAll('article')){
+a.hidden=!!sel.value&&sel.value!==a.dataset.c
+if(!a.hidden)m++
+}
+s.hidden=!m||!Array.from(s.querySelectorAll('small,h2,p,article:not([hidden])')).some(x=>x.textContent.toLowerCase().includes(box.value.trim().toLowerCase()))
+s.querySelector('summary').textContent='核对字幕依据 · '+m+' 条'
+s.querySelector('details').open=!!(sel.value||box.value)
+if(!s.hidden)n++
+}
+document.querySelector('#count').textContent=n+' / 8 组'
+}
+box.oninput=sel.onchange=filter;filter()
+</script></html>

@@ -1,0 +1,474 @@
+[
+  [
+    "价格越过长均线就足够吗？",
+    "两处美股材料都先判断方向，再考虑买点。",
+    "Rayner 的筛选只要求股价在长均线上方。TraderLion 访谈还要看高低点抬升与均线排列。更严的条件可能错过急跌后的第一段反弹。",
+    "用收盘价 C 与慢 EMA 判方向，B 另要求快 EMA 高于慢 EMA。多头许可只约束候选与续持，失去许可则退出。",
+    "若 B 仅减少平均敞口，等风险后震荡期假启动未减少且上涨捕获更差，放弃额外确认。",
+    [
+      [
+        "美股系统示例用 200 日均线筛选。",
+        "CxFv_EUY0ZA",
+        96,
+        "TradingwithRayner",
+        "This Bollinger Band Trading System Has Generated 1689% Over The Last 22 Years",
+        "20220314",
+        "automatic",
+        "81ce13304290e4cc92698b4e66c13c20d3d9d2d60e3d4a0cc354e58cee919b45"
+      ],
+      [
+        "访谈同时看高低点、价格收紧和均线排列。",
+        "6J7E0Un0Dcs",
+        413,
+        "TraderLion",
+        "Market Health, Tops Down & Bottoms Up With Jack Tacher | Traderlion Conference",
+        "20230212",
+        "automatic",
+        "423e04f2bb48c6daa89ffa1334f09424ea92b40c54c7a5d0f354aad6fc09173b"
+      ],
+      [
+        "区间内靠近上下沿反向操作是另一种思路。",
+        "AJNzpaHzaJM",
+        527,
+        "TradingwithRayner",
+        "What Is Market Structure? (Video 10 of 13)",
+        "20210728",
+        "automatic",
+        "afe32ec7576a1fe5cf795936a4f3d3e50ba7a666c5e56c3a1d3312e2c2db48f9"
+      ],
+      [
+        "下降趋势下把压力区作为观察位置。",
+        "_I1omSmy44Q",
+        4617,
+        "TradingwithRayner",
+        "The Ultimate Candlestick Patterns Trading Course (For Beginners)",
+        "20230214",
+        "automatic",
+        "6010d3426e00dc6ae8be9af0cad31e7b6abb009ac490392c2686576e3312b725"
+      ]
+    ]
+  ],
+  [
+    "强者优先，强度和谁比？",
+    "两个选股例子都在合格集合内优先考虑强势标的。",
+    "Rayner 按自身涨幅排序，TraderLion 关注相对大盘。对同一时段减去同一基准并不会改变排名，真正可测的区别在能否淘汰落后者。SMB 的事件催化属于另一条研究线。",
+    "对获准且自身区间对数收益为正的标的取最大值，并列均分。B 额外要求跑赢同期基准。空集留现，BTC 若作基准不参与成分排序。",
+    "检查基准大涨但所有候选跑输时的空仓收益。若空仓净损失，新增过滤条件没有独立价值。",
+    [
+      [
+        "示例按过去 150 天的涨幅选强股。",
+        "ybigcO913kc",
+        435,
+        "TradingwithRayner",
+        "Bollinger Band Pullback System (+2834% Over The Last 25 Years)",
+        "20250611",
+        "automatic",
+        "673501a62836261c9522d8c568138f19a4e11aad5e4d6e5a0b8a1097e63c1260"
+      ],
+      [
+        "相对强度指向跑赢市场并可能延续的标的。",
+        "ZJvmlQT8Ta8",
+        323,
+        "TraderLion",
+        "CANSLIM Investing Strategy: How to Spot Next BIG STOCKS using this Strategy (L in CANSLIM)",
+        "20210418",
+        "manual",
+        "c82bdbc4fca3d32c52744156157441d89ab32a35bd4054ebdcac9edbd08cd42a"
+      ],
+      [
+        "盘前研究把可解释的事件催化列为筛选项。",
+        "sh5h0GJzjNk",
+        724,
+        "smbcapital",
+        "I Automated My Pre-Market Research With AI (Here's How)",
+        "20260414",
+        "automatic",
+        "c9b7d808b0751a7868a46d2f2cdf660b93109b7e0540afdd16b40eb23fca2731"
+      ],
+      [
+        "讨论剔除稳定币后 BTC 占比与市场关注度的关系，不能直接当作个币排名。",
+        "nuhiHnPSvls",
+        1682,
+        "benjaminjcowen",
+        "Why Has Alt Season Not Happened Yet?",
+        "20250207",
+        "automatic",
+        "dba8d7c0bd2873235dc45d8d69bc229bcc3bc94c65b55826c6c78e3e6e12af54"
+      ],
+      [
+        "SMB 还会用相对成交量确认入选名单。",
+        "q5ZaDtn9BRY",
+        662,
+        "smbcapital",
+        "How Elite Traders Are Crushing Markets (so you can too)",
+        "20210301",
+        "automatic",
+        "c5f3a9af5d33b005a97aef8ffeb1dbc01169f39c7d64279413d99c8c90d4389f"
+      ]
+    ]
+  ],
+  [
+    "等待突破还是提前试仓？",
+    "交易者都关注整理区的位置，分歧集中在什么时候承担假突破风险。",
+    "Rayner 等蓄势后顺势突破。TraderLion 的一位嘉宾在底部区间下半部提前积累。Humbled Trader 讨论小盘股放量突破时的追买机制。",
+    "前 n 日收盘箱体下上沿为 L、H。A 等收盘突破 H。B 在下半区止跌回升时先开一档，之后仍须突破才能增加。两者都要求趋势许可。",
+    "逐次合并同一箱体的重复触发。若 B 提前持有的失败损失和资金占用超过更低入场成本，保留 A。",
+    [
+      [
+        "形态突破前先观察蓄势。",
+        "2zQhFDe3_J0",
+        2,
+        "TradingwithRayner",
+        "How to Trade Chart Patterns Like A PRO",
+        "20220917",
+        "automatic",
+        "f2ae5c38b511f7c5e627ae7ba297efa9914bf9bced6b77aae4e6c2121999b803"
+      ],
+      [
+        "进一步要求突破方向与趋势相同。",
+        "2zQhFDe3_J0",
+        32,
+        "TradingwithRayner",
+        "How to Trade Chart Patterns Like A PRO",
+        "20220917",
+        "automatic",
+        "4e83ccbc0647a81ead1571ba6df8006049850d586f3a5864ac31d328f12c5436"
+      ],
+      [
+        "会议嘉宾谈到在底部形态下半部提前建仓。",
+        "XMumLeABtxc",
+        22691,
+        "TraderLion",
+        "TraderLion 2025 Trading Conference | Day 4: Learn From The Top Traders In The World",
+        "20250720",
+        "automatic",
+        "bff446ad391fe53c0318892b17243274562ecaa313c0491e09df9cd35dd894f9"
+      ],
+      [
+        "小盘股放量穿越压力位时动量交易者可能加入。",
+        "heETqGrDRuQ",
+        162,
+        "HumbledTraderOfficial",
+        "Intro to Penny Stock Trading Psychology - Day trading for beginners",
+        "20190522",
+        "manual",
+        "1f7ecceba87140ea093d1f3f1c13b3f7fbede9cdbe78507fd6c1c00c02e4375d"
+      ],
+      [
+        "日内案例从整理回升到突破高点分次参与。",
+        "pH9_hFsxzrQ",
+        1549,
+        "smbcapital",
+        "How to Time Exact Entries & Exits (Bar-By-Bar Analysis)",
+        "20241102",
+        "automatic",
+        "32291b739219c09839970e2f603b9780f139144d7797e9b17edf483d143d5e3e"
+      ]
+    ]
+  ],
+  [
+    "仓位跟止损距离还是跟近期表现？",
+    "多处材料把仓位视作可调节的风险预算。",
+    "Rayner 从单笔可承受损失反推数量。TraderLion 按近期成败渐进调整。视野环球财经在单个反弹案例中预留低位加仓额度，和顺势增仓的假设不同。Humbled Trader 对日内亏损单明确反对摊平。比较前要区分预先分批和逻辑失效后的补亏。",
+    "A 以权益损失预算 r 除以止损距离比例 d，受授权上限 u 约束。B 用上期已实现净损益方向逐档改变预算倍率。每笔结算只计一次，亏损收缩，盈利确认后才恢复。",
+    "若 B 在亏损簇之后持续错过反弹，且等风险尾损未改善，放弃按近期表现调节。",
+    [
+      [
+        "展示可承受损失除以每股止损距离的计算。",
+        "hsYw6Z1nqgw",
+        971,
+        "TradingwithRayner",
+        "The Math Behind Profitable Trading",
+        "20260623",
+        "automatic",
+        "f182e846997feb3612ad38922cfe4ed702fe0abede841b61f78e56a5e3bbcbad"
+      ],
+      [
+        "渐进敞口随交易结果扩大或缩小。",
+        "l-Wej7d8akk",
+        444,
+        "TraderLion",
+        "Progressive Exposure: The Key to Consistent Trading | Christian Flanders",
+        "20250927",
+        "automatic",
+        "f8f4b1e500f01c2531d44afb58542efe783e8e5712e7b194aad686fde20ecbcd"
+      ],
+      [
+        "短期反弹计划预留后续分批额度，并限定预期退出区域。",
+        "5NK5UWaGMSA",
+        1059,
+        "rhinofinance",
+        "美股 指数四分之一破位！苹果明天能拯救宇宙吗？预计加仓1只！",
+        "20220907",
+        "manual",
+        "7f532bac844f6270e41c2454ae98422f8c4c14e3466d00c28a1e8c9ef160f388"
+      ],
+      [
+        "困难期先放慢交易并缩小仓位。",
+        "Fhvu5g4uqtc",
+        192,
+        "HumbledTraderOfficial",
+        "If you’re thinking of Quitting Trading - Watch This!",
+        "20230706",
+        "automatic",
+        "038c77e4781f360cf99f151da6ab0353a72a75a296d95582e730a794dfc41ca6"
+      ],
+      [
+        "日内问答明确反对给亏损单摊低成本。",
+        "6JQSayz4gPQ",
+        504,
+        "HumbledTraderOfficial",
+        "Day Trading NIO stock All Time Highs- $NIO $LMFA $BNGO $MRNA $MARA",
+        "20210111",
+        "automatic",
+        "3c25eebef50f05cc599bf5feb0ea79f0e0bf8a3621ef346e2fb6f924470d51dd"
+      ],
+      [
+        "SMB 依据交易机会等级分配当日最大容许损失。",
+        "KN7FuTLdThE",
+        190,
+        "smbcapital",
+        "Avoid These Trading Mistakes at All Costs (Prop Trader’s Biggest Early Missteps)",
+        "20250807",
+        "automatic",
+        "3245f34ecf8c5ac71d8d8b0cae81a06952a963ea4a1fb05ad65b407594bbbd87"
+      ]
+    ]
+  ],
+  [
+    "什么条件说明交易逻辑已失效？",
+    "Humbled Trader 和 SMB 的案例都把退出绑定到入场所依赖的价位。",
+    "SMB 日内案例允许观察价格是否重新站稳区间，Rayner 在结构外留波动缓冲。把日内观察改为收盘判断会暴露隔夜跳空风险。",
+    "只研究多头。入场时冻结支撑 S 和历史日对数波动 σ。A 收盘跌至 S 退出，B 用 S·exp(−kσ) 作更宽的失效线，并同步缩小初始仓位。已有账户硬上限始终优先。",
+    "比较相同初始风险下被洗出次数、跳空尾损和最差退出。缓冲降低止损次数却扩大尾损时不采用。",
+    [
+      [
+        "止损位置随交易形态变化。",
+        "duXp9IJD4l8",
+        657,
+        "HumbledTraderOfficial",
+        "How to Trade Momentum Stocks - AMC BBIG MMAT ATER trading recap",
+        "20210830",
+        "automatic",
+        "8bfc46a33092c9b4ff2bf84ecee68e401d9b264cb716f0da3890dbdb08f1d2d9"
+      ],
+      [
+        "多头案例依赖抬高的低点和 VWAP 区域。",
+        "duXp9IJD4l8",
+        689,
+        "HumbledTraderOfficial",
+        "How to Trade Momentum Stocks - AMC BBIG MMAT ATER trading recap",
+        "20210830",
+        "automatic",
+        "539ff388862202a01ffc469cc14b8092cbcbee5467c588eb2060327cd203b219"
+      ],
+      [
+        "空头案例回到开盘区间并站稳后考虑减仓或退出。",
+        "O8RL_Ab_b-I",
+        471,
+        "smbcapital",
+        "How to Time Exact Entries & Exits (Bar-By-Bar Analysis)",
+        "20230624",
+        "automatic",
+        "a27631052ae7dda235ad26b2c0497216639240b31d05718da5c846bc0f5b0b9a"
+      ],
+      [
+        "结构外保留 ATR 距离，较宽止损对应较小仓位。",
+        "749DyLprirs",
+        661,
+        "TradingwithRayner",
+        "How To Set A Correct Stop Loss And Avoid Stop Hunting (Video 9 Of 12)",
+        "20220511",
+        "automatic",
+        "29c83b3307daaa2c13546966a6b1b84f6f4a7d8579cb6c4ab075deaff86dae87"
+      ],
+      [
+        "空头案例比较追破位和反弹至压力区的止损空间。",
+        "x0oW8vR4k3U",
+        662,
+        "rhinofinance",
+        "美股 未来2个交易日，或许不太差！七个理由！",
+        "20220909",
+        "manual",
+        "00bffa62fe8f8039f5d29e79cb1f544c55e789bd13cf728fc3b462f07503988b"
+      ]
+    ]
+  ],
+  [
+    "浮盈出现后保留多少趋势敞口？",
+    "多个案例允许盈利仓的一部分继续跟随趋势。",
+    "Rayner 的趋势案例没有固定盈利目标，SMB 案例在预期波幅附近出现反转信号后兑现部分利润。视野环球财经的短反弹案例有明确目标区。",
+    "A 收盘跌破快 EMA 全退。B 先在按初始风险 R 计算的目标达成且收盘转弱时兑现一档，剩余沿用 A。每次持有资格仅触发一次部分退出。",
+    "分别看长趋势和冲高回落。若少数长趋势的利润损失覆盖多数小额兑现收益，拒绝 B。",
+    [
+      [
+        "趋势仓沿动态支撑跟踪，不固定目标。",
+        "BOQl0HSdE4c",
+        593,
+        "TradingwithRayner",
+        "Okay fine, I'm revealing everything...",
+        "20160118",
+        "automatic",
+        "f963beebdb98f879a621896894c03513d6a2165056444adfc7405e4bf59a942d"
+      ],
+      [
+        "示范让剩余半仓沿均线跟踪。",
+        "bbWIer0iio0",
+        712,
+        "TradingwithRayner",
+        "Stocks & Forex Price Action Analysis (Sep 2022)",
+        "20220914",
+        "automatic",
+        "ba63f1e8467179d9b7c568f3cfdc14f85594eb61a94b7bda5632f6775484dba7"
+      ],
+      [
+        "预期波幅提供位置参考，出现反转信号才部分兑现。",
+        "jMVFbjt3w9s",
+        381,
+        "smbcapital",
+        "How to Forecast Targets With Surprising Accuracy",
+        "20261210",
+        "automatic",
+        "d14914e044d93cda20c26948373178fbe52f2e13f40fa3db89c0e11c144ef469"
+      ],
+      [
+        "反弹交易只计划做到指定区域。",
+        "5NK5UWaGMSA",
+        1059,
+        "rhinofinance",
+        "美股 指数四分之一破位！苹果明天能拯救宇宙吗？预计加仓1只！",
+        "20220907",
+        "manual",
+        "7f532bac844f6270e41c2454ae98422f8c4c14e3466d00c28a1e8c9ef160f388"
+      ],
+      [
+        "保留核心仓，延伸阶段减持，走弱时择机补回。",
+        "a2qkKgu_Sac",
+        31,
+        "TraderLion",
+        "🔥 Swing Trading Around a Core Position with Charles Harris",
+        "20261104",
+        "automatic",
+        "fd1f348d0dc8e2125bdbd046e30db59abb610d37f5efa0d631e7f860a3285230"
+      ]
+    ]
+  ],
+  [
+    "止损后什么时候重新获得资格？",
+    "退出不会永久否定机会。重新入场应重新观察条件。",
+    "Rayner 访谈以重新穿越形态边界确认，Humbled Trader 在 VWAP 附近稳定后小仓重试。SMB 提醒先区分策略失效与执行偏差。",
+    "退出后冻结原边界 B0。A 需要从下方重新上穿并连续确认 h 日，B 还要求快慢均线转强。首次恢复失败后必须重新下穿再上穿，确认期加长一倍。首次只恢复一档。",
+    "按失败后的第二次尝试独立统计。若重复止损与空仓成本高于避免的损失，拒绝附加等待。",
+    [
+      [
+        "会议嘉宾强调判断错误可以先离场，待条件改善再参与。",
+        "TeXGguiN578",
+        3590,
+        "TraderLion",
+        "TraderLion Conference 2026 Day 3: Learn From Market Wizards and Champion Traders",
+        "20260719",
+        "automatic",
+        "f463c0916e764beca5d89c0e813471f894ccd6bd052be3b8ba43949d01f8cb46"
+      ],
+      [
+        "访谈用重越形态边界作为重入依据。",
+        "I7N9veD1TKQ",
+        4032,
+        "TradingwithRayner",
+        "How To Profit With Chart Patterns (With Aksel Kibar)",
+        "20240510",
+        "automatic",
+        "e72285b966abb8598ebad244ad706053109676012765927e4b067691a7495237"
+      ],
+      [
+        "日内案例先确认，再小仓重入并观察能否加仓。",
+        "YHjKZL05boQ",
+        438,
+        "HumbledTraderOfficial",
+        "Live Trading - This $AI STOCK was TOUGH To Trade!",
+        "20230612",
+        "automatic",
+        "81de0ef49e2052ee64abfc01d1449577d25e152624cf980b0108df0fd7246be4"
+      ],
+      [
+        "回撤诊断先区分策略问题与个人执行问题。",
+        "TtIqqvm0g_M",
+        471,
+        "smbcapital",
+        "Psychological Mistakes Traders Make AND How To Fix Them",
+        "20260715",
+        "automatic",
+        "084ffd0236f17b9791ffba8481079751581cb5ddfd71bbf0259f2edcb541ca96"
+      ],
+      [
+        "访谈嘉宾谈大回撤后缩小仓位对心理压力的影响。",
+        "DE4z8dEBf5Y",
+        2637,
+        "HumbledTraderOfficial",
+        "Verified Trader Explains Profitable Trading Strategy for Small Accounts",
+        "20240125",
+        "automatic",
+        "867f7d51945a3a5f2c479243344f78dd02dc8a7268c9b2f2b9b1cdd07b4ff968"
+      ]
+    ]
+  ],
+  [
+    "高风险区减仓要等市场走弱吗？",
+    "两个频道都把市场环境纳入风险决策，但对风险的定义不同。",
+    "Cowen 讨论估值周期及分段退出。TraderLion 观察指数放量下跌是否聚集。高估与走弱可能相隔很久，两者不能直接互换。",
+    "A 以基准对数价格偏离慢 EMA 的历史分位代理过热，B 统计近 n 日放量下跌次数。各自触发只降低一档，解除后连续确认再恢复。分位并非 Cowen 私有模型。",
+    "分列慢牛、急跌和反弹，撤去最大危机事件再比较。若收益只来自一次危机或长期提前离场，保留观察。",
+    [
+      [
+        "加密周期中低估逐步进入，高估逐步退出。",
+        "83Osqu_Hrrk",
+        252,
+        "benjaminjcowen",
+        "Bitcoin: The Beauty of Mathematics (Part 29)",
+        "20221101",
+        "automatic",
+        "a81ff1d6cb609e224b83dd21583b013daf3785088d6e2f9478062cdfe8d922c3"
+      ],
+      [
+        "指出历史上高风险和低风险状态的持续时间不同。",
+        "tq9ECWcrG2M",
+        657,
+        "benjaminjcowen",
+        "Bitcoin: The Beauty of Mathematics (Part 35)",
+        "20230502",
+        "automatic",
+        "e3b7da6305ac390b5083787886e0e15a865839664f03d3e4004b904bdc4c44f4"
+      ],
+      [
+        "指数跌幅和成交量共同定义派发日，重点观察聚集。",
+        "mQkLKDZp8a8",
+        318,
+        "TraderLion",
+        "How To Identify Market Weakness  | What is a Distribution Day",
+        "20211005",
+        "manual",
+        "196f2c53f2db8d26d3c74f8304dc72dc664f7ff0bebbd9def12c867cd52c858d"
+      ],
+      [
+        "讨论恐慌盘、成交量及破位收复能否支持反弹判断。",
+        "UaD4S2EMYPA",
+        500,
+        "rhinofinance",
+        "美股 今天抄底了吗？我…………！明天或许更刺激！",
+        "20220902",
+        "manual",
+        "9f185f1c0f3da0e0285c9857d1abd8e2bfe5f94a87d7119e29a11184da4f1d48"
+      ],
+      [
+        "特定时期偏向时间出清，但链上指标全面重置会改变判断。",
+        "psz9FwqWGns",
+        1067,
+        "benjaminjcowen",
+        "Bitcoin: Time-Based Capitulation",
+        "20260614",
+        "automatic",
+        "cb1299c3898a038ecffd0b1b4faaf0686056fc6f3fe764dc85a35ed1b18d742b"
+      ]
+    ]
+  ]
+]
