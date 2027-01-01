@@ -1,0 +1,17 @@
+﻿cost,phase,count,days,btc,episodes
+main,post,0,124,6,2
+main,post,1,0,0,0
+main,post,2,2,0,1
+main,post,3,192,11,2
+main,dual,0,315,15,9
+main,dual,1,68,0,15
+main,dual,2,599,8,4
+main,dual,3,0,0,0
+stress,post,0,124,6,2
+stress,post,1,0,0,0
+stress,post,2,2,0,1
+stress,post,3,192,11,2
+stress,dual,0,314,15,9
+stress,dual,1,68,0,15
+stress,dual,2,600,8,4
+stress,dual,3,0,0,0
