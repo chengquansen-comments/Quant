@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"parity.csv":"2ba8aa14b65bb89e801104cac39c6a18a41e8baf0098ab7ce0d8ca122c1899fb"},"audit_code":null,"protocol_sha256":"7da5bc06111a65a7d5f9f76c91610117076606b578516f3a7a1c5f52f90287c9","results":{"orders":false,"permutation":1360,"pricePrefix":813,"promoted":false},"strategy_id":"Z8.MS220-00-parity","strategy_version":"0.1.0"}
