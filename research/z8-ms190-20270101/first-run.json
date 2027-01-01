@@ -1,0 +1,7 @@
+{
+ "original_sha256": "1342d71097509e74f64c0d10304b9ba6fa0ef4848de0ca3a77827779ec6adeac",
+ "protocol_sha256": "5883f2c2ae95fe77e87a77920f73c5353c3f3cbaa7e3a7c5e6e241f7c7d73f7b",
+ "reason": "未发生调拨时重算回收记录带来浮点差异，最大误差约1.39e-17",
+ "remedy": "保持原值，再次逐字段核对。",
+ "local_only": true
+}
