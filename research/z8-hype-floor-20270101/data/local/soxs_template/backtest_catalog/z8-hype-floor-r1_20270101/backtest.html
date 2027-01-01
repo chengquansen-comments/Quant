@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有 HYPE 段独立复核</title>
+<style>
+:root{color-scheme:light;--ink:#15283a;--muted:#496078;--border:#cddae6;--blue:#14568a}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#17334c;color:#fff}header div,main{max-width:1260px;margin:auto;padding:24px clamp(14px,4vw,42px)}
+header a{color:#c0e4ff}h1{margin:.15em 0;font-size:clamp(1.5rem,4vw,2.2rem);overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.23rem}section{margin:0 0 18px;padding:20px;background:white;border:1px solid var(--border);border-radius:10px}
+p{margin:.5em 0 1em}a{color:var(--blue)}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#eaf1f7;white-space:nowrap}tr:last-child td{border:0}td:first-child{overflow-wrap:anywhere}
+small,.muted{color:var(--muted)}code{font-size:.9em;overflow-wrap:anywhere}
+td:nth-child(3) code{white-space:nowrap}input{width:15rem;font:inherit;padding:8px 12px;margin:0 0 12px .6em;border:1px solid var(--muted);border-radius:5px;max-width:100%}
+summary{cursor:pointer;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f8;padding:14px;max-height:35rem;overflow:auto}
+</style></head><body><header><div><a href="../index.html">半导体回测总览</a><h1>有 HYPE 段独立复核</h1><div>z8-hype-floor-r1_20270101 · 有结构化结果</div></div></header><main><section><h2>回测口径</h2><p>口径指纹 <code>640f9f20f32ef870b00eaba42a11c3344d084d763e8406785ec650f6492f66e2</code><br>依据 协议 · protocol.json</p><details><summary>协议 · protocol.json</summary><p><code>594f245178e69ceaf22c3a618befe730d54eab9620d40bd7b085b14a2b50ff3c</code></p><pre>{
+  &quot;baseline&quot;: &quot;Z8.MS185EM@0.1.0&quot;,
+  &quot;capital&quot;: 75000,
+  &quot;costs&quot;: {
+    &quot;main&quot;: 0.001,
+    &quot;stress&quot;: 0.003
+  },
+  &quot;data_visibility&quot;: {
+    &quot;binding&quot;: &quot;d5e193f85a7cf46841e6368dfec19da38b5ce557dadb589e7d911717baa49c99&quot;,
+    &quot;code&quot;: {
+      &quot;z8_hype_floor.py&quot;: &quot;5c85b0c36732e404374a0aba370d026a1c02044d0fcd6a41b75630d1ad292ebd&quot;,
+      &quot;z8_hype_floor_review_r1.py&quot;: &quot;7e1d137d201c0e835930e5f1f08c106b1669481c12cc249cc06beea05c0e8794&quot;
+    },
+    &quot;source_seals&quot;: {
+      &quot;00-plan&quot;: &quot;e4af130238316cd36194cbb0b5af6b5d14f4598548b6c179480a10f65066687b&quot;,
+      &quot;01b-water&quot;: &quot;1987d2023731c45660d2c6917a1c58e70431d22657df8bb0cd47cdb63dea0cc1&quot;,
+      &quot;02-metal&quot;: &quot;9b14d4b1294afdf9f66496a38bb7920ae95b7fcb5bff0dfd951af6b74b9274e9&quot;,
+      &quot;03-fire&quot;: &quot;f7a43bbd5c887697a227b9a77666d0c2d25ae56c3ba29df00a276f88f14b91de&quot;,
+      &quot;04-lean&quot;: &quot;dd59e1deb34fa3f0ab644bfb365546184adc14dd09215ee56a803cca1035c6aa&quot;,
+      &quot;05-match&quot;: &quot;6cba9a43b555d6a1433d365a6fa6175b5b666ab3b5475868c6a8237b25ccec45&quot;,
+      &quot;06-risk&quot;: &quot;b7b533c56749b641f5aea1bee13befef9decafd6d18a9be3369751017430c887&quot;,
+      &quot;07-tests&quot;: &quot;5b62a3b004b8089b784c563c4c26a702e7f75dda018352abec3d39d4db1f0b3f&quot;,
+      &quot;08-metrics&quot;: &quot;6740c879b7565978d1f4952b0f6ee71925665a2e83f4e4c4b330b0f54751c945&quot;,
+      &quot;09-audit&quot;: &quot;eb326dc5517e2a24696d64d8cb0a403a49eabd24d56953a7e49ab965a510f220&quot;,
+      &quot;10-diagnostic&quot;: &quot;c7364dbde5f526ac6cc9492da0ea4ee145c61131ff4bd62003b29ab9321557cf&quot;
+    }
+  },
+  &quot;execution&quot;: &quot;复核同窗冻结三仓净值，日线决策不改动。按入篮收盘归一，组合连续，四项配对分别核算。&quot;,
+  &quot;parameters&quot;: {
+    &quot;original_selection&quot;: &quot;193L&quot;,
+    &quot;revision&quot;: &quot;仅保留共享写入器生成的登记，避免重复写入。首轮结果已经封存，按同一原规则复核。&quot;,
+    &quot;rule&quot;: &quot;z8-hype-floor@1.0.0&quot;,
+    &quot;selection&quot;: false
+  },
+  &quot;scoring&quot;: &quot;仅检验新增最低要求。原倍率、开发等风险各主压均要求终值和Calmar不低、日历最大回撤不高。保留原有更严格门槛。&quot;,
+  &quot;strategy_id&quot;: &quot;Z8.HYPE-floor&quot;,
+  &quot;strategy_version&quot;: &quot;1.0.0&quot;,
+  &quot;variants&quot;: {
+    &quot;190P&quot;: &quot;Z8.MS190P@0.1.0&quot;,
+    &quot;190W&quot;: &quot;Z8.MS190W@0.1.0&quot;,
+    &quot;191G&quot;: &quot;Z8.MS191G@0.1.0&quot;,
+    &quot;191WG&quot;: &quot;Z8.MS191WG@0.1.0&quot;,
+    &quot;192A&quot;: &quot;Z8.MS192A@0.1.0&quot;,
+    &quot;192F&quot;: &quot;Z8.MS192F@0.1.0&quot;,
+    &quot;192WF&quot;: &quot;Z8.MS192WF@0.1.0&quot;,
+    &quot;193L&quot;: &quot;Z8.MS193L@0.1.0&quot;,
+    &quot;193S&quot;: &quot;Z8.MS193S@0.1.0&quot;,
+    &quot;D06&quot;: &quot;Z8.MS188D@0.1.0&quot;,
+    &quot;R010&quot;: &quot;Z8.MS189R@0.1.0&quot;
+  },
+  &quot;windows&quot;: {
+    &quot;post&quot;: [
+      &quot;2025-09-05&quot;,
+      &quot;2026-12-10&quot;,
+      318
+    ]
+  }
+}</pre></details><details><summary>结果内记录 · results.json</summary><p><code>2a405888c54411082dbe93f9b1d9748616a94532da6dc5c2d1c25f084eb11646</code></p><pre>{
+  &quot;strategy_id&quot;: &quot;Z8.HYPE-floor&quot;
+}</pre></details></section><section><h2>原报告摘要</h2><details><summary>report.md</summary><pre># 有 HYPE 段独立复核
+
+按 z8-hype-floor@1.0.0 对照 Z8.MS185EM@0.1.0。2025-09-05 至 2026-12-10 共 318 个共同收益期。承接前期仓位，仅重置评价起点。全部为已见历史。
+
+共 11 个既有方案，达到全部四组最低要求的有 0 个。禁止按这段历史重选或变更正式策略。
+
+主、压成本均按当次已冻结倍率比较。表中显示相对终值、共同收盘 Calmar 差及日历最大回撤差。回撤差为正表示加深。未按显示精度做判断，其他验收仍有效。
+
+## 原倍率
+
+| 策略 | 终值差 主／压 | Calmar 差 主／压 | 回撤差 主／压 | 落后项 主／压 |
+|---|---:|---:|---:|---|
+| Z8.MS188D@0.1.0 | -4.941%／-4.833% | -2.8203／-2.5577 | -0.031%／+0.050% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS189R@0.1.0 | -5.052%／-4.476% | -2.7046／-2.2752 | -0.028%／-0.021% | 终值、Calmar／终值、Calmar |
+| Z8.MS190P@0.1.0 | -4.838%／-4.744% | -2.7785／-2.5241 | -0.031%／+0.050% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS190W@0.1.0 | -5.606%／-5.439% | -3.0916／-2.7858 | -0.032%／+0.050% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS191G@0.1.0 | -4.815%／-4.710% | -2.7688／-2.5114 | -0.031%／+0.050% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS191WG@0.1.0 | -5.481%／-5.317% | -3.0404／-2.7399 | -0.031%／+0.050% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS192F@0.1.0 | -5.049%／-4.944% | -2.8795／-2.6139 | -0.031%／+0.057% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS192WF@0.1.0 | -5.570%／-5.391% | -3.0919／-2.7822 | -0.031%／+0.057% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS192A@0.1.0 | -5.451%／-5.279% | -3.0432／-2.7399 | -0.031%／+0.057% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS193S@0.1.0 | -5.477%／-5.316% | -3.0393／-2.7397 | -0.031%／+0.050% | 终值、Calmar／终值、Calmar、日历回撤 |
+| Z8.MS193L@0.1.0 | -4.833%／-4.668% | -2.7526／-2.4758 | -0.031%／+0.040% | 终值、Calmar／终值、Calmar、日历回撤 |
+
+## 开发段等风险
+
+| 策略 | 终值差 主／压 | Calmar 差 主／压 | 回撤差 主／压 | 落后项 主／压 |
+|---|---:|---:|---:|---|
+| Z8.MS188D@0.1.0 | +0.233%／-0.279% | -1.7532／-1.7342 | +0.302%／+0.379% | Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS189R@0.1.0 | +0.116%／+0.095% | -1.6376／-1.4516 | +0.305%／+0.308% | Calmar、日历回撤／Calmar、日历回撤 |
+| Z8.MS190P@0.1.0 | +0.341%／-0.185% | -1.7114／-1.7006 | +0.302%／+0.379% | Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS190W@0.1.0 | -0.468%／-0.914% | -2.0246／-1.9623 | +0.302%／+0.379% | 终值、Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS191G@0.1.0 | +0.366%／-0.150% | -1.7018／-1.6879 | +0.302%／+0.379% | Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS191WG@0.1.0 | -0.948%／-0.786% | -2.1079／-1.9164 | +0.265%／+0.379% | 终值、Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS192F@0.1.0 | +0.119%／-0.395% | -1.8125／-1.7904 | +0.302%／+0.386% | Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS192WF@0.1.0 | -0.430%／-0.864% | -2.0249／-1.9586 | +0.302%／+0.386% | 终值、Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS192A@0.1.0 | -0.944%／-0.746% | -2.1175／-1.9164 | +0.264%／+0.386% | 终值、Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS193S@0.1.0 | -0.926%／-0.785% | -2.1031／-1.9162 | +0.266%／+0.379% | 终值、Calmar、日历回撤／终值、Calmar、日历回撤 |
+| Z8.MS193L@0.1.0 | +0.347%／-0.106% | -1.6855／-1.6523 | +0.302%／+0.369% | Calmar、日历回撤／终值、Calmar、日历回撤 |
+</pre><p><a href="../../research/z8-hype-floor-r1_20270101/report.md">打开完整原报告</a></p></details></section><section><h2>原始产物与校验</h2><div class="table"><table><thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../research/z8-hype-floor-r1_20270101/protocol.json">protocol.json</a></td><td><code>594f245178e69ceaf22c3a618befe730d54eab9620d40bd7b085b14a2b50ff3c</code></td></tr><tr><td><a href="../../research/z8-hype-floor-r1_20270101/report.md">report.md</a></td><td><code>65fc8f01c680fc6179523160398e007f774d9547d6d29c8a6bbfc01d8ae79801</code></td></tr><tr><td><a href="../../research/z8-hype-floor-r1_20270101/results.json">results.json</a></td><td><code>e9ec6bf074a4941051015465121f8628787112929ae570d99fb3f0ae48d527c5</code></td></tr></tbody></table></div></section></main></body></html>

@@ -1,0 +1,15 @@
+{
+ "README.md": "f9964cb9682d719be29a261f0f1629509febcc7eb926faa06e959863a0353e91",
+ "data/local/soxs_template/backtest_catalog/z8-hype-floor-r1_20270101/backtest.html": "be9cbb5a379b53085d87d502e4d6b94d17d5f605631634be8769e034f46b3813",
+ "data/local/soxs_template/backtest_catalog/z8-hype-floor-r1_20270101/backtest_record.json": "4f9f09da63128f751c5cccb75b3a4ad9c63e047152cef8f3aa3eddfeeccde10d",
+ "data/local/soxs_template/research/z8-hype-floor-r1_20270101/cells.csv": "b2cdc56fabb2693f78373b8f635bbaafaba102ceab3d1ddc672cdef690d85d04",
+ "data/local/soxs_template/research/z8-hype-floor-r1_20270101/protocol.json": "594f245178e69ceaf22c3a618befe730d54eab9620d40bd7b085b14a2b50ff3c",
+ "data/local/soxs_template/research/z8-hype-floor-r1_20270101/report.md": "65fc8f01c680fc6179523160398e007f774d9547d6d29c8a6bbfc01d8ae79801",
+ "data/local/soxs_template/research/z8-hype-floor-r1_20270101/results.json": "e9ec6bf074a4941051015465121f8628787112929ae570d99fb3f0ae48d527c5",
+ "data/local/soxs_template/research/z8-hype-floor-r1_20270101/summary.csv": "b6a71fe2c825e403631ac599cd3ae97533ff734ad4cc38d442b66666d7b88fd7",
+ "rule.md": "f847a0713dc7d5f384addd32047a5b1935a1488717cdaabdba6f9294c4afe21a",
+ "tools/soxs_template/z8_hype_floor.py": "5c85b0c36732e404374a0aba370d026a1c02044d0fcd6a41b75630d1ad292ebd",
+ "tools/soxs_template/z8_hype_floor_review.py": "944f55b4378b5b54c52960d555e4ca280ffff2757588ff466379d193cb254c23",
+ "tools/soxs_template/z8_hype_floor_review_r1.py": "7e1d137d201c0e835930e5f1f08c106b1669481c12cc249cc06beea05c0e8794",
+ "verify.py": "0c25c5f686781df7ccda243865ddfcc4a8aca47c8e3caa1eb2881f9961e454a8"
+}

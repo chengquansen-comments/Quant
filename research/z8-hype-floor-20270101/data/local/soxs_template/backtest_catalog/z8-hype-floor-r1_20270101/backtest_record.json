@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "z8-hype-floor-r1_20270101",
+  "title": "有 HYPE 段独立复核",
+  "status": "有结构化结果",
+  "methodology_sha256": "640f9f20f32ef870b00eaba42a11c3344d084d763e8406785ec650f6492f66e2",
+  "method_sources": {
+    "协议 · protocol.json": "594f245178e69ceaf22c3a618befe730d54eab9620d40bd7b085b14a2b50ff3c",
+    "结果内记录 · results.json": "2a405888c54411082dbe93f9b1d9748616a94532da6dc5c2d1c25f084eb11646"
+  },
+  "fingerprint_sources": {
+    "协议 · protocol.json": "594f245178e69ceaf22c3a618befe730d54eab9620d40bd7b085b14a2b50ff3c"
+  },
+  "artifacts_sha256": {
+    "protocol.json": "594f245178e69ceaf22c3a618befe730d54eab9620d40bd7b085b14a2b50ff3c",
+    "report.md": "65fc8f01c680fc6179523160398e007f774d9547d6d29c8a6bbfc01d8ae79801",
+    "results.json": "e9ec6bf074a4941051015465121f8628787112929ae570d99fb3f0ae48d527c5"
+  },
+  "registered": [],
+  "full_main": null,
+  "full_main_count": 0
+}
