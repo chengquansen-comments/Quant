@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"support.csv":"d3af7493211e5c515b74176d39a8185d9e4c9944a1544a56f424c9a0f6a4365a"},"audit_code":null,"protocol_sha256":"6b1b0c9d7e3654f6f0e5c856b75e2c35ace5a5c37450635299c2e60ed604d789","results":{"orders":false,"promoted":false,"targets":{"main":0.6358695899782026,"stress":0.6385371977487512}},"strategy_id":"Z8.MS272-00-input","strategy_version":"0.1.0"}

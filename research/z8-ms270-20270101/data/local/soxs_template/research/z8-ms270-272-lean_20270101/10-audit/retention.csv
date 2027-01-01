@@ -1,0 +1,6 @@
+﻿key,devLock,raw,risk,rawStrict,riskStrict,hype,identical,keep,rankStatus
+270E,False,True,True,True,True,True,32,True,未通过
+271L,False,True,True,True,True,True,32,True,未通过
+272C,True,True,True,False,False,True,0,True,未通过
+272W,False,False,False,False,False,True,0,False,未通过
+272J,False,False,False,False,False,True,0,False,未通过
