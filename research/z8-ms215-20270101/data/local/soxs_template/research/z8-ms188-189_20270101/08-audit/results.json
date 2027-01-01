@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"gates.csv":"960b5cef0433ce61909a679587d0cc9cdbfcce1be8022ce3d526e8f60c6005af"},"audit_code":null,"protocol_sha256":"a1dc0c335708e1374ce0674d0759024e9a5ee0dd47c6e0b79d1a0a3998393df4","results":{"orders":false,"promoted":false,"verdict":{"D06":"未通过","R010":"未通过"}},"strategy_id":"Z8.MS188-189-08-audit","strategy_version":"0.1.0"}

@@ -1,0 +1,24 @@
+﻿version,run,key,gate,rule,source
+Z8.MS124E@0.1.0,z8-ms121-125_20261231,124E,risk,1.3倍日级无缺口,z8-ms121-125_20261231\09-audit-r1\gates.csv
+Z8.MS134C@0.1.0,z8-ms131-135_20261231,134C,severe,1.5倍固定本金超限日不比防守母版多,z8-ms131-135_20261231\08-audit-r1\gates.csv
+Z8.MS167A@0.1.0,z8-ms167-169_20261231,167A,raw-standard-pressure,1.3 倍无缺口,z8-ms167-169_20261231\07-audit\gates.csv
+Z8.MS167A@0.1.0,z8-ms167-169_20261231,167A,risk-standard-pressure,1.3 倍无缺口,z8-ms167-169_20261231\07-audit\gates.csv
+Z8.MS167A@0.1.0,z8-ms167-169_20261231,167A,risk-heavy,1.5 倍固定本金六项日期并集不高于同条件正式版,z8-ms167-169_20261231\07-audit\gates.csv
+Z8.MS172A@0.1.0,z8-ms170-172_20261231,172A,raw-heavy,1.5 倍固定本金六项日期并集不高于同条件正式版,z8-ms170-172_20261231\07-audit\gates.csv
+Z8.MS172A@0.1.0,z8-ms170-172_20261231,172A,risk-heavy,1.5 倍固定本金六项日期并集不高于同条件正式版,z8-ms170-172_20261231\07-audit\gates.csv
+Z8.MS173Q2@0.1.0,z8-ms173-176_20261231,173Q2,raw-standard-pressure,1.3 倍无缺口,z8-ms173-176_20261231\07-audit\gates.csv
+Z8.MS173Q2@0.1.0,z8-ms173-176_20261231,173Q2,risk-heavy,1.5 倍固定本金六项日期并集不高于同条件正式版,z8-ms173-176_20261231\07-audit\gates.csv
+Z8.MS179X@0.1.0,z8-ms177-179_20261231,179X,risk-heavy,1.5 倍固定本金六项日期并集不高于同条件正式版,z8-ms177-179_20261231\07-audit\gates.csv
+Z8.MS180C-30@0.1.0,z8-ms180-183_20261231,180C-30,raw-heavy,1.5 倍固定本金六项日期并集不高于同条件正式版,z8-ms180-183_20261231\08-audit\gates.csv
+Z8.MS196WR@0.1.0,z8-ms194-197_20270101,196WR,raw-heavy-D06,1.5倍固定本金六情景超限日期并集不增,z8-ms194-197_20270101\09-audit\gates.csv
+Z8.MS196WR@0.1.0,z8-ms194-197_20270101,196WR,raw-eight,1.3倍八情景均无资金缺口,z8-ms194-197_20270101\09-audit\gates.csv
+Z8.MS196WR@0.1.0,z8-ms194-197_20270101,196WR,risk-heavy-185EM,1.5倍固定本金六情景超限日期并集不增,z8-ms194-197_20270101\09-audit\gates.csv
+Z8.MS196WR@0.1.0,z8-ms194-197_20270101,196WR,risk-heavy-D06,1.5倍固定本金六情景超限日期并集不增,z8-ms194-197_20270101\09-audit\gates.csv
+Z8.MS200R@0.1.0,z8-ms199-202_20270101,200R,raw-heavy-D06,1.5倍固定本金六情景超限日期并集不增,z8-ms199-202_20270101\09-audit\gates.csv
+Z8.MS200R@0.1.0,z8-ms199-202_20270101,200R,raw-eight,1.3倍八情景均无资金缺口,z8-ms199-202_20270101\09-audit\gates.csv
+Z8.MS200R@0.1.0,z8-ms199-202_20270101,200R,risk-heavy-D06,1.5倍固定本金六情景超限日期并集不增,z8-ms199-202_20270101\09-audit\gates.csv
+Z8.MS206L@0.1.0,z8-ms203-206_20270101,206L,raw-heavy-D06,1.5倍固定本金六情景超限日期并集不增,z8-ms203-206_20270101\09-audit\gates.csv
+Z8.MS206L@0.1.0,z8-ms203-206_20270101,206L,risk-heavy-185EM,1.5倍固定本金六情景超限日期并集不增,z8-ms203-206_20270101\09-audit\gates.csv
+Z8.MS206L@0.1.0,z8-ms203-206_20270101,206L,risk-heavy-D06,1.5倍固定本金六情景超限日期并集不增,z8-ms203-206_20270101\09-audit\gates.csv
+Z8.MS208D@0.1.0,z8-ms207-210_20270101,208D,raw-heavy-D06,1.5倍固定本金六情景超限日期并集不增,z8-ms207-210_20270101\09-audit\gates.csv
+Z8.MS208D@0.1.0,z8-ms207-210_20270101,208D,risk-heavy-D06,1.5倍固定本金六情景超限日期并集不增,z8-ms207-210_20270101\09-audit\gates.csv

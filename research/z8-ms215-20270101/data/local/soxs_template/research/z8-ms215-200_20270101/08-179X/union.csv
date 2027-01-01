@@ -1,0 +1,9 @@
+﻿mode,cost,test,peak,day,case,alerts,over
+raw,main,pressure,0.9963017042184036,2025-05-08,half,0,0
+raw,main,heavy,1.1034895557557447,2025-05-08,half,26,0
+raw,stress,pressure,0.9972338822831608,2023-11-10,single,0,0
+raw,stress,heavy,1.099323033311219,2025-05-07,single,23,0
+risk,main,pressure,0.9803108906368452,2025-05-08,half,0,0
+risk,main,heavy,1.0884423063267343,2025-05-07,half,20,0
+risk,stress,pressure,0.9776444631305643,2024-02-29,normal,0,0
+risk,stress,heavy,1.0805060879743047,2024-11-13,stuck,24,0

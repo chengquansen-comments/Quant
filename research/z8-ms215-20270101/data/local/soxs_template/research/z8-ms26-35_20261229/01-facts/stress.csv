@@ -1,0 +1,8 @@
+﻿cost,case,n,fields,error,accrual
+stress,normal,1300,20,0,513
+stress,single,1300,20,0,564
+stress,stuck,1300,20,0,529
+stress,half,1300,20,0,530
+stress,half3,1300,20,0,144
+stress,exOil,1300,20,0,513
+stress,native,94,7,0,33

@@ -1,0 +1,26 @@
+﻿key,item,criteria,result,evidence
+102,full,两成本年化、日历回撤、Calmar、Sortino 不劣于 MS69J,未通过,15-comparison/metrics.csv
+102,PBO-full,累计去重八块不高于20%,未通过,15-comparison/pbo.csv
+102,pre,两成本年化、日历回撤、Calmar、Sortino 不劣于 MS69J,未通过,15-comparison/metrics.csv
+102,PBO-pre,累计去重八块不高于20%,未通过,15-comparison/pbo.csv
+102,post,两成本年化、日历回撤、Calmar、Sortino 不劣于 MS69J,未通过,15-comparison/metrics.csv
+102,PBO-post,累计去重八块不高于20%,未通过,15-comparison/pbo.csv
+102,DSR,自相关修正双成本至少95%,通过,15-comparison/dsr.csv
+102,W126-full,首尾对齐双成本胜率均至少60%，少于四窗证据不足,未通过,15-comparison/windows.csv
+102,W252-full,首尾对齐双成本胜率均至少60%，少于四窗证据不足,未通过,15-comparison/windows.csv
+102,W126-pre,首尾对齐双成本胜率均至少60%，少于四窗证据不足,未通过,15-comparison/windows.csv
+102,W252-pre,首尾对齐双成本胜率均至少60%，少于四窗证据不足,未通过,15-comparison/windows.csv
+102,W126-post,首尾对齐双成本胜率均至少60%，少于四窗证据不足,不足,15-comparison/windows.csv
+102,W252-post,首尾对齐双成本胜率均至少60%，少于四窗证据不足,不足,15-comparison/windows.csv
+102,top,最大正贡献不超过30%，前三不超过60%,未通过,15-comparison/concentration.csv
+102,omit1,撤回前1段仍双成本领先,未通过,14-falsify/restore-*.csv
+102,omit3,撤回前3段仍双成本领先,未通过,14-falsify/restore-*.csv
+102,neighbors,相邻压力或衰减设置双成本至少70%改善,未通过,15-comparison/metrics.csv
+102,equal,重算等总名义后两档 Calmar 均改善,未通过,14-falsify/equal-*.csv
+102,delay,延迟一期双成本 Calmar 改善,未通过,15-comparison/execution.csv
+102,walk,扩展、滚动历史选模双成本 Calmar 改善,未通过,14-falsify/walk-*.csv
+102,risk,1.3倍六情景四时点无超限,通过,15-comparison/union.csv
+102,minute-equity,四类执行分钟压力小于100%,通过,15-comparison/minute.csv
+102,minute-pending,四类执行分钟压力小于100%,未通过,15-comparison/minute.csv
+102,minute-buy_first,四类执行分钟压力小于100%,通过,15-comparison/minute.csv
+102,independent,独立前瞻行情,不足,0
