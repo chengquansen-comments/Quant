@@ -1,0 +1,1 @@
+{"artifacts_sha256":{"proof.csv":"e2248245c661d4155f72d361ce11e3860f0078070107cf412cf2d78667f8eeca"},"audit_code":null,"protocol_sha256":"749ce59f599426dda3f58d1d85683fef535415015afa8ee26e2f992744876066","results":{"orders":false,"promoted":false,"random":800,"recall":true,"step":[0.025,0.07]},"strategy_id":"Z8.MS275-00-parity","strategy_version":"0.1.0"}
