@@ -1,0 +1,26 @@
+{
+  "firstTen": {
+    "leader": "F08",
+    "orders": false,
+    "promoted": false,
+    "reps": [
+      "F08",
+      "I09"
+    ]
+  },
+  "evidence": {
+    "00-design": "3d10e6c7b61fa0a6ffe9b31fe15a6f9ecb429b146be132bffb6e1a970031524a",
+    "01-space": "e586643edc557d156e3ea4fbaa45f11451ceca0dd0a51ad8aba8d308bd5f39a8",
+    "02-replay": "1795315c021fd5855d584758dc68d6852bea8009616ab3ac3319788a35dd812d",
+    "03-lock": "49a420ca1222fa0c15ba757b1df0c9b9d15a22da0e93acfab20f269345bcb210",
+    "04-challenge-r1": "d437ac18183a1e81688ec3cc93af0e461a78b7fa4a1e50559148331387613708",
+    "03b-legacy": "c901ae1851cfd356e7fceed7bb8dd84355de004d62c95389684976a16ccd8e06",
+    "03c-decompose": "59f1fdf3622dfd24d9ece0780929a565ca823ac22fdbb5d7c9157b1da466198d",
+    "01b-history-r1": "1e8dfb2148c7a653cf9119b0a7193ac29354c19ee4daf8a87914655fcdd4c775",
+    "05-robust": "c2f5b85c0a127e15a5967019c61b2fed50b90fcc66e64e0c2d08b4aee6a4d04a"
+  },
+  "supersededBy": "z8-jms111-100loops_20270101",
+  "qualified": [],
+  "orders": false,
+  "report": "../z8-jms111-100loops_20270101/report.md"
+}

@@ -1,0 +1,65 @@
+"""Execution stresses under matched and original scales. Persist daily worst cases by obligation."""
+from .z8_mud_fit import *
+from . import z8_mtz_stress as oldStress
+priorL=R/'z8-ms215-200_20270101'/'01-pressure'
+def keysC():return [*anchors,*leadersC()]
+def environment(c,k,mode,sc):
+    lev=scale(c,k,mode)
+    if k in anchors:
+        assert scale(c,k,mode)==priorC.scale(c,k,mode)
+        x=load(fp(priorC.pressC,c,k,sc+'-'+mode))
+        if sc=='normal':
+            for f in ('nav','goal','core','order'):np.testing.assert_allclose(x[f],book(c,k,mode)[f],rtol=1.e-10,atol=1.e-9)
+        return x,x['pressure'],x['heavy'],x['parts']
+    if sc=='normal':x,m=book(c,k,mode),book(c,k,mode,True)
+    else:x,m=sim(c,k,lev,sc,True)
+    _,p,h=j.checks.stress(x,m);j.checks.invariant(x)
+    return x,p,h,np.stack([m['peak_'+q]for q in ('equity','pending','buy_first','tie_first')],1)
+def worker(job):
+    c,k,sc=job
+    out=[];cache={}
+    for mode in modes:
+        mult=scale(c,k,mode)
+        if mult not in cache:cache[mult]=environment(c,k,mode,sc)
+        x,p,h,parts=cache[mult]
+        assert p.shape==h.shape==(1300,) and x['nav'].shape==(N+1,)
+        z.store(fp(pressC,c,k,sc+'-'+mode),nav=x['nav'],cal=x['cal'],pressure=p,heavy=h,parts=parts,goal=x['goal'],core=x['core'],rows=x['rows'],order=x['order'])
+        for ph in ('actual','late','dual','post','native94'):
+            l,r=phases[ph];s=slice(l-cut,r-cut)
+            nav=x['nav'][l:r+1];cal=x['cal'][days[l]:days[r]+1]
+            dd=lambda v:max(1.-v/np.maximum.accumulate(v))
+            terminal=nav[-1]/nav[0]
+            ann=terminal**(365.25/(days[r]-days[l]))-1.
+            out.append(dict(key=k,mode=mode,case=sc,cost=c,phase=ph,cagr=ann,dd=dd(cal),multiple=terminal,calmar=ann/dd(nav),peak=max(p[s]),heavy=max(h[s]),alerts=sum(p[s]>=1.),heavyAlerts=sum(h[s]>=1.),breaches=sum(np.maximum(p[s],h[s])>2.)))
+    print('stress',c,k,sc,flush=True)
+    return out
+def run():
+    if sealed(pressC):return
+    assert sealed(fitC)
+    deep=keysC()
+    freeze(pressC,[fitC,priorC.pressC],dict(deep=deep,allModels=subjects,cases=scenes,scope='所有模型正常及延迟。两个训练锁定版与五个对照完整八环境，原倍率及按正式波动配平。复用完全相同倍率下的已有可验对照，其他均逐期真实义务重演。100%预警，超过200%超限。'))
+    try:
+        jobs=[(c,k,sc)for sc in scenes for k in [*variants,*anchors] if k in deep or sc in scenes[:2]for c in costs]
+        with ProcessPoolExecutor(int(os.environ.get('MUD_N','6')))as pool:rows=sum(pool.map(worker,jobs),[])
+        ref={(v['mode'],v['cost'],v['case'],v['phase']):v for v in rows if v['key']==B}
+        for r in rows:
+            base=ref[r['mode'],r['cost'],r['case'],r['phase']]
+            r.update(relative=r['multiple']/base['multiple']-1.,cmDelta=r['calmar']-base['calmar'],ddDelta=r['dd']-base['dd'])
+        table0=[];warning=[]
+        for k in subjects:
+            env=scenes if k in deep else scenes[:2]
+            for c in costs:
+                for mode in modes:
+                    data=[load(fp(pressC,c,k,sc+'-'+mode))for sc in env]
+                    for key in ['pressure','heavy']:
+                        mat=np.stack([v[key]for v in data])
+                        for ph in ('actual','dual','post','late'):
+                            l,r=phases[ph];t=mat[:,l-cut:r-cut]
+                            high=t.max(0);i,d=np.unravel_index(t.argmax(),t.shape)
+                            table0.append(dict(key=k,mode=mode,cost=c,phase=ph,n=len(env),type=key,peak=t[i,d],case=env[i],date=dates[l+d],alerts=sum(high>=1.),over=sum(high>2.),dates='|'.join(dates[l+ix]for ix in np.flatnonzero(high>=1.))))
+                        for j0,i in np.argwhere(mat>=1.):
+                            v=data[j0];warning.append(dict(key=k,cost=c,mode=mode,case=env[j0],day=dates[i+cut],type=key,peak=mat[j0,i],btc=v['goal'][i,0],heldBTC=v['core'][i,0],sem=sum(abs(v['goal'][i,4:])),alts=sum(v['goal'][i,1:4]),**dict(zip(['held','pending','buyFirst','sameMinute'],v['parts'][i]))))
+        csvout(pressC,'scenarios',rows);csvout(pressC,'union',table0);csvout(pressC,'warnings',warning)
+        end(pressC,deep=deep)
+    except Exception:fail(pressC);raise
+if __name__=='__main__':run()
