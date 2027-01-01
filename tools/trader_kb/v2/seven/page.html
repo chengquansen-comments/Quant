@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>七频道对读 · 交易知识库</title>
+<style>body{background:#f4f3ed;color:#1f3336;font:16px/1.75 system-ui;max-width:970px;margin:auto;padding:3vw}header{background:#153c3e;color:#fff;border-radius:14px;padding:22px 30px}h1,h2{line-height:1.32}section{background:white;padding:24px;margin:20px 0;border-radius:12px;scroll-margin:100px}b,a,small{color:#00665e}article,section>details{padding:10px;border-top:1px solid #dde4dc}article[data-name="投机实验室"]{background:#f0f7f5}summary{cursor:pointer}nav{position:sticky;top:0;background:#f4f3ed;padding:10px 0}input,select{font:inherit;max-width:90%;padding:6px;border-radius:6px;border:1px solid #b8c4c1}small{font-weight:700}</style>
+<header>交易知识库　/　V2.0.1<h1>七频道，八个交易决策</h1>8,700 期可检索　·　73 张双库卡　·　8 组新增对照<br>筛选只改变可见证据，保留完整观点比较。卡片可展开，来源可跳转。假设未经收益回测。</header>
+<nav><select id="who"><option value="">全部频道</option>@OPTIONS</select> <input id="q" placeholder="搜主题、观点或卡号"> <span id="num"></span></nav><main>@BODY</main>
+<script>
+const who=document.getElementById('who'),q=document.getElementById('q')
+function update(){
+ let count=0,key=q.value.trim().toLowerCase()
+ for(const s of document.querySelectorAll('section')){
+ const globalHit=Array.from(s.children).some(e=>e.tagName!=='ARTICLE'&&e.textContent.toLowerCase().includes(key))
+ let n=0
+ for(const a of s.querySelectorAll('article')){
+ a.hidden=(!!who.value&&who.value!==a.dataset.name)||(!globalHit&&!a.textContent.toLowerCase().includes(key))
+ if(!a.hidden)n++
+ const card=a.querySelector('details')
+ if(card)card.open=!!key&&!globalHit&&!a.hidden
+ }
+ s.hidden=n===0
+ if(n)count++
+ }
+ document.getElementById('num').textContent=count+' / 8 组'
+}
+q.oninput=who.onchange=update;update()
+</script></html>
