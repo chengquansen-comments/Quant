@@ -1,0 +1,113 @@
+{
+  "goal": "新100轮按等风险双成本Calmar，再独立精简10轮。年化翻倍，回撤降5%。",
+  "window": {
+    "full": [
+      0,
+      1409
+    ],
+    "pre": [
+      0,
+      1091
+    ],
+    "post": [
+      1091,
+      1409
+    ],
+    "design": [
+      0,
+      922
+    ],
+    "late": [
+      922,
+      1409
+    ],
+    "actual": [
+      109,
+      1409
+    ],
+    "bz": [
+      1234,
+      1409
+    ],
+    "walk": [
+      525,
+      1409
+    ],
+    "proxy": [
+      0,
+      109
+    ],
+    "dual": [
+      109,
+      1091
+    ],
+    "native94": [
+      1315,
+      1409
+    ]
+  },
+  "results": {
+    "D06": "未通过",
+    "R010": "未通过",
+    "R090": "未通过"
+  },
+  "locked": [
+    "R010",
+    "D06",
+    "R090"
+  ],
+  "comparison": "开发期选中 R010，精简复核 D06。等风险全窗最高分为 R010（17.039），原倍率最高分为 R008（17.230）。",
+  "search": 100,
+  "prune": 10,
+  "thresholds": {
+    "rawRelativePass": 0,
+    "riskRelativePass": 0,
+    "rawPointPass": 0,
+    "riskPointPass": 0
+  },
+  "qualified": [],
+  "riskMatched": 110,
+  "pending": [
+    "核对不同时段的仓位与现金流贡献",
+    "在相同资格和审批环境中继续验证成分币风险效率与退出能力"
+  ],
+  "checks": {
+    "00-plan": "40df42edead796d39ad095359c4c9227a1ab7ba456f727b28fa28f0b10f6c3ed",
+    "01-input": "c4b5799034f570337f2db3bd53fdd5101d60580b7ec8b5781ceccf7b1506e98c",
+    "02a-isolation": "942c35850ee151aa623ad3e32d42f609a634cab0a061628297ff7aa90c5aec53",
+    "02-full": "24a50876fd3a2ee767d6cd5cacc587f5804ff32f3d064dcd62b0492d9512fc26",
+    "03-rank": "cb7d5256bee914cb794fee8036eff831d6da63404dfcf9c18958a3c6e930906c",
+    "04-simplify": "52b3abe11dde4d97a4820a61ccecb2cd424f45f1a2dd8618e9dde7eca50f17b9",
+    "05-lock": "b07f1e292d1b02dd7c1586db1f0d32a7dd4a791e88c41af901e6fd9923504f6f",
+    "07-validation": "a1ee6318f19a3279e21c0af891b743f18233830345d2bae69bbd3a51fd644071",
+    "06-metrics": "c9b54b3bfb27bb4083425d5d6b93fca866eb8548d4c099cb3b817dea3816adb3",
+    "08-audit": "e95968b3091a5a62427b44d0c6a9352971e2c2e67ad89c3c4e38281412ec3940",
+    "06c-diagnostic": "215ba21355f814af4a802158db86c5bdee4763fffeceefe597e4ed6561648059",
+    "01b-analysis-plan": "328e88d40cce2743ced3afb641d6d0009fe9b63dc5932f7f608b5bf0f2f77d79",
+    "06b-groups": "e6648ed5e1f939c2925df2fd71b46208004858ea767a39c41bba76e52f504a27",
+    "03b-explain": "5b6725c27fe4ce5b7ae0d4e0effc9ffd33245d32f0ca78b9dc52f71a7b16eb26",
+    "07a-measure": "7e88b3dbbc24a8fa1a725ee55dbec3ffbd07b975139c588fd6ac6619c2c09d27",
+    "07b-comparable": "cc77d6ccbc63e0fcd8a858c8ded9989a520180633f83edb4f4b7448e04f0d71f"
+  },
+  "code": {
+    "z8_jms117_audit.py": "dcb2ecdcc74dd9c157f30637589a2197438b0b0f61b2a5fc5fcdb25e4e917c98",
+    "z8_jms117_breakdown.py": "7d533d8124d131b5c28930e13e10e957dd6e7b83a616883accedbcc175346a38",
+    "z8_jms117_common.py": "4dd0e141589dce84bcd2213ca5b97748f6e746ad0e44e1633480ab86df146452",
+    "z8_jms117_design.py": "1acaf7f2c2cfda1c0e9c33f936f673d1e35b8ba2d7b5261529ca5df45b9dffc4",
+    "z8_jms117_diagnose.py": "ffe681f74292af136412c7dee57d8c3a648e39e59d54528767a1e2d8f5f8c70f",
+    "z8_jms117_engine.py": "d332f628076bb86406b00f0d036c6b9387c88bd4ef46e1b885075ad4c97c80ad",
+    "z8_jms117_explain.py": "076d849fa844ca14786618ade02492cbc2c05ecb7412feaf04aaece4f582dcd4",
+    "z8_jms117_isolate.py": "5e8396fb8f6b49813a5cd98f24c8ef4e5bf04887fd6e82b7ccd46019e153e79d",
+    "z8_jms117_measure.py": "cc88daf4a9da7a9564a4ae8b13ea4474b8e182e7024ac4f51779714122602429",
+    "z8_jms117_metrics.py": "4368cb0cac1105730c4f3ddb9ff3eba29728f4a64d06281379167171f5aee432",
+    "z8_jms117_reduce.py": "88de142ce6a61c67fd3d60779fe273d0d69f2990b2a65b87ae514fb0ce277f13",
+    "z8_jms117_report.py": "59b32b4cb6acad43b3b6ba96f9aa1c502993a23940361a6d2f98ee8bb0b13fa2",
+    "z8_jms117_rerun.py": "5d413c68bad5d62b11ab5c54a7c60690323d93e30ac169697cb663ba9a13e220",
+    "z8_jms117_rules.py": "2a84a309d5a96ac273b5c37379d41a550766be636c1a43fba2b1ff98c93fcba4",
+    "z8_jms117_run.py": "791c3d5684e6ec1cd080ac6a2c648ae597e9cd9b360382fc92aa917b89537db8",
+    "z8_jms117_verify.py": "ac3397c8f7195627a109f465bb7d642c7b4406fbd194b76ff4d672c9822f24ad"
+  },
+  "caveat": "全部历史已经观察，真实合约与独立危机样本不足。旧搜索计数不齐。",
+  "orders": false,
+  "promoted": false
+}
