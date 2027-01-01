@@ -57,9 +57,18 @@ def resolve(role_file=ROLE, registry=REG):
 
 def review_ledger(role, report):
     # A user-authorized account handoff is distinct from the immutable registration.
-    if role["strategy"] != "Z8.MS185EM@0.1.0":
+    if role["strategy"] == "Z8.MS275E@0.1.0":
+        # A frozen record alone carries no account state. Resolve the independent
+        # handoff only after verification of the selected registration.
+        if not report:
+            return None
+        if report.get("registration") != role["registration"] or report.get("strategy") != role["strategy"]:
+            raise ValueError("接管登记或策略不匹配")
+        from . import z8_ms275e_handoff as branch
+    elif role["strategy"] == "Z8.MS185EM@0.1.0":
+        from . import z8_ms185em_handoff as branch
+    else:
         return None
-    from . import z8_ms185em_handoff as branch
     if report["independent_records"] != 0:
         raise ValueError("原版账本已有收据，须先核实独立账本的唯一性")
     last, checksum = branch.receipts()

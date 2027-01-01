@@ -1,7 +1,7 @@
 {
-  "strategy": "Z8.MS185EM@0.1.0",
-  "pointer": "active_ms185em.json",
-  "registration": "3f469be15e39657cd4f83e5ba0383cd25bfd5bd0efa20b42e38876f7e5942dcc",
-  "runbook": "ms185em-official-review.md",
-  "entry_point": "tools.soxs_template.z8_ms185em_official"
+  "strategy": "Z8.MS275E@0.1.0",
+  "pointer": "active_ms275e.json",
+  "registration": "415035a8f0b359939dc2e959a9c3dae3b1a8d3ae41812fa285389347cb6d3d65",
+  "runbook": "ms275e-official-review.md",
+  "entry_point": "tools.soxs_template.z8_ms275e_official"
 }
