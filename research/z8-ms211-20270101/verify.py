@@ -20,7 +20,7 @@ for k,v in read(base/'manifest.json').items():assert sha(base/k)==v,k
 binding=read(cat/'MS214.binding.json')
 src=base/'tools/soxs_template'
 for k,path in [('report',d/'report.md'),('state',d/'state.json'),('html',cat/'MS214.html'),('code',src/binding['file']),('display',src/'z8_mua_view.py')]:assert sha(path)==binding[k],k
-for folder,h in {**binding['seals'],**{q:sha(d/q/'results.json') for q in ["12-local","14-timing","15-review150","16b-peak150","17b-check150","18-family150","19-audit150"]}}.items():
+for folder,h in {**binding['seals'],**{q:sha(d/q/'results.json') for q in ["12-local","14-timing","15-review150","16b-peak150","17b-check150","18-family150","19-audit150","20b-review200"]}}.items():
  path=d/folder
  assert sha(path/'results.json')==h
  q=read(path/'results.json')
@@ -145,8 +145,8 @@ for t in rows(d/'12-local/attribution.csv'):
  eq(vol(x[109:923])/vol(b[109:923])-1,t['gap'])
  assert int(t['trial']) in range(4)
 assert len(rows(d/'12-local/attribution.csv'))==24
-line=read(base/'review150.json')
-assert line['ceiling']==1.5 and line['warning']==1.0 and not line['promoted']
+line=read(base/'review200.json')
+assert line['ceiling']==2.0 and line['warning']==1.0 and not line['promoted']
 assert sha(d/'16-peak150/protocol.json')==read(d/'16b-peak150/protocol.json')['parameters']['detail']['original']
 assert (d/'16-peak150/failed_run.json').exists()
 assert sha(d/'17-check150/failed_run.json')==read(d/'17b-check150/protocol.json')['parameters']['detail']['failed']
@@ -170,13 +170,14 @@ for cost in ('main','stress'):
       for x,y in zip(q,nav[k,cost,mode],strict=True):eq(x,y)
      for col,ix in [('pressure',1),('heavy',2)]:
       for x,y in zip(arr(f,col),by[mode,sc],strict=True):eq(x,y[ix])
-  for r in rows(d/'19-audit150/union.csv'):
+  for r in rows(d/'20b-review200/union.csv'):
    if (r['key'],r['cost'])!=(k,cost):continue
    l,h,_=read(d/'00-plan/protocol.json')['windows'][r['phase']]
    observations=[v for sc in read(d/'00-plan/protocol.json')['parameters']['scenarios'][:int(r['n'])]for v in by[r['mode'],sc] if l<=v[0]<h]
    for ix,peak,alert,exceed in [(1,'peak','alert','exceed'),(2,'heavy','heavyAlert','heavyExceed')]:
     eq(max(q[ix]for q in observations),r[peak])
     eq(len(set(q[0]for q in observations if q[ix]>=1)),r[alert])
-    eq(len(set(q[0]for q in observations if q[ix]>1.5)),r[exceed])
+    eq(len(set(q[0]for q in observations if q[ix]>2.0)),r[exceed])
+    eq(len(set(q[0]for q in observations if q[ix]>1.5)),r['oldExceed' if ix==1 else 'oldHeavyExceed'])
 assert all(int(v['records'])==1362 for v in rows(d/'18-family150/pbo.csv'))
-print('Verified',7+len(binding['seals']),'sealed stages',len(stats),'metrics',len(nav),'NAV paths, 44 HYPE gates, 41600 risk periods, order bounds, 100% and 150% thresholds')
+print('Verified',8+len(binding['seals']),'sealed stages',len(stats),'metrics',len(nav),'NAV paths, 44 HYPE gates, 41600 risk periods, order bounds, 100%, 150% and 200% thresholds')

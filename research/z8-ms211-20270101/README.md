@@ -1,8 +1,8 @@
-# MS211–214 · 三仓增强额度与成交次序
+# MS211–214 · 三仓增强额度与成交次序 · 200% 压力上限
 
-**暂定压力峰值上限为 150%，100% 起预警。保留唯一正式版 MS185EM。** 新口径是看到部分结果后提出的研究复评，单独登记为 Z8.MS214-risk150@0.1.0。原有 80% 与 85% 交易审批、1.3 倍和 1.5 倍冲击幅度、各策略账本保持不变。按新口径重做开发段排序，MS212O 居首。若仍优先减少更重冲击下的 100% 预警，首位改为 MS211U。原协议选出 MS213A，也是唯一通过有 HYPE 段四组底线的新方案。三者均未达到完整验收要求。
+**暂定压力峰值上限为 200%，100% 起预警。保留唯一正式版 MS185EM。** 对比上一版 150%，超限日期、开发排序和验收结论均不变。新口径是看到部分结果后提出的研究复评，单独登记为 Z8.MS214-risk200@0.1.0。原有 80% 与 85% 交易审批、1.3 倍和 1.5 倍冲击幅度、各策略账本保持不变。按新口径重做开发段排序，MS212O 居首。若仍优先减少更重冲击下的 100% 预警，首位改为 MS211U。原协议选出 MS213A，也是唯一通过有 HYPE 段四组底线的新方案。三者均未达到完整验收要求。
 
-- [暂定上限与研究状态](review150.json) · [150% 复评](data/local/soxs_template/research/z8-ms211-214_20270101/19-audit150/gates.csv) · [150% 压力统计](data/local/soxs_template/research/z8-ms211-214_20270101/19-audit150/union.csv) · [敏感性重放](data/local/soxs_template/research/z8-ms211-214_20270101/17b-check150/replay.csv) · [扩大家族 PBO](data/local/soxs_template/research/z8-ms211-214_20270101/18-family150/pbo.csv)
+- [暂定上限与研究状态](review200.json) · [200% 复评](data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/gates.csv) · [150% 压力统计](data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/union.csv) · [敏感性重放](data/local/soxs_template/research/z8-ms211-214_20270101/17b-check150/replay.csv) · [扩大家族 PBO](data/local/soxs_template/research/z8-ms211-214_20270101/18-family150/pbo.csv)
 - [原协议中文研究报告](data/local/soxs_template/research/z8-ms211-214_20270101/report.md) · [交互图表，下载后离线查看](MS214-view.html) · [锁定候选验收表](data/local/soxs_template/research/z8-ms211-214_20270101/09-audit/gates.csv)
 - [模型和审批公式](tools/soxs_template/z8_mua_model.py) · [账本重演入口](tools/soxs_template/z8_mua_book.py) · [冻结设计](data/local/soxs_template/research/z8-ms211-214_20270101/00-plan/protocol.json) · [研究状态及版本](data/local/soxs_template/research/z8-ms211-214_20270101/state.json)
 - [全指标](data/local/soxs_template/research/z8-ms211-214_20270101/08-metrics/metrics.csv) · [有 HYPE 四组底线](data/local/soxs_template/research/z8-ms211-214_20270101/08-metrics/hype.csv) · [无 HYPE 跨版本对照](data/local/soxs_template/research/z8-ms211-214_20270101/08-metrics/dual.csv)
@@ -26,10 +26,10 @@
 
 **累计试验家族**　新复评加入 MS212O 强度扰动，合计 1,362 条记录。去代理按两档净收益路径去重后 1,193 条，八分块 PBO 31.43%，后 487 期为 54.29%，有 HYPE 段为 70.00%。均高于 20% 验收线。独立前瞻不作否决。
 
-## 暂定 150% 上限 · 八情景
-以下是各情景同日取最高后再统计的日期并集。100% 及以上为预警，超过 150% 才计超限。二者都指模型资金压力占用。1.3 与 1.5 分别是冲击倍数。
+## 暂定 200% 上限 · 八情景
+以下是各情景同日取最高后再统计的日期并集。100% 及以上为预警，超过 200% 才计超限。二者都指模型资金压力占用。1.3 与 1.5 分别是冲击倍数。
 
-| 方案 | 倍率 | 1.3倍冲击峰值 | 100%预警日 | 150%超限日 | 1.5倍冲击峰值 | 100%预警日 | 150%超限日 |
+| 方案 | 倍率 | 1.3倍冲击峰值 | 100%预警日 | 200%超限日 | 1.5倍冲击峰值 | 100%预警日 | 200%超限日 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | MS185EM | 原 | 99.818%／99.937% | 0／0 | 0／0 | 110.359%／109.936% | 28／26 | 0／0 |
 | MS185EM | 配平 | 98.005%／97.589% | 0／0 | 0／0 | 108.855%／108.951% | 18／20 | 0／0 |
@@ -62,7 +62,7 @@
 
 将整个目录下载，在其中运行 `python -B verify.py`。只用标准库，核实文件哈希、封存协议、净值指标、训练倍率、增强前后申请和提交额度、HYPE 底线、压力日期并集与附加归因。交互版净值保留 10 位有效数字，完整精度 HTML 与原始净值另附。
 
-重走模拟还依赖 Quant 工作区和前期冻结行情、账本，见 [MS207–210 证据](https://github.com/chengquansen-comments/Quant/tree/b168ec0b3971c36acd7e3b9fadcaf19a51ecfd6d/research/z8-ms207-20270101)。采用 NumPy 1.26，OPENBLAS_NUM_THREADS=1，保留 Python 断言。在主目录运行 `python -B -m tools.soxs_template.z8_mua_名称`，名称依次为 base、checks、book、fit、metrics、stress、tests、delay、flow、survival、audit、report。中断时首轮只有协议，使用 resume 核验并继续原协议，未修改历史记录。补充归因 local、timing 单独运行，均有独立封存。按新研究口径依次用 line150、peak150_r1、challenge150_r1、supplement 复评。原始峰值列命名冲突和敏感性记录缺失换手已重新计算，失败记录在 16-peak150 和 17-check150。首份敏感性数据的净值、目标和各仓路径与修复后逐值相同，首次运行未重复计入家族。未更改正式策略、账户、检阅和委托。
+重走模拟还依赖 Quant 工作区和前期冻结行情、账本，见 [MS207–210 证据](https://github.com/chengquansen-comments/Quant/tree/b168ec0b3971c36acd7e3b9fadcaf19a51ecfd6d/research/z8-ms207-20270101)。采用 NumPy 1.26，OPENBLAS_NUM_THREADS=1，保留 Python 断言。在主目录运行 `python -B -m tools.soxs_template.z8_mua_名称`，名称依次为 base、checks、book、fit、metrics、stress、tests、delay、flow、survival、audit、report。中断时首轮只有协议，使用 resume 核验并继续原协议，未修改历史记录。补充归因 local、timing 单独运行，均有独立封存。按新研究口径依次用 line150、peak150_r1、challenge150_r1、supplement 复评 150% 档。最后用 review200_r1 对相同路径、训练排序和逐日阈值做 200% 复核。200% 首稿的整数序列化问题已修复，三张复核表逐字节一致。原始峰值列命名冲突和敏感性记录缺失换手已重新计算，失败记录在 16-peak150 和 17-check150。首份敏感性数据的净值、目标和各仓路径与修复后逐值相同，首次运行未重复计入家族。未更改正式策略、账户、检阅和委托。
 
 ## 完整文件
 - [MS214-view.html](MS214-view.html)
@@ -87,6 +87,7 @@
 - [data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/17b-check150/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/17b-check150/backtest_record.json)
 - [data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/18-family150/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/18-family150/backtest_record.json)
 - [data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/19-audit150/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/19-audit150/backtest_record.json)
+- [data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/20b-review200/backtest_record.json](data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/20b-review200/backtest_record.json)
 - [data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/MS214.binding.json](data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/MS214.binding.json)
 - [data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/MS214.html](data/local/soxs_template/backtest_catalog/z8-ms211-214_20270101/MS214.html)
 - [data/local/soxs_template/research/z8-ms207-210_20270101/00-plan/protocol.json](data/local/soxs_template/research/z8-ms207-210_20270101/00-plan/protocol.json)
@@ -671,10 +672,22 @@
 - [data/local/soxs_template/research/z8-ms211-214_20270101/19-audit150/protocol.json](data/local/soxs_template/research/z8-ms211-214_20270101/19-audit150/protocol.json)
 - [data/local/soxs_template/research/z8-ms211-214_20270101/19-audit150/results.json](data/local/soxs_template/research/z8-ms211-214_20270101/19-audit150/results.json)
 - [data/local/soxs_template/research/z8-ms211-214_20270101/19-audit150/union.csv](data/local/soxs_template/research/z8-ms211-214_20270101/19-audit150/union.csv)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/development.csv](data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/development.csv)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/failed_run.json](data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/failed_run.json)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/gates.csv](data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/gates.csv)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/protocol.json](data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/protocol.json)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/union.csv](data/local/soxs_template/research/z8-ms211-214_20270101/20-review200/union.csv)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/development.csv](data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/development.csv)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/gates.csv](data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/gates.csv)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/protocol.json](data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/protocol.json)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/results.json](data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/results.json)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/union.csv](data/local/soxs_template/research/z8-ms211-214_20270101/20b-review200/union.csv)
 - [data/local/soxs_template/research/z8-ms211-214_20270101/report.md](data/local/soxs_template/research/z8-ms211-214_20270101/report.md)
 - [data/local/soxs_template/research/z8-ms211-214_20270101/state-risk150.json](data/local/soxs_template/research/z8-ms211-214_20270101/state-risk150.json)
+- [data/local/soxs_template/research/z8-ms211-214_20270101/state-risk200.json](data/local/soxs_template/research/z8-ms211-214_20270101/state-risk200.json)
 - [data/local/soxs_template/research/z8-ms211-214_20270101/state.json](data/local/soxs_template/research/z8-ms211-214_20270101/state.json)
 - [review150.json](review150.json)
+- [review200.json](review200.json)
 - [tools/soxs_template/z1_audit_engine.py](tools/soxs_template/z1_audit_engine.py)
 - [tools/soxs_template/z1_audit_statistics.py](tools/soxs_template/z1_audit_statistics.py)
 - [tools/soxs_template/z2_robustness.py](tools/soxs_template/z2_robustness.py)
@@ -854,6 +867,8 @@
 - [tools/soxs_template/z8_mua_peak150_r1.py](tools/soxs_template/z8_mua_peak150_r1.py)
 - [tools/soxs_template/z8_mua_report.py](tools/soxs_template/z8_mua_report.py)
 - [tools/soxs_template/z8_mua_resume.py](tools/soxs_template/z8_mua_resume.py)
+- [tools/soxs_template/z8_mua_review200.py](tools/soxs_template/z8_mua_review200.py)
+- [tools/soxs_template/z8_mua_review200_r1.py](tools/soxs_template/z8_mua_review200_r1.py)
 - [tools/soxs_template/z8_mua_stress.py](tools/soxs_template/z8_mua_stress.py)
 - [tools/soxs_template/z8_mua_supplement.py](tools/soxs_template/z8_mua_supplement.py)
 - [tools/soxs_template/z8_mua_survival.py](tools/soxs_template/z8_mua_survival.py)
