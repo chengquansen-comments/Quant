@@ -1,0 +1,1 @@
+{"error":"Traceback (most recent call last):\n  File \"H:\\Quant\\tools\\soxs_template\\z8_mug_base.py\", line 67, in run\n    assert np.array_equal(u['ok'],f['ok']) and list(u['ds'])==dates[cut:-1]\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n","protocol":"f5a78162999505fb7765aa89332fd5008854038ae35bc825a363b19d2ea9baed"}
