@@ -1,0 +1,104 @@
+{
+  "protocol": "portfolio-live-loop@1.0.0",
+  "run": "20270102T051316.503077Z",
+  "source": "dbe350a4f422a7d971ecdeea82594cc2b697acbac0be9ea326b4f08dbc903718",
+  "criteria_sha256": "3faece8950a7c5d2e64e50a313d6150a54f7edf8c24d8268f08a4ab29ffb008f",
+  "strategy": "Z8.MS275E@0.1.0",
+  "assessed": "2027-01-02",
+  "production_pass": false,
+  "live_exit": 2,
+  "stages": [
+    {
+      "id": "L0",
+      "status": "pass",
+      "reason": "VERIFIED"
+    },
+    {
+      "id": "L1",
+      "status": "pending",
+      "reason": "NO_PLATFORM_EVIDENCE"
+    },
+    {
+      "id": "L2",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    },
+    {
+      "id": "L3",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    },
+    {
+      "id": "L4",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    },
+    {
+      "id": "L5",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    },
+    {
+      "id": "L6",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    }
+  ],
+  "checks": {
+    "python_aggregate": 54,
+    "included_live_check_selftests": 33,
+    "existing_go_probes": 15,
+    "previous_s06_revalidated": true
+  },
+  "production": {
+    "source_present": false,
+    "required": 16,
+    "found_in_configured_api_package": 0,
+    "executed": 0,
+    "missing_by_gate": {
+      "L1": [
+        "TestPortfolioLiveReadOnlySource",
+        "TestPortfolioLiveScheduleAndNoProjection",
+        "TestPortfolioLiveHistoryCoverage"
+      ],
+      "L2": [
+        "TestPortfolioLivePairedReviews",
+        "TestPortfolioLiveDatedCapitalAndRisk",
+        "TestPortfolioLiveFrontendParity"
+      ],
+      "L3": [
+        "TestPortfolioLiveProductionIsolation",
+        "TestPortfolioLiveCapabilityMatrix",
+        "TestPortfolioLivePostgresReservations",
+        "TestPortfolioLiveEmergencyStopAndRollback"
+      ],
+      "L4": [
+        "TestPortfolioLiveExplicitScope",
+        "TestPortfolioLiveStaleApprovalAndReplay"
+      ],
+      "L5": [
+        "TestPortfolioLiveMakerAndUnknownOrder",
+        "TestPortfolioLiveActualFillsAndLimits"
+      ],
+      "L6": [
+        "TestPortfolioLiveTerminalSettlement",
+        "TestPortfolioLiveNextReviewNoDuplicate"
+      ]
+    }
+  },
+  "current_observer": {
+    "manual_and_immediate_pair_verified": true,
+    "immediate_is_daily": false,
+    "distinct_common_days": 1,
+    "daily_observed": false,
+    "isolated_postgres_guard_verified": true
+  },
+  "diagnostics": [
+    "initial account age evidence incomplete",
+    "timestamp rejection during read-only retry",
+    "new read-only capture and local rehearsal completed"
+  ],
+  "production_changed": false,
+  "live_order_authorized": false,
+  "exchange_writes": 0
+}
