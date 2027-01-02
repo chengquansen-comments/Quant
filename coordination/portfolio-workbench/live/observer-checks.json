@@ -1,0 +1,82 @@
+{
+  "protocol": "portfolio-live-loop@1.0.0",
+  "run": "20270102T040513.148557Z",
+  "policy_sha256": "3faece8950a7c5d2e64e50a313d6150a54f7edf8c24d8268f08a4ab29ffb008f",
+  "code": "fad851facce288e436f55e820ebb31fd91635845e4666be2c7ebf1f254fa8bc6",
+  "scope": "local_authenticated_observer",
+  "stages": [
+    {
+      "id": "L0",
+      "status": "pass",
+      "reason": "VERIFIED"
+    },
+    {
+      "id": "L1",
+      "status": "pending",
+      "reason": "NO_PLATFORM_EVIDENCE"
+    },
+    {
+      "id": "L2",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    },
+    {
+      "id": "L3",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    },
+    {
+      "id": "L4",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    },
+    {
+      "id": "L5",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    },
+    {
+      "id": "L6",
+      "status": "blocked",
+      "reason": "PREREQUISITE"
+    }
+  ],
+  "source_verified": "account binding and history verified locally; not production evidence",
+  "supervisor": "windows_interactive_limited",
+  "scheduled_clock": "Asia/Shanghai 05:20",
+  "scheduled_trigger_seen": false,
+  "observer_rules": {
+    "python": 4,
+    "go": 3,
+    "direction_sizing": 8
+  },
+  "baseline_guard_cases": 15,
+  "live_validator_cases": 33,
+  "strict_live_rc": 2,
+  "orders_enabled": false,
+  "changed_official_ledger": false,
+  "changed_existing_scheduler": false,
+  "go_packages": 226,
+  "postgres_sandbox": {
+    "Database": "postgres",
+    "Winners": 1,
+    "ReplaySafe": true,
+    "OldWriterBlocked": true,
+    "StopBlocked": true,
+    "Canceled": true,
+    "Rollback": true,
+    "ExchangeWrites": 0
+  },
+  "primary_approval": "not requested",
+  "production_evidence": false,
+  "pending": [
+    "daily-trigger",
+    "adjacent-raw-data",
+    "independent-cross-day-replay",
+    "production-route-rehearsal",
+    "human-approval",
+    "exchange-settlement",
+    "follow-up"
+  ],
+  "build_log_sha256": "19209bd25ce349bf212e54ecdc24ed041a0d1647230096c17c4f9d174a965d5d"
+}

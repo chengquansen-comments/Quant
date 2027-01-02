@@ -59,6 +59,7 @@ def snapshot():
     h.update(paper.fingerprint().encode())
     paths = [
         POLICY,
+        ROOT / "scripts/ms275e-readonly-observer.ps1",
         ROOT / "AGENTS.md",
         ROOT / "scripts/check-portfolio-live.ps1",
         registry.ROLE,
@@ -68,6 +69,12 @@ def snapshot():
         *ROOT.glob("runbooks/official-portfolio-review.md"),
     ]
     for pat in (
+        "tools/portfolio_observer/*.py",
+        "cmd/observer-account/*.go",
+        "cmd/observer-auth/*.go",
+        "cmd/review-observer/*.go",
+        "cmd/review-pg-probe/*.go",
+        "internal/saas/reviewobserver/*.go",
         "internal/saas/api/*manual*.go",
         "internal/saas/instance/*trading*.go",
         "internal/saas/cron/*.go",
@@ -254,6 +261,23 @@ def source():
     return hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 
 
+def local_observations():
+    # Supplemental only: this is never passed to evaluate as production evidence.
+    from tools.portfolio_observer.status import progress
+
+    report = progress()
+    audit.need(not report["orders_enabled"] and not report["production_verified"], "LOCAL_SCOPE")
+    return report
+
+
+def observation_digest():
+    h = hashlib.sha256()
+    for pat in ("bridge/observation-*.json", "bridge/scheduled/attempt-*.json"):
+        for p in sorted(HOME.glob(pat)):
+            h.update(p.name.encode() + b"\0" + p.read_bytes())
+    return h.hexdigest()
+
+
 def evaluate(c, data, tests, identity, now):
     def gate(g):
         ident = g["id"]
@@ -370,9 +394,13 @@ def run():
                 guard_checks=sum(map(len, c["probes"].values())),
             )
         )
+        seen = observation_digest()
+        base["read_only_observer"] = local_observations()
         data = read(SOURCE) if raw else None
         now = int(time.time() * 1000)
-        audit.need(source() == raw and stamp == snapshot(), "INPUT_CHANGED")
+        audit.need(
+            source() == raw and stamp == snapshot() and seen == observation_digest(), "INPUT_CHANGED"
+        )
         rows = evaluate(c, data, tests, result, now)
         paper.write(
             dest / "binding.json",
@@ -381,6 +409,7 @@ def run():
                 s06=base["s06"],
                 ledger=result["ledger"],
                 real=raw,
+                observations=seen,
                 go=paper.digest(dest / "guard.log"),
                 unit=paper.digest(dest / "checks.log"),
                 native=paper.digest(exe),
@@ -412,7 +441,9 @@ def latest():
     audit.need(re.fullmatch(r"\d{8}T\d{6}\.\d{6}Z", rid), "RUN_ID")
     d = HOME / rid
     audit.need(
-        r == read(d / "report.json") and r["source"] == snapshot() and r["policy_sha256"] == digest(POLICY),
+        r == read(d / "report.json")
+        and r["source"] == snapshot()
+        and r["policy_sha256"] == digest(POLICY),
         "STALE",
     )
     if r["gates"][0]["status"] != "pass":
@@ -439,6 +470,11 @@ def latest():
     )
     current = official(c)
     audit.need(
+        b["observations"] == observation_digest()
+        and local_observations() == r["baseline"]["read_only_observer"],
+        "OBSERVER_CHANGED",
+    )
+    audit.need(
         current["ledger"] == b["ledger"]
         and b["s06"] == r["baseline"]["s06"]
         and current["day"] == r["baseline"]["day"]
@@ -459,6 +495,19 @@ def output(r, action):
     if action != "next":
         for x in r["gates"]:
             print(x["id"], x["status"], x["title"], x["reason"])
+        a = r["baseline"].get("read_only_observer")
+        if a:
+            print(
+                "仅本机只读观察",
+                "手动",
+                a["manual"],
+                "定时",
+                a["scheduled"],
+                "共同日",
+                a["distinct_days"],
+                "旧单阻断",
+                a["latest_held"],
+            )
     print(r["next"] or "DONE", r["task"])
     print("final_pass", r["final_pass"], "runner_orders_enabled", False)
 
@@ -479,7 +528,7 @@ def main():
 
         def observed():
             p = paper.HOME / "latest.json"
-            return (snapshot(), source(), paper.digest(p) if p.is_file() else None)
+            return (snapshot(), source(), observation_digest(), paper.digest(p) if p.is_file() else None)
 
         while True:
             # Release the shared lock while idle so a developer can run the S06 suite.
