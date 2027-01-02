@@ -38,6 +38,8 @@ type Daily struct {
 	Report, Activity []byte
 }
 type Service struct {
+	epoch  uint64
+	wall   func() time.Time
 	db     *gorm.DB
 	native *Native
 	scope  Scope
@@ -54,13 +56,21 @@ func hash(v any) string {
 	return fmt.Sprintf("%x", sha256.Sum256(b))
 }
 func New(db *gorm.DB, n *Native, s Scope, f Feed, now func() time.Time) (*Service, error) {
+	return newAt(db, n, s, f, now, time.Now)
+}
+func newAt(db *gorm.DB, n *Native, s Scope, f Feed, now, wall func() time.Time) (*Service, error) {
 	if db == nil || db.Dialector.Name() != "sqlite" || n == nil || f == nil || now == nil || s.User == 0 || s.UID <= 0 || s.Strategy != "Z8.MS275E@0.1.0" || s.Registration != "415035a8f0b359939dc2e959a9c3dae3b1a8d3ae41812fa285389347cb6d3d65" {
 		return nil, invalid
 	}
-	if e := db.AutoMigrate(&Receipt{}, &Daily{}, &Instruction{}); e != nil {
+	srv := &Service{db: db, native: n, scope: s, id: hash(s), feed: f, now: now, wall: wall}
+	if e := srv.acquire(); e != nil {
 		return nil, e
 	}
-	return &Service{db: db, native: n, scope: s, id: hash(s), feed: f, now: now}, nil
+	if e := db.AutoMigrate(&Receipt{}, &Daily{}, &Instruction{}); e != nil {
+		srv.Release()
+		return nil, e
+	}
+	return srv, nil
 }
 func (s *Service) receipt(b Book, parent string) (Receipt, error) {
 	data, e := json.Marshal(b)
@@ -110,7 +120,7 @@ func (s *Service) LoadAuthorizedPaper(b Book) error {
 	if e != nil {
 		return e
 	}
-	return s.db.Create(&row).Error
+	return s.write(s.db, func(tx *gorm.DB) error { return tx.Create(&row).Error })
 }
 func (s *Service) read(ctx context.Context, tx *gorm.DB) (pb.Frame, Checked, error) {
 	var f pb.Frame
@@ -144,6 +154,12 @@ func (s *Service) read(ctx context.Context, tx *gorm.DB) (pb.Frame, Checked, err
 	if end != latest {
 		return f, empty, errors.New("缺少最新共同收盘，暂停审批")
 	}
+	if len(a.Positions) != 7 {
+		if feed, ok := s.feed.(RecallFeed); ok {
+			return f, empty, assessThird(feed.RecallDemand(), a, latest)
+		}
+		return f, empty, invalid
+	}
 	for _, x := range batch.Closes {
 		at, err := x.Market.Session.Decision()
 		if err != nil || at > a.AsOf || x.Account.AsOf != at {
@@ -176,7 +192,7 @@ func (s *Service) read(ctx context.Context, tx *gorm.DB) (pb.Frame, Checked, err
 		f.Review.Limits[p.Symbol] = p.Limits
 	}
 	if len(add) > 0 {
-		if e = tx.Transaction(func(t *gorm.DB) error { return t.Create(&add).Error }); e != nil {
+		if e = s.write(tx, func(t *gorm.DB) error { return t.Create(&add).Error }); e != nil {
 			return pb.Frame{}, empty, e
 		}
 	}
@@ -229,7 +245,9 @@ func (s *Service) Tick(ctx context.Context) (*pb.Review, error) {
 	}
 	key := Daily{Partition: s.id, Date: now.In(Beijing).Format(time.DateOnly)}
 	entry := key
-	if e = tx.Where(&key).Attrs(Daily{Receipt: f.Receipt, Report: raw, Activity: activity}).FirstOrCreate(&entry).Error; e != nil {
+	if e = s.write(tx, func(t *gorm.DB) error {
+		return t.Where(&key).Attrs(Daily{Receipt: f.Receipt, Report: raw, Activity: activity}).FirstOrCreate(&entry).Error
+	}); e != nil {
 		return nil, e
 	}
 	if entry.Receipt != f.Receipt || json.Unmarshal(entry.Report, &review) != nil {
@@ -240,8 +258,16 @@ func (s *Service) Tick(ctx context.Context) (*pb.Review, error) {
 
 // Run is opt-in, with no automatic startup or production scheduling.
 func (s *Service) Run(ctx context.Context, report func(*pb.Review, error)) {
+	defer s.Release()
 	last := ""
 	for {
+		if ctx.Err() != nil {
+			return
+		}
+		if e := s.Fence(s.db.WithContext(ctx)); e != nil {
+			report(nil, e)
+			return
+		}
 		now := s.now()
 		day := now.In(Beijing).Format(time.DateOnly)
 		if e := s.ProcessPaper(ctx); e != nil {

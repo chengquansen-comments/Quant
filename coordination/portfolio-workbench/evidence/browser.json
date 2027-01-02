@@ -1,0 +1,74 @@
+{
+  "synthetic": true,
+  "before": [
+    {
+      "filled": "0.01",
+      "notional": "20",
+      "open": "3720",
+      "remaining": "1.86",
+      "status": "PARTIAL",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "filled": "0",
+      "notional": "0",
+      "open": "2640",
+      "remaining": "1.32",
+      "status": "WORKING",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "filled": "0",
+      "notional": "0",
+      "open": "7160",
+      "remaining": "3.58",
+      "status": "WORKING",
+      "symbol": "HYPEUSDT"
+    },
+    {
+      "filled": "0",
+      "notional": "0",
+      "open": "2540",
+      "remaining": "1.27",
+      "status": "WORKING",
+      "symbol": "SOXSUSDT"
+    }
+  ],
+  "after": [
+    {
+      "filled": "0.01",
+      "notional": "20",
+      "open": "0",
+      "remaining": "1.86",
+      "status": "EXPIRED",
+      "symbol": "ETHUSDT"
+    },
+    {
+      "filled": "0",
+      "notional": "0",
+      "open": "0",
+      "remaining": "1.32",
+      "status": "EXPIRED",
+      "symbol": "SOLUSDT"
+    },
+    {
+      "filled": "0",
+      "notional": "0",
+      "open": "0",
+      "remaining": "3.58",
+      "status": "EXPIRED",
+      "symbol": "HYPEUSDT"
+    },
+    {
+      "filled": "0",
+      "notional": "0",
+      "open": "0",
+      "remaining": "1.27",
+      "status": "EXPIRED",
+      "symbol": "SOXSUSDT"
+    }
+  ],
+  "expired": {
+    "expired": 4
+  }
+}

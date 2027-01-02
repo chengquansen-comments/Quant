@@ -1,0 +1,96 @@
+{
+  "strategy": "Z8.MS275E@0.1.0",
+  "simulation": true,
+  "orders_enabled": false,
+  "run": "20270102T031232.176757Z",
+  "criteria_sha": "4a79cdd6acc7fc71b61d4ee026718be2b0e45136cda27ed6a901ee929475654b",
+  "workspace_source": "c7afd339afe38a7f97673e2cd42ec7041cb37aba4f4d334fb61c1a53d749f287",
+  "original_failures": [
+    "missing cross-sleeve diagnostic",
+    "second writer accepted",
+    "missing standalone executable",
+    "initial build contained an unused local variable"
+  ],
+  "cold_hdd": {
+    "outcome": "timeout",
+    "deadline_s": 180,
+    "passed_before_timeout": {
+      "TestPortfolioSystemOneWriterRecovery": 14.64,
+      "TestPortfolioSystemFourLegPaperLifecycle": 16.23,
+      "TestPortfolioSystemUnknownOrderRecovery": 15.44,
+      "TestPortfolioSystemExpiryByExchangeCreation": 15.37,
+      "TestPortfolioSystemReplacementAndRestart": 14.74,
+      "TestPortfolioSystemCoverageAndNoDoubleCount": 14.16,
+      "TestPortfolioSystemNoChatEndToEnd": 14.95,
+      "TestPortfolioSystemDisabledThirdAndObligations": 14.46,
+      "TestPortfolioSystemIsolatedInstall": 20.6,
+      "TestPortfolioSystemConcurrentManualConfirm": 14.28,
+      "TestPortfolioSystemCrossSleeveRecall": 13.84,
+      "TestPortfolioSystemAgentOfflineAndRestart": 14.86
+    },
+    "failed_log_sha256": "1b12658d03ab816689c7cb636e7bd0d7378f737f7f4e071bb0ae80edffc2244b"
+  },
+  "cold_ssd": {
+    "outcome": "passed",
+    "deadline_s": 600,
+    "install": {
+      "archive": "31dd06459b46c37f442dd519e4a0c01101c744fee36cfb993aa65d877f78a185",
+      "executable": "35d3b660e31cfe313663cea0599d0baf08b517f8490c3df1d7e2bdfc1b9cb97d",
+      "strategy": "Z8.MS275E@0.1.0",
+      "go": "go1.26.4",
+      "python": "3.11.4",
+      "platform": "windows/amd64",
+      "numpy": "1.26.4",
+      "files": 352,
+      "cases": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemConcurrentManualConfirm",
+        "TestPortfolioSystemCoverageAndNoDoubleCount",
+        "TestPortfolioSystemCrossSleeveRecall",
+        "TestPortfolioSystemDailyWithoutChat",
+        "TestPortfolioSystemDisabledThirdAndObligations",
+        "TestPortfolioSystemExpiryByExchangeCreation",
+        "TestPortfolioSystemFourLegPaperLifecycle",
+        "TestPortfolioSystemIsolatedInstall",
+        "TestPortfolioSystemMissingSettlementStops",
+        "TestPortfolioSystemNoChatEndToEnd",
+        "TestPortfolioSystemOneWriterRecovery",
+        "TestPortfolioSystemReplacementAndRestart",
+        "TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "TestPortfolioSystemShortCloseAndHoliday",
+        "TestPortfolioSystemUnknownOrderRecovery"
+      ],
+      "clean": true,
+      "orders_enabled": false,
+      "system_log": "8ff4b41ae4ecc5094713ed056f6608d4c56ce783b07fad12d0a2748194cc308f",
+      "offline": true
+    },
+    "case_elapsed_s": {
+      "TestPortfolioSystemOneWriterRecovery": 0.83,
+      "TestPortfolioSystemFourLegPaperLifecycle": 1.79,
+      "TestPortfolioSystemUnknownOrderRecovery": 0.88,
+      "TestPortfolioSystemExpiryByExchangeCreation": 0.85,
+      "TestPortfolioSystemReplacementAndRestart": 0.83,
+      "TestPortfolioSystemCoverageAndNoDoubleCount": 0.81,
+      "TestPortfolioSystemNoChatEndToEnd": 0.8,
+      "TestPortfolioSystemDisabledThirdAndObligations": 0.8,
+      "TestPortfolioSystemIsolatedInstall": 5.37,
+      "TestPortfolioSystemConcurrentManualConfirm": 0.82,
+      "TestPortfolioSystemCrossSleeveRecall": 0.72,
+      "TestPortfolioSystemAgentOfflineAndRestart": 0.8,
+      "TestPortfolioSystemShortCloseAndHoliday": 0.84,
+      "TestPortfolioSystemReplayFromFlatTwoSeeds": 1.29,
+      "TestPortfolioSystemMissingSettlementStops": 0.84,
+      "TestPortfolioSystemDailyWithoutChat": 0.83
+    }
+  },
+  "parity_scope": "three synthetic closes and one zero-inventory independent replay",
+  "matching_state_sha256": {
+    "2026-12-31": "f6f5f70a2df09a3bdd46dafa6f15e18a920fb939244f9d210f8a3d4ec9971385",
+    "2027-01-04": "fab1d884237f817b6d7ca870a73fa5c83b0f3e5ee5cb0466dbe15c694ecf780c",
+    "2027-01-05": "f879389ef0ca11f60313bf4f669eb08181b98ea7dcbf0abfa1d7326054ea83a2"
+  },
+  "matching_flat_replay_sha256": "4feb59b862abb568fd7fb5196849e83c72d5b85dc5409d5828014fde2c486f93",
+  "browser_sha256": "05bb6ead1062a8e5e8c88aa7733a295166435f291e7473d2023eddb80155b4c6",
+  "screenshot_sha256": "6d2fc62d43a2aff1f6fc28ef58abc88a233bed1c7b9d8f76b9ead37377660ff3"
+}

@@ -13,10 +13,13 @@ import sys
 import time
 
 from .evidence import digest, read, require, verify_parity
+from .install import inspect_archive
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 SETTINGS = ROOT / "coordination/portfolio-workbench/success-criteria.json"
+ARCHIVE = SETTINGS.parent / "release/paper-source.zip"
+INSTALL_CASE = "system:TestPortfolioSystemIsolatedInstall"
 HOME = ROOT / "data/local/portfolio-development"
 WEB = ROOT / "web-frontend"
 PACKAGES = [
@@ -104,6 +107,8 @@ def fingerprint():
     h = hashlib.sha256()
     globs = (
         "coordination/portfolio-workbench/success-criteria.json",
+        "coordination/portfolio-workbench/release/paper-source.*",
+        "cmd/portfolio-paper/*.go",
         "scripts/portfolio_loop/*",
         "scripts/check-portfolio-loop.ps1",
         "web-frontend/src/features/accounts/*",
@@ -165,7 +170,8 @@ def free_resources():
                 except (psutil.NoSuchProcess, psutil.AccessDenied):
                     continue
                 if any(
-                    x in cmd for x in ("research", "multiprocessing.spawn", "backtest", "tools.soxs_template")
+                    x in cmd
+                    for x in ("research", "multiprocessing.spawn", "backtest", "tools.soxs_template")
                 ):
                     busy.append("python-job")
         ram = psutil.virtual_memory().available // (1024**2)
@@ -228,6 +234,32 @@ def consume_go(output, expected):
         if results.get(parent) != "fail":
             results[parent] = action
     return results
+
+
+def isolated_proof(c, receipt, log):
+    lock, checksum = inspect_archive(ARCHIVE, ROOT)
+    require(
+        receipt["archive"] == checksum
+        and receipt["strategy"] == c["strategy"]
+        and receipt["clean"] is True
+        and receipt["orders_enabled"] is False
+        and receipt["go"] == lock["go"]
+        and receipt["platform"] == lock["platform"],
+        "isolated release mismatch",
+    )
+    require(receipt["system_log"] == digest(log), "isolated log changed")
+    expected = {key for item in c["system"] for key in item["checks"]}
+    require(sorted(receipt["cases"]) == sorted(k.split(":", 1)[1] for k in expected), "isolated coverage")
+    text = log.read_text(encoding="utf-8")
+    require(consume_go(text, expected) == dict.fromkeys(expected, "pass"), "incomplete installed cases")
+    results = [json.loads(line) for line in text.splitlines() if line.startswith("{")]
+    require(all(r["Action"] not in ("fail", "skip") for r in results), "installed case failed or skipped")
+    require(
+        {r["Package"] for r in results if r["Action"] == "pass" and "Test" not in r}
+        == {"quantsaas/internal/saas/api", "quantsaas/internal/saas/portfoliopaper"},
+        "incomplete packages",
+    )
+    return lock
 
 
 class Round:
@@ -295,15 +327,39 @@ class Round:
         scenarios = {k.split(":", 1)[1] for k in self.must if k.startswith("system:")}
         require(all(re.fullmatch(r"Test[A-Za-z0-9_]+", n) for n in names), "invalid test selector")
         rc, out = self.run(
-            "go", self.gocmd + ["-json", *PACKAGES, "-run", "^(TestPortfolioLoop.*|" + "|".join(sorted(names | scenarios)) + ")$"]
+            "go",
+            self.gocmd
+            + [
+                "-json",
+                *PACKAGES,
+                "-run",
+                "^(TestPortfolioLoop.*|" + "|".join(sorted(names | scenarios)) + ")$",
+            ],
         )
         self.events.update(consume_go(out, self.must))
-        extra = [json.loads(line) for line in out.splitlines() if line.startswith("{") and "TestPortfolioLoop" in line]
-        loop_cases = {r["Test"] for r in extra if r.get("Test", "").startswith("TestPortfolioLoop") and r["Action"] == "pass" and "/" not in r["Test"]}
-        require(loop_cases and not any(r["Action"] == "skip" for r in extra), "portfolio loop case absent or skipped")
+        extra = [
+            json.loads(line)
+            for line in out.splitlines()
+            if line.startswith("{") and "TestPortfolioLoop" in line
+        ]
+        loop_cases = {
+            r["Test"]
+            for r in extra
+            if r.get("Test", "").startswith("TestPortfolioLoop")
+            and r["Action"] == "pass"
+            and "/" not in r["Test"]
+        }
+        require(
+            loop_cases and not any(r["Action"] == "skip" for r in extra),
+            "portfolio loop case absent or skipped",
+        )
         require(rc == 0, "targeted go tests failed")
         require({k for k in self.must if k.startswith("go:")} <= self.events.keys(), "missing Go tests")
-        return dict(tests=len(names), loop_cases=sorted(loop_cases), system_cases_run=sum(k.startswith("system:") for k in self.events))
+        return dict(
+            tests=len(names),
+            loop_cases=sorted(loop_cases),
+            system_cases_run=sum(k.startswith("system:") for k in self.events),
+        )
 
     def python(self):
         import unittest
@@ -342,7 +398,8 @@ class Round:
             result = unittest.TextTestRunner(stream=log, resultclass=Observe, verbosity=2).run(suite)
         self.events.update(seen)
         require(
-            result.wasSuccessful() and not result.skipped and result.testsRun > 0, "unittest failure or skip"
+            result.wasSuccessful() and not result.skipped and result.testsRun > 0,
+            "unittest failure or skip",
         )
         require({k for k in self.must if k.startswith("py:")} <= seen.keys(), "missing Python tests")
         return dict(tests=result.testsRun, skipped=len(result.skipped))
@@ -358,7 +415,9 @@ class Round:
         return {"contracts": 3}
 
     def frontend(self, tool, *args):
-        js = {"tsc": "typescript/bin/tsc", "eslint": "eslint/bin/eslint.js", "vite": "vite/bin/vite.js"}[tool]
+        js = {"tsc": "typescript/bin/tsc", "eslint": "eslint/bin/eslint.js", "vite": "vite/bin/vite.js"}[
+            tool
+        ]
         self.execute(tool, ["node", str(WEB / "node_modules" / js), *args], WEB)
         if tool == "vite":
             require(
@@ -377,7 +436,9 @@ class Round:
         require((self.path / "dist/tests/portfolio-loop.html").is_file(), "fixture build absent")
         overlay = {
             "Replace": {
-                str(ROOT / "internal/saas/api/workbench_browser_test.go"): str(HERE / "loopback_test.go.txt")
+                str(ROOT / "internal/saas/api/workbench_browser_test.go"): str(
+                    HERE / "loopback_test.go.txt"
+                )
             }
         }
         write(self.path / "overlay.json", overlay)
@@ -414,6 +475,46 @@ class Round:
             "test server missing confirmation",
         )
         return dict(desktop=1360, mobile=390, scope="simulated_loopback")
+
+    def isolated(self):
+        # An explicitly supplied cold-install checkpoint can resume a run.
+        # It must contain the binary, exact input tree and real Go JSON event log.
+        external = self.env.get("PORTFOLIO_CLEAN_CHECKPOINT")
+        if external:
+            target = Path(external).resolve(strict=True)
+        else:
+            target = Path(os.environ["LOCALAPPDATA"]) / "QuantSaaS" / "paper-lab" / self.path.name
+            require(target.anchor and Path(target.anchor).is_dir(), "missing install drive")
+            self.execute(
+                "installer",
+                [
+                    sys.executable,
+                    "-I",
+                    "-B",
+                    str(HERE / "install.py"),
+                    "--archive",
+                    str(ARCHIVE),
+                    "--target",
+                    str(target),
+                ],
+                timeout=1500,
+                marker="CLEAN PAPER PASS 16",
+            )
+        proof = read(target / "verified.json")
+        private_log = self.path / "isolated.log"
+        shutil.copyfile(target / "system.log", private_log)
+        lock = isolated_proof(self.c, proof, private_log)
+        require(digest(target / "app/portfolio-paper.exe") == proof["executable"], "paper binary changed")
+        for name, sha in lock["release"].items():
+            require(digest(target / "app" / name) == sha, "installed file changed " + name)
+        require((target / "acceptance-state/isolated.db").is_file(), "missing persistent test state")
+        # Never substitute installed tests for missing source tests.
+        for case in proof["cases"]:
+            key = "system:" + case
+            if key != INSTALL_CASE:
+                require(self.events.get(key) == "pass", "missing workspace case " + case)
+        self.events[INSTALL_CASE] = "pass"
+        return proof
 
     def fullgo(self):
         packages = set(self.execute("list", ["go", "list", "./..."]).splitlines())
@@ -463,6 +564,7 @@ class Round:
             if self.full and not any(v != "pass" for v in self.events.values()):
                 self.check("resources:all", free_resources)
                 if self.events["resources:all"] == "pass":
+                    self.check("install:clean", self.isolated)
                     self.check("full:test", self.fullgo)
         if fingerprint() != self.before:
             self.events["sources:changed"] = "fail"
@@ -497,7 +599,12 @@ def summary(c, result):
         print("UNVERIFIED: run dev")
         return
     print(
-        result["run"], result["profile"], "dev_pass", result["dev_pass"], "system_pass", result["system_pass"]
+        result["run"],
+        result["profile"],
+        "dev_pass",
+        result["dev_pass"],
+        "system_pass",
+        result["system_pass"],
     )
     for group in ("development", "system"):
         for v in result[group]:
@@ -527,9 +634,17 @@ def fresh(c):
         r = read(path)
     except (OSError, ValueError):
         return None
-    if not isinstance(r, dict) or r.get("source") != fingerprint() or r.get("criteria_sha") != digest(SETTINGS):
+    if (
+        not isinstance(r, dict)
+        or r.get("source") != fingerprint()
+        or r.get("criteria_sha") != digest(SETTINGS)
+    ):
         return None
-    if r.get("version") != c["version"] or r.get("profile") not in ("dev", "full") or not isinstance(r.get("events"), dict):
+    if (
+        r.get("version") != c["version"]
+        or r.get("profile") not in ("dev", "full")
+        or not isinstance(r.get("events"), dict)
+    ):
         return None
     verified = inspect_result(c, r["events"], r["profile"] == "full")
     if any(k not in r or r[k] != v for k, v in verified.items()):
@@ -538,6 +653,13 @@ def fresh(c):
         try:
             verify_parity(ROOT, c)
         except (OSError, ValueError, KeyError):
+            return None
+    if r["system_pass"]:
+        try:
+            if r["events"].get("install:clean") != "pass" or Path(r["run"]).name != r["run"]:
+                return None
+            isolated_proof(c, r["stats"]["install:clean"], HOME / r["run"] / "isolated.log")
+        except (OSError, ValueError, KeyError, TypeError):
             return None
     return r
 
@@ -568,8 +690,10 @@ def main():
     until = time.monotonic() + a.minutes * 60
     with lock():
         while True:
-            require(config == (digest(SETTINGS), digest(HERE / "run.py"), digest(HERE / "evidence.py")),
-                    "验收清单或执行器已更新，请重新启动循环")
+            require(
+                config == (digest(SETTINGS), digest(HERE / "run.py"), digest(HERE / "evidence.py")),
+                "验收清单或执行器已更新，请重新启动循环",
+            )
             r = Round(c, a.action in ("full", "watch")).cycle()
             summary(c, r)
             print(next_task(c, r), flush=True)

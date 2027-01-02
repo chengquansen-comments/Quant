@@ -2,7 +2,7 @@
 
 2027-01-02，北京时间。依据用户选定的目标，在不启动生产服务、也不使用真实账户或密钥的环境中检查平台独立检阅、人工确认、模拟委托、到期和对账。正式经济版本保持 Z8.MS275E@0.1.0，原倍率 1.075，主成本。没有调整策略参数或重写接管账本。
 
-[开发循环入口](README.md) · [不变的验收清单](success-criteria.json) · [逐轮证据](evidence/ten-loops.json) · [本轮结果](evidence/latest.json) · [下一任务](task-queue.json)
+[开发循环入口](README.md) · [不变的验收清单](success-criteria.json) · [逐轮证据](evidence/ten-loops.json) · [十轮结果](evidence/ten-completion.json) · [当时的队列](evidence/ten-queue.json) · [后续 S06 交付](s06.md)
 
 ## 结论
 

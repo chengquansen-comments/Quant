@@ -203,7 +203,7 @@ func (s *Service) advance(id uint, u Update, expire bool) (Record, error) {
 		return Record{}, invalid
 	}
 	var r Record
-	err := s.db.Transaction(func(tx *gorm.DB) error {
+	err := s.write(s.db, func(tx *gorm.DB) error {
 		var line Instruction
 		if e := tx.Where("id = ? AND partition = ?", id, s.id).Take(&line).Error; e != nil {
 			return e

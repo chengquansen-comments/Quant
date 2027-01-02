@@ -123,6 +123,7 @@ func (a portfolioOwner) paper(tx *gorm.DB, key, preview string) (*positionbasis.
 
 // Explicitly injected isolated services must never fall back to a disk projection.
 type portfolioSource interface {
+	Fence(*gorm.DB) error
 	StagePaper(*gorm.DB, store.PortfolioPaperBatch, positionbasis.Review) error
 	ReviewFrame(context.Context, *gorm.DB, uint, int64, positionbasis.Selection) (positionbasis.Frame, error)
 }
@@ -201,6 +202,11 @@ func registerPortfolioReview(parent *gin.RouterGroup, db *store.DB, hub any, roo
 			var conflict string
 			reject := func(msg string) error { conflict = msg; return errors.New("review conflict") }
 			err = tx.Transaction(func(t *gorm.DB) error {
+				if source, ok := hub.(portfolioSource); ok {
+					if e := source.Fence(t); e != nil {
+						return reject("模拟写入权限已切换，请刷新")
+					}
+				}
 				row, view, e := a.current(t, f, action != "current")
 				if e != nil {
 					return e

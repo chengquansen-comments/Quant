@@ -1,12 +1,12 @@
 {
-  "run": "20270102T023349.072569Z",
+  "run": "20270102T031232.176757Z",
   "version": "portfolio-dev-loop@1.0.0",
   "criteria_sha": "4a79cdd6acc7fc71b61d4ee026718be2b0e45136cda27ed6a901ee929475654b",
-  "source": "06a0840d58ffc7a8227bcc973574ae9ead8063765654112eeef93cce863a9625",
+  "source": "c7afd339afe38a7f97673e2cd42ec7041cb37aba4f4d334fb61c1a53d749f287",
   "profile": "full",
   "dev_pass": true,
-  "system_pass": false,
-  "next": "S05",
+  "system_pass": true,
+  "next": null,
   "orders_enabled": false,
   "live_authorized": false,
   "development": [
@@ -113,21 +113,16 @@
     {
       "id": "S05",
       "title": "第三仓及完整工具覆盖",
-      "status": "pending",
+      "status": "pass",
       "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemCrossSleeveRecall"
-      ]
+      "missing": []
     },
     {
       "id": "S06",
       "title": "干净环境交付与平台验收",
-      "status": "pending",
+      "status": "pass",
       "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemIsolatedInstall",
-        "system:TestPortfolioSystemOneWriterRecovery"
-      ]
+      "missing": []
     }
   ],
   "failed_checks": [],
@@ -151,7 +146,7 @@
         "TestPortfolioLoopDecisionClock",
         "TestPortfolioLoopNativeReceipt"
       ],
-      "system_cases_run": 13
+      "system_cases_run": 15
     },
     "suite:python": {
       "tests": 43,
@@ -167,6 +162,38 @@
     },
     "full:test": {
       "packages": 221
+    },
+    "install:clean": {
+      "archive": "31dd06459b46c37f442dd519e4a0c01101c744fee36cfb993aa65d877f78a185",
+      "executable": "35d3b660e31cfe313663cea0599d0baf08b517f8490c3df1d7e2bdfc1b9cb97d",
+      "strategy": "Z8.MS275E@0.1.0",
+      "go": "go1.26.4",
+      "python": "3.11.4",
+      "platform": "windows/amd64",
+      "numpy": "1.26.4",
+      "files": 352,
+      "cases": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemConcurrentManualConfirm",
+        "TestPortfolioSystemCoverageAndNoDoubleCount",
+        "TestPortfolioSystemCrossSleeveRecall",
+        "TestPortfolioSystemDailyWithoutChat",
+        "TestPortfolioSystemDisabledThirdAndObligations",
+        "TestPortfolioSystemExpiryByExchangeCreation",
+        "TestPortfolioSystemFourLegPaperLifecycle",
+        "TestPortfolioSystemIsolatedInstall",
+        "TestPortfolioSystemMissingSettlementStops",
+        "TestPortfolioSystemNoChatEndToEnd",
+        "TestPortfolioSystemOneWriterRecovery",
+        "TestPortfolioSystemReplacementAndRestart",
+        "TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "TestPortfolioSystemShortCloseAndHoliday",
+        "TestPortfolioSystemUnknownOrderRecovery"
+      ],
+      "clean": true,
+      "orders_enabled": false,
+      "system_log": "8ff4b41ae4ecc5094713ed056f6608d4c56ce783b07fad12d0a2748194cc308f",
+      "offline": true
     }
   }
 }

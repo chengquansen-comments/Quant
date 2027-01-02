@@ -71,6 +71,11 @@ func (f *isolatedFeed) Read(_ context.Context, scope pp.Scope, day string, now t
 }
 func (f *isolatedFeed) attach(t *testing.T, n *pp.Native) {
 	t.Helper()
+	if f.Service != nil {
+		if e := f.Release(); e != nil {
+			t.Fatal(e)
+		}
+	}
 	srv, err := pp.New(f.db.DB, n, f.scope, f, func() time.Time { return f.now })
 	if err != nil {
 		t.Fatal(err)

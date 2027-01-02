@@ -25,6 +25,9 @@ func (s *Service) Instructions() ([]Instruction, error) {
 
 // The approval and its intents commit atomically. This queue has no exchange transport.
 func (s *Service) StagePaper(tx *gorm.DB, b store.PortfolioPaperBatch, p pb.Review) error {
+	if e := s.Fence(tx); e != nil {
+		return e
+	}
 	if b.ID == 0 || b.UserID != s.scope.User || b.AccountUID != s.scope.UID || p.Registration != s.scope.Registration || p.Strategy != s.scope.Strategy || p.OrdersEnabled || p.PreviewID != b.PreviewID || p.Policy.Mode != pb.Manual {
 		return invalid
 	}

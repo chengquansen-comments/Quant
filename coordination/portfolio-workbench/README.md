@@ -1,6 +1,8 @@
 # QuantSaaS 组合调仓开发循环
 
-最近一批为[十轮开发记录及代码索引](ten-loops.md)。当前隔离工作区开发验收已通过，系统场景完成 13/16 个。跨仓回收、隔离安装和单一写入方恢复仍待验证。实盘和原定时检阅未切换。
+最新进度见 [S05–S06 验收及安装说明](s06.md)。在[前十轮](ten-loops.md)基础上完成跨仓回收、隔离安装和单一写入方恢复。开发验收 10/10，系统场景 16/16，均限隔离模拟。正式检阅和实盘未切换。
+
+[模拟版源码包](release/paper-source.zip) · [校验摘要](release/paper-source.sha256) · [安装器](../../scripts/portfolio_loop/install.py) · [逐项证据](evidence/s06.json)
 
 最终成功标准由用户确认。关闭 Codex 对话后，平台能独立完成仓位检阅、人工确认、模拟委托、到期核销和逐笔对账。真实委托、自动交易和资金划拨不在本次授权范围。任何一轮通过都不改变实盘权限。
 
@@ -44,4 +46,4 @@ watch 只负责检查和排队，代码修改由开发者或当前获授权的 C
 - [资金与压力修复](../../internal/quant/positionbasis/review_risk.go) · [风险回归用例](../../internal/quant/positionbasis/loop_acceptance_test.go) · [模拟批次隔离用例](../../internal/saas/api/handler_portfolio_review_test.go)
 - [工作台前后端说明](../../reports/z8/portfolio-workbench-v2/README.md) · [原实施计划](../../reports/z8/ms275e-quantsaas-implementation-20270102.md)
 
-本次为现有 Quant 工作区的增量。冻结研究、原生源码及本地依赖仍需单独核实，不能以当前工作区通过代替干净部署。证据复核只读取受控历史文件，不重跑多轮回测，也不把历史一致性视为实盘收益保证。
+工作区开发循环和独立演示包分开验收。研究工具及封存数据仅用于工作区复核，独立安装采用受控源码清单和固定合成样例。研究结果与平台运行能力分开评价，均不推导实盘收益或授权。

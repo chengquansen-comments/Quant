@@ -1,29 +1,9 @@
 {
-  "run": "20270102T023349.072569Z",
-  "source": "06a0840d58ffc7a8227bcc973574ae9ead8063765654112eeef93cce863a9625",
+  "run": "20270102T031232.176757Z",
+  "source": "c7afd339afe38a7f97673e2cd42ec7041cb37aba4f4d334fb61c1a53d749f287",
   "objective": "关闭对话后平台独立检阅、人工确认、模拟委托和到期对账。只在隔离环境验收，实盘单独授权。",
-  "current": "S05 · 第三仓及完整工具覆盖 · 验证双核与第三仓的资金义务，对暂未开放标的明确阻断；第三仓单独验收后才允许模拟新开。 · 三仓测试覆盖旧仓未退、在途、双核同时缺口和已禁用标的；BZ 不得擅自新开，已存在的义务继续受控。",
-  "active": "S05",
-  "remaining": [
-    {
-      "id": "S05",
-      "title": "第三仓及完整工具覆盖",
-      "status": "pending",
-      "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemCrossSleeveRecall"
-      ]
-    },
-    {
-      "id": "S06",
-      "title": "干净环境交付与平台验收",
-      "status": "pending",
-      "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemIsolatedInstall",
-        "system:TestPortfolioSystemOneWriterRecovery"
-      ]
-    }
-  ],
+  "current": "已达到定义范围。保持只读，不自动开放真实交易。",
+  "active": null,
+  "remaining": [],
   "orders_enabled": false
 }
