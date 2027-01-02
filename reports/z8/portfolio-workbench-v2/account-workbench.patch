@@ -1,0 +1,16 @@
+--- a/web-frontend/src/features/accounts/AccountHoldingsPage.tsx
++++ b/web-frontend/src/features/accounts/AccountHoldingsPage.tsx
+@@ -4,5 +4,5 @@
+ import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+ import { Card } from '../../shared/ui/Card'
+-import { PositionBasisCard } from './PositionBasisCard'
++import { PortfolioWorkbench } from './PortfolioWorkbench'
+ import { AgentSwitch } from '../../shared/ui/AgentSwitch'
+ import { defaultAgentExchanges } from '../../shared/ui/agentSwitchConfig'
+@@ -94,5 +94,5 @@
+   </div>
+   {refreshError instanceof Error ? <p role="alert" className="text-sm text-rose-300">请求同步持仓失败：{refreshError.message}</p> : null}
+-  {(!exchange || exchange === 'binance') && (!account || account === 'UNIFIED') && <PositionBasisCard />}
++  {(!exchange || exchange === 'binance') && (!account || account === 'UNIFIED') && <PortfolioWorkbench />}
+   <Card className="p-5">
+    <div className="flex flex-wrap items-end gap-4">

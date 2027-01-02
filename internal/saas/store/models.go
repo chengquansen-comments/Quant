@@ -349,6 +349,7 @@ type HKIPOUnlistedSubscription struct {
 func allModels() []any {
 	return []any{
 		&User{},
+		&PortfolioFundingRevision{}, &PortfolioCapitalMark{}, &PortfolioPaperBatch{},
 		&StrategyTemplate{},
 		&StrategyTemplateTombstone{},
 		&GeneRecord{},

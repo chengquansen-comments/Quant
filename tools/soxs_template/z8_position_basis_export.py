@@ -108,10 +108,10 @@ def local_owner():
     return owner,bindings.pop()
 
 
-def publish(path, curve=None):
+def publish(path, curve=None, *, builder=position_frame):
     h.rv.selected()
     owner, uid = local_owner()
-    frame = position_frame(path, curve)
+    frame = builder(path, curve)
     h.check(local_owner() == (owner,uid), "同步期间账户变化")
     h.rv.snapshot(path,h.rv.account.now())
     out = DEST / f"{owner}-{uid}.json"

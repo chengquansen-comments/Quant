@@ -40,16 +40,17 @@ type Leg struct {
 	Pending string `json:"pending"` // signed, unfilled only
 }
 type Frame struct {
-	Version      string  `json:"version"`
-	Strategy     string  `json:"strategy"`
-	Registration string  `json:"registration"`
-	Receipt      string  `json:"receipt"`
-	Day          string  `json:"day"`
-	AsOf         int64   `json:"as_of_ms"`
-	Equity       string  `json:"actual_equity"`
-	Available    string  `json:"available_usdt"`
-	Curve        []Close `json:"curve"`
-	Legs         []Leg   `json:"legs"`
+	Version      string        `json:"version"`
+	Strategy     string        `json:"strategy"`
+	Registration string        `json:"registration"`
+	Receipt      string        `json:"receipt"`
+	Day          string        `json:"day"`
+	AsOf         int64         `json:"as_of_ms"`
+	Equity       string        `json:"actual_equity"`
+	Available    string        `json:"available_usdt"`
+	Curve        []Close       `json:"curve"`
+	Legs         []Leg         `json:"legs"`
+	Review       *ReviewInputs `json:"review,omitempty"`
 }
 type ResultLeg struct {
 	Leg
