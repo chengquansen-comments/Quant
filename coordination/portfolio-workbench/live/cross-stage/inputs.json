@@ -1,0 +1,25 @@
+{
+  "base": "31dd06459b46c37f442dd519e4a0c01101c744fee36cfb993aa65d877f78a185",
+  "typescript": {
+    "version": "6.0.3",
+    "resolved": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+    "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="
+  },
+  "overlay": {
+    "internal/protocol/batch_limit.go": "3fd840175f27d15314219fcf596a521457a3efb8e82fc4a905bd9b9bcbf96a0f",
+    "internal/agent/exchange/batch_guard.go": "ace98614584213b7c3d128a698178b9c35e0a634caee7cdfeddf506b07205d36",
+    "internal/saas/rebalance/approval.go": "da09cef6f432878d30b68019c64c64acc92676fff4225b1ae05ba7713df8678a",
+    "internal/saas/rebalance/archive.go": "2c52b3cb5722b858f05840a5ed1c2990349c2cd93fb982425ee12f8ee1e5c6e0",
+    "internal/saas/rebalance/archive_test.go": "2115007ed0530c2d3dff5b97571b52d419b8b2bd4a8d3088f491ac5761fcd054",
+    "internal/saas/rebalance/ledger.go": "7bbbcb4dc2c6393ec18b593ebd3950c846e70293dddc992868bb768620a69e88",
+    "internal/saas/rebalance/settlement.go": "c20f7065790fe77801d82259c35d45afcab43cb4bc910fc6acad4afebe840f2d",
+    "internal/saas/api/live_approval_test.go": "23baf395be2e1653cede0b74e9ed65824133c9d7c9e9ab7646dda3cbb4949839",
+    "internal/saas/api/live_evidence_test.go": "0b7f0fcf4f01e14169b84ee089d584fc9f56f9c8e20f86cbd8457b87ce9a9ee6",
+    "internal/saas/api/live_inputs_test.go": "e81e48678729a71ff5c48e50177c828ce8b0da639c294bf5540c0e395bb3bb81",
+    "internal/saas/api/live_settlement_test.go": "a4ea9bc8ad963fb20bb046327368e866ed570d8f2b5008cb48740e2859a26f42",
+    "web-frontend/tests/live-parity.mjs": "9cf11c82d4aac11f50289252d95c4cf91f599c9db5d16948aee50be17f3b9378",
+    "internal/saas/reviewobserver/compare.go": "386b5c558e1740968a1601bac2e67ec155e26f46ba9b2150f60506e905e1e8c4",
+    "web-frontend/src/features/accounts/positionBasis.ts": "17d341c3e6f767cfbf919ef12b2cdf265f09c9f376cce50f93e625ca44892954",
+    "web-frontend/src/features/accounts/portfolioReview.ts": "1b38268286d157309a74f694f2908822bda7b9a2375a02af365adb5243f2d58f"
+  }
+}

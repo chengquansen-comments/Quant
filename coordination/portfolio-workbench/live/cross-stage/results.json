@@ -1,0 +1,216 @@
+{
+  "cases": [
+    {
+      "case": "TestPortfolioLiveReadOnlySource",
+      "stage": "L1",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveScheduleAndNoProjection",
+      "stage": "L1",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveHistoryCoverage",
+      "stage": "L1",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLivePairedReviews",
+      "stage": "L2",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveDatedCapitalAndRisk",
+      "stage": "L2",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveFrontendParity",
+      "stage": "L2",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveProductionIsolation",
+      "stage": "L3",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveCapabilityMatrix",
+      "stage": "L3",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLivePostgresReservations",
+      "stage": "L3",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveEmergencyStopAndRollback",
+      "stage": "L3",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveExplicitScope",
+      "stage": "L4",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveStaleApprovalAndReplay",
+      "stage": "L4",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveMakerAndUnknownOrder",
+      "stage": "L5",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveActualFillsAndLimits",
+      "stage": "L5",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveTerminalSettlement",
+      "stage": "L6",
+      "status": "pass"
+    },
+    {
+      "case": "TestPortfolioLiveNextReviewNoDuplicate",
+      "stage": "L6",
+      "status": "pass"
+    }
+  ],
+  "corrections": [
+    "calendar boundary expectation",
+    "reserved SQL word",
+    "binding of starting balances to preview",
+    "offline TypeScript cache"
+  ],
+  "criteria_sha": "3faece8950a7c5d2e64e50a313d6150a54f7edf8c24d8268f08a4ab29ffb008f",
+  "development_queue": [],
+  "exchange_writes": 0,
+  "external_queue": [
+    {
+      "reason": "NO_PLATFORM_EVIDENCE",
+      "stage": "L1"
+    },
+    {
+      "reason": "NO_PLATFORM_EVIDENCE",
+      "stage": "L2"
+    },
+    {
+      "reason": "NO_PLATFORM_EVIDENCE",
+      "stage": "L3"
+    },
+    {
+      "reason": "NO_PLATFORM_EVIDENCE",
+      "stage": "L4"
+    },
+    {
+      "reason": "NO_PLATFORM_EVIDENCE",
+      "stage": "L5"
+    },
+    {
+      "reason": "NO_PLATFORM_EVIDENCE",
+      "stage": "L6"
+    }
+  ],
+  "final_exit": 2,
+  "go_discovered": 16,
+  "independent_install_passed": 16,
+  "initial_pg_outcomes": {
+    "TestPortfolioLiveActualFillsAndLimits": "pass",
+    "TestPortfolioLiveCapabilityMatrix": "pass",
+    "TestPortfolioLiveDatedCapitalAndRisk": "pass",
+    "TestPortfolioLiveEmergencyStopAndRollback": "fail",
+    "TestPortfolioLiveExplicitScope": "pass",
+    "TestPortfolioLiveFrontendParity": "pass",
+    "TestPortfolioLiveHistoryCoverage": "pass",
+    "TestPortfolioLiveMakerAndUnknownOrder": "pass",
+    "TestPortfolioLiveNextReviewNoDuplicate": "fail",
+    "TestPortfolioLivePairedReviews": "pass",
+    "TestPortfolioLivePostgresReservations": "fail",
+    "TestPortfolioLiveProductionIsolation": "pass",
+    "TestPortfolioLiveReadOnlySource": "pass",
+    "TestPortfolioLiveScheduleAndNoProjection": "pass",
+    "TestPortfolioLiveStaleApprovalAndReplay": "pass",
+    "TestPortfolioLiveTerminalSettlement": "pass"
+  },
+  "logs": {
+    "case-list.log": "4c9bbab2bce1c31a4b0dc60b88ad3934af0d6b35c493a74d793a2641cbd75e9f",
+    "checks.log": "8a4db965f3b5aa9146fc13187cf088038718fda7b8803accf391db96a1acbeee",
+    "go-list.log": "e4efe564a36ee7d9271daae6f767dc014ae0e30ac5dca8addcf2512dd02f0a63",
+    "go-test.log": "231c08d4bc74f5ea8deaab8421a12647b5990813940089188bc71d88bd3d8649",
+    "guard.log": "0187a9d0f7f7ce8d796579b36c70844ae9ed2bd22be67e2a3e188adc7d1184d3",
+    "isolated-2.log": "7b07e8668ddc8de82a88bebd5f45ce279651ced041a285ab39f396306d61ca6b",
+    "now.log": "e42feb9bf3c9ea5fe5c4bdcfd1e410dc6e264a7ef416dde9961e18f077201cff",
+    "postgres-red.log": "8fe58aab6f0b7aff8ab1bf59dd097df9b47bf03792d974454b6154e35f45659d",
+    "preflight.log": "0159b9d8294cd83df5f57d0ee113954f4d40d4adb97d5d8dc6b43872e7e41260"
+  },
+  "next_production_gate": "L1",
+  "orders_enabled": false,
+  "original_go_guards": 15,
+  "packages": 227,
+  "pg": "isolated_postgresql",
+  "policy": "portfolio-live-loop@1.0.0",
+  "postgres_cases": [
+    "TestPortfolioLiveEmergencyStopAndRollback",
+    "TestPortfolioLiveNextReviewNoDuplicate",
+    "TestPortfolioLivePostgresReservations"
+  ],
+  "preflight_exit": 0,
+  "preflight_pass": true,
+  "production_changed": false,
+  "production_verified": false,
+  "production_verifiers_bound": 0,
+  "protocol": "cross-stage-preflight@1.0.0",
+  "python_tests": 60,
+  "readonly_archive_revalidated": true,
+  "run": "20270102T054259.346272Z",
+  "source": "c79132fc29aa0d19c941f4a6f9e6f1312a96acb158f36f4e2b302736338cbf2e",
+  "stages": [
+    {
+      "id": "L1",
+      "issues": [],
+      "passed": 3,
+      "total": 3
+    },
+    {
+      "id": "L2",
+      "issues": [],
+      "passed": 3,
+      "total": 3
+    },
+    {
+      "id": "L3",
+      "issues": [],
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "id": "L4",
+      "issues": [],
+      "passed": 2,
+      "total": 2
+    },
+    {
+      "id": "L5",
+      "issues": [],
+      "passed": 2,
+      "total": 2
+    },
+    {
+      "id": "L6",
+      "issues": [],
+      "passed": 2,
+      "total": 2
+    }
+  ],
+  "strategy": "Z8.MS275E@0.1.0",
+  "web": {
+    "desktop": 1360,
+    "mobile": 390,
+    "scope": "simulated_loopback"
+  }
+}

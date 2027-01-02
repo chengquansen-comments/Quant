@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('run','status','next','final','watch')]
+    [ValidateSet('run','status','next','preflight','final','watch')]
     [string]$Action='status',
     [ValidateRange(1,480)] [int]$Minutes=30
 )

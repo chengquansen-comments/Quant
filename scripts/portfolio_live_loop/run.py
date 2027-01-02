@@ -12,7 +12,7 @@ from pathlib import Path
 
 from scripts.portfolio_loop import run as paper
 from tools.soxs_template import z8_official_review as registry
-from . import audit
+from . import audit, cross
 
 ROOT = paper.ROOT
 DIR = Path(__file__).resolve().parent
@@ -77,6 +77,11 @@ def snapshot():
         "cmd/review-observer/*.go",
         "cmd/review-pg-probe/*.go",
         "internal/saas/reviewobserver/*.go",
+        "internal/saas/rebalance/*.go",
+        "internal/saas/api/live_*.go",
+        "internal/agent/exchange/batch_guard.go",
+        "internal/protocol/batch_limit.go",
+        "web-frontend/tests/live-parity.mjs",
         "internal/saas/api/*manual*.go",
         "internal/saas/instance/*trading*.go",
         "internal/saas/cron/*.go",
@@ -206,48 +211,18 @@ def proofs(c, log, seal):
 
 
 def guards(c, path):
-    env = dict(
-        os.environ,
-        GOMAXPROCS="2",
-        OPENBLAS_NUM_THREADS="1",
-        OMP_NUM_THREADS="1",
-        PORTFOLIO_AUDIT_ONLY="1",
-        PYTHONDONTWRITEBYTECODE="1",
-    )
-    packages = list(c["probes"])
-    names = [name for names in c["probes"].values() for name in names] + [
-        n for g in c["gates"] for n in g["cases"]
-    ]
-
-    def execute(label, cmd):
-        with (path / (label + ".log")).open("wb") as out:
-            result = subprocess.run(
-                cmd, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT, env=env, timeout=420
-            )
-        return result.returncode
-
-    paper.free_resources()
-    code = execute(
-        "guard",
-        [
-            "go",
-            "test",
-            "-p",
-            "1",
-            "-json",
-            "-count=1",
-            "-run",
-            "^(" + "|".join(names) + ")$",
-            *["./" + p for p in packages],
-        ],
-    )
     text = (path / "guard.log").read_text(encoding="utf8")
-    audit.need(code == 0, "GUARD_PROCESS")
+    paper.free_resources()
     native = path / ("saas-ms275e.exe" if os.name == "nt" else "saas-ms275e")
-    audit.need(
-        execute("build", ["go", "build", "-p", "1", "-o", str(native), "./cmd/saas-ms275e"]) == 0,
-        "NATIVE_BUILD",
-    )
+    with (path / "build.log").open("wb") as log:
+        code = subprocess.run(
+            ["go", "build", "-p", "1", "-o", str(native), "./cmd/saas-ms275e"],
+            cwd=ROOT,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            timeout=420,
+        ).returncode
+    audit.need(code == 0, "NATIVE_BUILD")
     return text, native
 
 
@@ -291,11 +266,11 @@ def observation_digest():
     return h.hexdigest()
 
 
-def evaluate(c, data, tests, identity, now):
+def evaluate(c, data, tests, identity, now, *, independent=False):
     def gate(g):
         ident = g["id"]
-        absent = [n for n in g["cases"] if n not in tests]
-        wrong = [n for n in g["cases"] if n in tests and tests[n] != "pass"]
+        absent = [n for n in g["cases"] if n not in tests or tests[n] == "unbound"]
+        wrong = [n for n in g["cases"] if n in tests and tests[n] not in ("pass", "unbound")]
         if wrong:
             return "fail", "CASE_FAILED_OR_UNBOUND", wrong + absent
         if ident == "L0":
@@ -331,20 +306,41 @@ def evaluate(c, data, tests, identity, now):
         except (KeyError, IndexError, ValueError, TypeError, ArithmeticError, OverflowError, OSError):
             return "fail", "INVALID_RECORD", absent
         if absent:
-            return "pending", "MISSING_VERIFIER", absent
+            return (
+                "pending",
+                (
+                    "MISSING_VERIFIER"
+                    if any(n not in tests for n in absent)
+                    else "UNBOUND_PRODUCTION_RECEIPT"
+                ),
+                absent,
+            )
         return "pass", "VERIFIED", []
 
     rows = []
     for g in c["gates"]:
-        if rows and rows[-1]["status"] != "pass":
-            status, reason, missing = "blocked", "PREREQUISITE", [n for n in g["cases"] if n not in tests]
+        if not independent and rows and rows[-1]["status"] != "pass":
+            status, reason, missing = (
+                "blocked",
+                "PREREQUISITE",
+                [n for n in g["cases"] if tests.get(n) != "pass"],
+            )
         else:
             status, reason, missing = gate(g)
         rows.append(dict(id=g["id"], title=g["title"], status=status, reason=reason, unverified=missing))
     return rows
 
 
-def make(c, rows, run_id, stamp, unittest_count, registered=None):
+def make(c, rows, run_id, stamp, unittest_count, registered=None, development=None, observations=None):
+    engineering = development or {}
+    work = list(engineering.get("work_queue", []))
+    if rows[0]["status"] != "pass":
+        work.insert(0, dict(stage="L0", reason=rows[0]["reason"]))
+    preflight = bool(engineering.get("preflight_pass") and not work)
+    plan = observations or rows
+    waiting = [dict(stage=x["id"], reason=x["reason"]) for x in plan if x["status"] != "pass"]
+    if not preflight and not work:
+        work.append(dict(stage="RUNNER", reason="missing_evidence"))
     remaining = [x for x in rows if x["status"] != "pass"]
     first = next((g for g in c["gates"] if any(x["id"] == g["id"] for x in remaining)), None)
     return dict(
@@ -360,8 +356,19 @@ def make(c, rows, run_id, stamp, unittest_count, registered=None):
         gates=rows,
         remaining=len(remaining),
         next=first["id"] if first else None,
-        task=first["task"] if first else "验收证据齐备。后续每批仍须重新授权。",
-        final_pass=not remaining,
+        task=(
+            "先修复 " + work[0]["stage"] + " " + work[0]["reason"]
+            if work
+            else first["task"]
+            if first
+            else "验收证据齐备。后续每批仍须重新授权。"
+        ),
+        development=engineering,
+        preflight_pass=preflight,
+        work_queue=work,
+        external_queue=waiting,
+        independent=plan,
+        final_pass=not remaining and preflight,
         runner_orders_enabled=False,
         production_switch=False,
     )
@@ -375,9 +382,25 @@ def run():
     stamp = snapshot()
     tested = 0
     base = {}
+    development = None
+    independent = None
     try:
+        raw = source()
+        seen = observation_digest()
+        # Run the entire cross-stage matrix before checking time-dependent
+        # admission, so stale ledgers and missing future fills cannot starve L6.
+        development = cross.collect(c, ROOT, dest, raw)
         suite = subprocess.run(
-            [sys.executable, "-B", "-m", "unittest", "scripts.portfolio_live_loop.test_checks"],
+            [
+                sys.executable,
+                "-B",
+                "-m",
+                "unittest",
+                "scripts.portfolio_live_loop.test_checks",
+                "scripts.portfolio_live_loop.test_cross",
+                "tools.portfolio_observer.test_observer",
+                "tools.portfolio_observer.test_current",
+            ],
             cwd=ROOT,
             capture_output=True,
             timeout=90,
@@ -388,7 +411,7 @@ def run():
         audit.need(
             suite.returncode == 0
             and match
-            and int(match[1]) >= 33
+            and int(match[1]) >= 60
             and b"skipped" not in log
             and b"OK" in log,
             "SELF_CHECK",
@@ -396,7 +419,6 @@ def run():
         tested = int(match[1])
         base["s06"] = previous(c)
         print("核对独立接管账本及当前工作区的只读服务", flush=True)
-        raw = source()
         code, exe = guards(c, dest)
         result = official(c, exe)
         tests = proofs(c, code, raw)
@@ -407,13 +429,14 @@ def run():
                 guard_checks=sum(map(len, c["probes"].values())),
             )
         )
-        seen = observation_digest()
         base["read_only_observer"] = local_observations()
+        base["history_replay"] = cross.verify_recorded_pair()
         data = read(SOURCE) if raw else None
         now = int(time.time() * 1000)
         audit.need(
             source() == raw and stamp == snapshot() and seen == observation_digest(), "INPUT_CHANGED"
         )
+        independent = evaluate(c, data, tests, result, now, independent=True)
         rows = evaluate(c, data, tests, result, now)
         paper.write(
             dest / "binding.json",
@@ -424,6 +447,7 @@ def run():
                 real=raw,
                 observations=seen,
                 go=paper.digest(dest / "guard.log"),
+                matrix=paper.digest(dest / "cross-meta.json"),
                 unit=paper.digest(dest / "checks.log"),
                 native=paper.digest(exe),
                 at=now,
@@ -441,7 +465,7 @@ def run():
             )
             for i, g in enumerate(c["gates"])
         ]
-    r = make(c, rows, rid, stamp, tested, base)
+    r = make(c, rows, rid, stamp, tested, base, development, independent)
     paper.write(dest / "report.json", r)
     paper.write(HOME / "latest.json", r)
     return r
@@ -454,9 +478,7 @@ def latest():
     audit.need(re.fullmatch(r"\d{8}T\d{6}\.\d{6}Z", rid), "RUN_ID")
     d = HOME / rid
     audit.need(
-        r == read(d / "report.json")
-        and r["source"] == snapshot()
-        and r["policy_sha256"] == digest(POLICY),
+        r == read(d / "report.json") and r["source"] == snapshot() and r["policy_sha256"] == digest(POLICY),
         "STALE",
     )
     if r["gates"][0]["status"] != "pass":
@@ -468,13 +490,14 @@ def latest():
     audit.need(
         b["native"] == paper.digest(exe)
         and ("Ran " + str(r["local_checks"]) + " tests").encode() in unit
-        and r["local_checks"] >= 33
+        and r["local_checks"] >= 60
         and b"skipped" not in unit
         and b"OK" in unit,
         "INVALID_BASELINE",
     )
     audit.need(
-        b["source"] == snapshot()
+        b["matrix"] == paper.digest(d / "cross-meta.json")
+        and b["source"] == snapshot()
         and b["real"] == source()
         and b["go"] == paper.digest(d / "guard.log")
         and b["unit"] == paper.digest(d / "checks.log")
@@ -484,7 +507,8 @@ def latest():
     current = official(c)
     audit.need(
         b["observations"] == observation_digest()
-        and local_observations() == r["baseline"]["read_only_observer"],
+        and local_observations() == r["baseline"]["read_only_observer"]
+        and cross.verify_recorded_pair() == r["baseline"]["history_replay"],
         "OBSERVER_CHANGED",
     )
     audit.need(
@@ -496,9 +520,13 @@ def latest():
         "STALE_LEDGER",
     )
     tests = proofs(c, (d / "guard.log").read_text(encoding="utf8"), b["real"])
-    rows = evaluate(c, read(SOURCE) if b["real"] else None, tests, current, b["at"])
+    data = read(SOURCE) if b["real"] else None
+    development = cross.recheck(c, d)
+    independent = evaluate(c, data, tests, current, b["at"], independent=True)
+    rows = evaluate(c, data, tests, current, b["at"])
     audit.need(
-        make(c, rows, rid, r["source"], r["local_checks"], r["baseline"]) == r and b["real"] == source(),
+        make(c, rows, rid, r["source"], r["local_checks"], r["baseline"], development, independent) == r
+        and b["real"] == source(),
         "RECHECK",
     )
     return r
@@ -506,6 +534,13 @@ def latest():
 
 def output(r, action):
     if action != "next":
+        d = r.get("development", {})
+        print(
+            "非交易验收", d.get("passed", 0), "/", d.get("total", 16), "通过" if r.get("preflight_pass") else "待修复"
+        )
+        for v in d.get("stages", []):
+            print(v["id"], v["passed"], "/", v["total"], v["issues"] or "")
+        print("实盘放行")
         for x in r["gates"]:
             print(x["id"], x["status"], x["title"], x["reason"])
         a = r["baseline"].get("read_only_observer")
@@ -523,20 +558,24 @@ def output(r, action):
                 "旧单阻断",
                 a["latest_held"],
             )
-    print(r["next"] or "DONE", r["task"])
+    work = r.get("work_queue", [])
+    print("开发下一项", work[0] if work else "已完成全部非交易检查")
+    print("实盘下一项", r["next"] or "DONE", r["task"])
     print("final_pass", r["final_pass"], "runner_orders_enabled", False)
 
 
 def main():
     p = argparse.ArgumentParser(description="只读核对，永不启用实盘、发送委托或修改定时任务")
-    p.add_argument("action", choices=["run", "status", "next", "final", "watch"])
+    p.add_argument("action", choices=["run", "status", "next", "preflight", "final", "watch"])
     p.add_argument("--minutes", type=int, default=30)
     args = p.parse_args()
     audit.need(__debug__ and ROOT == Path.cwd() and 1 <= args.minutes <= 480, "ENV")
     try:
-        if args.action in ("status", "next", "final"):
+        if args.action in ("status", "next", "preflight", "final"):
             r = latest()
             output(r, args.action)
+            if args.action == "preflight":
+                return 0 if r.get("preflight_pass") and r["gates"][0]["status"] == "pass" else 2
             return 2 if args.action == "final" and not r["final_pass"] else 0
         # Share the original loop lock. The two suites must not compile concurrently.
         end = time.monotonic() + args.minutes * 60
@@ -552,7 +591,11 @@ def main():
                 r = run()
             output(r, args.action)
             if args.action == "run" or r["final_pass"]:
-                return 1 if any(g["status"] == "fail" for g in r["gates"]) else 0
+                return (
+                    1
+                    if not r.get("preflight_pass") or any(g["status"] == "fail" for g in r["gates"])
+                    else 0
+                )
             while time.monotonic() < end:
                 time.sleep(5)
                 if key != observed():
