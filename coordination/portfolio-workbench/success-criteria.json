@@ -1,0 +1,208 @@
+{
+  "version": "portfolio-dev-loop@1.0.0",
+  "strategy": "Z8.MS275E@0.1.0",
+  "registration": "415035a8f0b359939dc2e959a9c3dae3b1a8d3ae41812fa285389347cb6d3d65",
+  "parity": "fa59c3e542b1a2123ab649eca6a13760b076210254e5e01a604df994910192c4",
+  "gates": [
+    {
+      "id": "D01",
+      "title": "指定日空仓重演",
+      "expect": "预热不带持仓，费用与资金费只扣一次。缺日、错版、错规模、未来或重复成交一律阻断；8 万先涨 10% 再跌 5% 等于 83,600。",
+      "checks": [
+        "go:TestPolicyRequiresProofAndStableCapital",
+        "go:TestDatedCompounding",
+        "py:test_flat_and_net",
+        "py:test_mismatched_start",
+        "py:test_cannot_substitute_snapshot_or_precomputed_weights",
+        "py:test_no_lookahead_or_duplicate",
+        "py:test_no_cash_injection"
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "同日资金承接与版本隔离",
+      "expect": "切换仅承接同日核实金额，旧资金版本和跨日交接拒绝使用，不继承旧资格。",
+      "checks": [
+        "go:TestPortfolioWorkbench",
+        "go:TestUnifiedAndSwitch",
+        "py:test_no_reset_or_foreign_state",
+        "py:test_no_rights_from_inventory"
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "真实风险审批",
+      "expect": "真实权益调拨只改变风险口径；可用保证金与压力约束取严。不可报价的新增不得挤占其他可用额度，实仓与在途不释放。",
+      "checks": [
+        "go:TestPolicyRiskAndMarginNeverChangeGoal",
+        "go:TestPolicyCurrentTransferDoesNotResizeDatedTarget",
+        "go:TestPolicyBlockedLegDoesNotSpendNewMargin",
+        "go:TestPolicyBlockedLegDoesNotSpendNewMargin/no_quote",
+        "go:TestPolicyBlockedLegDoesNotSpendNewMargin/side_changed",
+        "go:TestPolicyBlockedLegDoesNotSpendNewMargin/invalid_minimum",
+        "go:TestPolicyBlockedLegDoesNotSpendNewMargin/dust"
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "非策略保留仓",
+      "expect": "同侧数量不超过实仓且符合步长，保留量不被卖出并继续计入压力。",
+      "checks": [
+        "go:TestPolicyNeverSpendsReservedInventory",
+        "py:test_sell_keeps_stock",
+        "py:test_reversals"
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "部分调仓与在途",
+      "expect": "完整净量扣未成一次，本次比例只作用于净量，部分成交后不重复调仓。",
+      "checks": [
+        "go:TestPolicyReplayAndPartial",
+        "go:TestRoundGapTowardsZero",
+        "go:TestRefreshKeepsOriginalSizing",
+        "py:test_partial",
+        "py:test_short",
+        "py:test_duplicate"
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "人工审批隔离",
+      "expect": "拒绝自动模式、越权、旧版和重复提交。模拟批次可复查且无真实下单、持仓或成交副作用。",
+      "checks": [
+        "go:TestPortfolioWorkbench",
+        "go:TestPositionBasisPreview",
+        "go:TestPaperEnvironmentAndLegacyGates",
+        "go:TestMS275EReadOnly",
+        "go:TestPortfolioWorkbench/TestPortfolioPaperHasNoTradingEffects"
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "收盘时钟及原生一致性",
+      "expect": "登记摘要及双成本逐日对照证据匹配。用本轮编译的只读服务和合成账户检查相邻日衔接、乱序、库存和许可。",
+      "checks": [
+        "native:sealed",
+        "go:TestOrderingAndNoCarryFromInventory",
+        "go:TestRecallAndUnsettled",
+        "go:TestSymmetricBasket",
+        "go:TestMS275EMakerAndLots",
+        "go:TestMS275ECalendarAndFees",
+        "py:test_same_step_joins_two_adjacent_sessions",
+        "py:test_wrong_version_stops_before_approval",
+        "py:test_comparison_rejects_drift"
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Maker 与到期保护",
+      "expect": "已有限价接口的单笔防重和终态核对通过。北京时间 08:00 仅处理前一自然日实际创建的已授权加密余量，当日新单、跨日迟到、时间不明不得误撤。V7 另计。",
+      "checks": [
+        "py:test_morning_orders_and_replacements",
+        "py:test_midnight_and_new_year",
+        "py:test_time_must_be_known",
+        "py:test_crypto_preview_and_unchanged_v7",
+        "go:TestManualUMLimitUsesBestBidAndRecoversOneSubmit",
+        "go:TestManualUMCancelsExactWorkingBuyAndReconcilesPartialFills",
+        "go:TestBinanceUnifiedLimitCancelsOnlyVerifiedOrder",
+        "go:TestManualUMReportsReconcilePartialFillAndTerminalState",
+        "go:TestManualSOXSReportsRespectMakerPriceBand"
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "工作台端到端",
+      "expect": "前端校验和构建通过。浏览器实际访问临时 API 与 SQLite，校验资金、风险、保留、份额、刷新防重、缺证、桌面及手机布局。",
+      "checks": [
+        "web:contract",
+        "web:types",
+        "web:lint",
+        "web:build",
+        "ui:loopback"
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "工程回归",
+      "expect": "go list ./... 和 go test ./... 成功。只对当前受检工作区负责，不等同于干净发布包或运行中服务验收。",
+      "checks": [
+        "full:list",
+        "full:test"
+      ]
+    }
+  ],
+  "system": [
+    {
+      "id": "S01",
+      "title": "平台独立同步与每日检阅",
+      "phase": "P1",
+      "task": "用模拟 Agent 取代手工投影文件同步。冷启动后从已有授权收据恢复，05:20 和手动刷新使用同一服务。",
+      "expect": "无对话、无人工导出下完成连续两次新共同日、一次休市、一次重启；零重复入账。离线、错账户、漏页、旧数据与过期必须阻断。",
+      "checks": [
+        "system:TestPortfolioSystemDailyWithoutChat",
+        "system:TestPortfolioSystemAgentOfflineAndRestart",
+        "system:TestPortfolioSystemShortCloseAndHoliday"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "独立入市整段数据生产",
+      "phase": "P2",
+      "task": "从已核验的行情、成交和资金费按起点和规模生成结算证据，接通申请与查询。",
+      "expect": "网页选择两个起点和两种本金，跨假期逐日核对策略申请、目标、库存及期末净值，外部调拨不进收益。缺一天应明确报缺，不能导入终点权重。",
+      "checks": [
+        "system:TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "system:TestPortfolioSystemMissingSettlementStops"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "模拟 Agent 的完整订单生命周期",
+      "phase": "P3",
+      "task": "在隔离环境中让模拟批次进入逐单执行状态机，执行身份与审批绑定。",
+      "expect": "覆盖 ETH、SOL 平多、HYPE 加多和 SOXS 增空。GTX、两秒盘口、明确拒绝且查无单后最多两次重报、超时查原号、部分成交撤换、并发确认及重启均可复验，重复成交计数为零。",
+      "checks": [
+        "system:TestPortfolioSystemFourLegPaperLifecycle",
+        "system:TestPortfolioSystemUnknownOrderRecovery",
+        "system:TestPortfolioSystemConcurrentManualConfirm"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "无人值守核销与故障恢复",
+      "phase": "P4",
+      "task": "持久化到期任务、重试、异常告警和差异对账，先在模拟环境验收。",
+      "expect": "模拟 Agent 离线、服务重启、跨午夜改单、07:59 新单、08:00 仅昨日余量及 V7 休市均通过。对账按订单及成交编号去重，零误撤、零重复委托。",
+      "checks": [
+        "system:TestPortfolioSystemExpiryByExchangeCreation",
+        "system:TestPortfolioSystemReplacementAndRestart",
+        "system:TestPortfolioSystemCoverageAndNoDoubleCount"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "第三仓及完整工具覆盖",
+      "phase": "P5",
+      "task": "验证双核与第三仓的资金义务，对暂未开放标的明确阻断；第三仓单独验收后才允许模拟新开。",
+      "expect": "三仓测试覆盖旧仓未退、在途、双核同时缺口和已禁用标的；BZ 不得擅自新开，已存在的义务继续受控。",
+      "checks": [
+        "system:TestPortfolioSystemDisabledThirdAndObligations",
+        "system:TestPortfolioSystemCrossSleeveRecall"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "干净环境交付与平台验收",
+      "phase": "P0/P4",
+      "task": "锁定可部署版本与依赖，验证私有资料隔离、数据库升级、单一执行方及回滚。",
+      "expect": "在隔离构建和合成账户上，不依赖开发机未跟踪源码、临时目录、对话或交易密钥，完整运行 S01–S05，数据持久化且单一写入方，可核销和恢复。",
+      "checks": [
+        "system:TestPortfolioSystemIsolatedInstall",
+        "system:TestPortfolioSystemNoChatEndToEnd",
+        "system:TestPortfolioSystemOneWriterRecovery"
+      ]
+    }
+  ],
+  "objective": "关闭对话后平台独立检阅、人工确认、模拟委托和到期对账。只在隔离环境验收，实盘单独授权。"
+}

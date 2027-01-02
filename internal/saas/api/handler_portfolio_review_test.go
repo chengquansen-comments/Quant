@@ -122,6 +122,16 @@ func TestPortfolioWorkbench(t *testing.T) {
 	if e := db.Model(&store.PortfolioPaperBatch{}).Count(&count).Error; e != nil || count != 1 {
 		t.Fatal(count, e)
 	}
+	t.Run("TestPortfolioPaperHasNoTradingEffects", func(t *testing.T) {
+		for _, model := range []any{&store.ManualUMOrder{}, &store.ManualSOXSOrder{}, &store.TradeRecord{},
+			&store.StrategyDecision{}, &store.SpotExecution{}, &store.PortfolioState{},
+			&store.AccountBalance{}, &store.AccountPosition{}, &store.TradingRequest{}} {
+			var n int64
+			if err := db.Unscoped().Model(model).Count(&n).Error; err != nil || n != 0 {
+				t.Fatalf("simulation changed %T: count=%d error=%v", model, n, err)
+			}
+		}
+	})
 	call("current", nil, 200, &v)
 	if v.LastPaper == nil || v.LastPaper.PreviewID != cmd.PreviewID {
 		t.Fatal("missing paper trail")

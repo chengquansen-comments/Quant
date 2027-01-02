@@ -1,0 +1,85 @@
+package api
+
+import (
+	"encoding/json"
+	"github.com/gin-gonic/gin"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"quantsaas/internal/quant/positionbasis"
+	"quantsaas/internal/saas/auth"
+	"quantsaas/internal/saas/config"
+	"quantsaas/internal/saas/store"
+	"testing"
+	"time"
+)
+
+func TestWorkbenchBrowserLoopback(t *testing.T) {
+	root := os.Getenv("TEST_WORKBENCH_FOLDER")
+	if root == "" {
+		t.Skip()
+	}
+	dir := t.TempDir()
+	db, e := store.NewDB(config.DatabaseConfig{DSN: "sqlite://" + filepath.ToSlash(filepath.Join(dir, "browser.db"))})
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	g := gin.New()
+	group := g.Group("/api/v1", func(c *gin.Context) {
+		c.Set("app_role", config.AppRoleDev)
+		c.Set(claimsContextKey, &auth.Claims{UserID: 15})
+	})
+	registerPortfolioReview(group, db, balanceBindingStub{9, 9}, dir)
+	registerPositionBasis(group, balanceBindingStub{9, 9}, dir)
+	now := time.Now().UnixMilli()
+	f := positionbasis.Frame{Version: positionbasis.Version, Strategy: "MS275E · 合成测试", Registration: "v1", Receipt: "proof", AsOf: now, Day: "2026-12-31", Equity: "80000", Available: "70000", Review: &positionbasis.ReviewInputs{Limits: map[string]positionbasis.Limits{}}}
+	weights := map[string]string{}
+	for _, line := range []struct{ name, held, pending, w, mark, px, side string }{
+		{"ETHUSDT", "5", "0.1", "0.15", "1600", "1595.6", "BUY"},
+		{"SOLUSDT", "181", "0", "0.1", "60", "61.31", "SELL"},
+		{"HYPEUSDT", "140", "0", "0.1", "70", "72.31", "SELL"},
+		{"SOXSUSDT", "-8", "-50", "-0.04", "40", "42.3", "SELL"},
+	} {
+		x := line
+		f.Legs = append(f.Legs, positionbasis.Leg{Symbol: x.name, Held: x.held, Mark: x.mark, Step: "0.01", Pending: x.pending, Weight: x.w})
+		shock := -.4
+		if x.name == "SOXSUSDT" {
+			shock = .45
+		}
+		f.Review.Limits[x.name] = positionbasis.Limits{Shock: shock, Tiers: [][3]float64{{1000000, 0.01, 0}}, InitialRate: 1, MinimumQty: "0.01", Minimum: "5", QuoteSide: x.side, Limit: x.px, BookMS: now}
+		weights[x.name] = x.w
+	}
+	f.Review.Paths = []positionbasis.FlatPath{{Strategy: f.Strategy, Registration: f.Registration, Seed: "80000", Requested: "2026-12-26", Effective: "2026-12-28", Prior: "2026-12-24", WarmThrough: "2026-12-24", Initial: "flat", Proof: "test", Cost: "main", Weights: weights, Periods: []positionbasis.ReplayPeriod{
+		{Day: "2026-12-29", Previous: "2026-12-28", Opening: "80000", Gross: "8050", Costs: "40", Funding: "-10"},
+		{Day: "2026-12-30", Previous: "2026-12-29", Opening: "88000", Gross: "-4300", Costs: "100", Funding: "0"},
+		{Day: "2026-12-31", Previous: "2026-12-30", Opening: "83600", Gross: "0", Costs: "0", Funding: "0"}}}}
+	write := func(file string, q any) {
+		file = filepath.Join(dir, file)
+		if e := os.MkdirAll(filepath.Dir(file), 0700); e != nil {
+			t.Fatal(e)
+		}
+		b, e := json.Marshal(q)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = os.WriteFile(file, b, 0600); e != nil {
+			t.Fatal(e)
+		}
+	}
+	write("runbooks/official-portfolio-review.json", map[string]string{"strategy": f.Strategy, "registration": f.Registration})
+	write("data/local/soxs_template/private/position-basis/15-9.json", basisEnvelope{Owner: 15, Account: 9, Frame: f})
+	g.NoRoute(gin.WrapH(http.FileServer(http.Dir(filepath.Join(root, "dist")))))
+	s := httptest.NewServer(g)
+	defer s.Close()
+	if e = os.WriteFile(filepath.Join(root, "url"), []byte(s.URL), 0600); e != nil {
+		t.Fatal(e)
+	}
+	for i := 0; i < 120; i++ {
+		if _, e := os.Stat(filepath.Join(root, "stop")); e == nil {
+			return
+		}
+		time.Sleep(time.Second)
+	}
+}

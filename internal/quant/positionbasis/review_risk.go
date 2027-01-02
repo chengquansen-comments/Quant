@@ -37,6 +37,30 @@ func stressLimit(limit Limits, notional float64) (float64, bool) {
 func finite(v float64) bool      { return !math.IsNaN(v) && !math.IsInf(v, 0) }
 func asFloat(x *big.Rat) float64 { v, _ := x.Float64(); return v }
 
+// Check before sharing the budget, then again after risk scaling and lot rounding.
+// This is only about new proposals. Existing obligations always remain in fixed.
+func proposalPrice(l OrderLine, q *big.Rat, spec Limits) (*big.Rat, string, error) {
+	minQty, err := number(spec.MinimumQty)
+	minUSD, err2 := number(spec.Minimum)
+	if err != nil || err2 != nil || minQty.Sign() <= 0 || minUSD.Sign() < 0 {
+		return nil, "合约门槛待核", nil
+	}
+	if absRat(q).Cmp(minQty) < 0 {
+		return nil, "低于最小数量", nil
+	}
+	if spec.Limit == "" || spec.QuoteSide != l.Side || spec.BookMS <= 0 {
+		return nil, "该方向的 Maker 参考价待核", nil
+	}
+	px, err := number(spec.Limit)
+	if err != nil || px.Sign() <= 0 {
+		return nil, "限价无效", errors.New("限价无效")
+	}
+	if !l.ReduceOnly && new(big.Rat).Mul(absRat(q), px).Cmp(minUSD) < 0 {
+		return nil, "低于最低名义额", nil
+	}
+	return px, "", nil
+}
+
 func applyRisk(f Frame, out *Review) error {
 	eq, _ := number(f.Equity)
 	available, e := number(f.Available)
@@ -67,16 +91,16 @@ func applyRisk(f Frame, out *Review) error {
 			fixed += obligation
 		}
 		add := 0.
-		if !l.ReduceOnly && req.Sign() != 0 {
-			px := asFloat(mark)
-			if spec.Limit != "" && spec.QuoteSide == l.Side {
-				q, e := number(spec.Limit)
-				if e != nil || q.Sign() <= 0 {
-					return errors.New("报价无效")
-				}
-				px = math.Max(px, asFloat(q))
+		if req.Sign() != 0 {
+			price, reason, err := proposalPrice(l, req, spec)
+			if err != nil {
+				return err
 			}
-			add = asFloat(absRat(req)) * px
+			if reason != "" {
+				out.Lines[i].Reason = reason
+			} else if !l.ReduceOnly {
+				add = asFloat(absRat(req)) * math.Max(asFloat(mark), asFloat(price))
+			}
 		}
 		if spec.InitialRate <= 0 || spec.InitialRate > 1 || !finite(spec.InitialRate) {
 			spec.InitialRate = 1
@@ -129,37 +153,25 @@ func applyRisk(f Frame, out *Review) error {
 		wanted, _ := number(l.Delta)
 		step, _ := number(l.Step)
 		original := new(big.Rat).Set(q)
+		if l.Reason != "" {
+			q.SetInt64(0)
+		}
 		if !l.ReduceOnly && factor < 1 && q.Sign() != 0 {
 			q = lots(q.Mul(q, new(big.Rat).SetFloat64(factor)), step)
 			l.Reason = "风险限额缩量"
 		}
-		spec := charges[i].spec
 		if q.Sign() != 0 {
-			minQty, e := number(spec.MinimumQty)
-			minUSD, e2 := number(spec.Minimum)
-			if e != nil || e2 != nil || minQty.Sign() <= 0 || minUSD.Sign() < 0 {
-				l.Reason = "合约门槛待核"
+			px, reason, err := proposalPrice(*l, q, charges[i].spec)
+			if err != nil {
+				return err
+			}
+			if reason != "" {
+				l.Reason = reason
 				q.SetInt64(0)
-			} else if absRat(q).Cmp(minQty) < 0 {
-				l.Reason = "低于最小数量"
-				q.SetInt64(0)
-			} else if spec.Limit != "" && spec.QuoteSide == l.Side && spec.BookMS > 0 {
-				px, e := number(spec.Limit)
-				if e != nil || px.Sign() <= 0 {
-					return errors.New("限价无效")
-				}
-				n := new(big.Rat).Mul(absRat(q), px)
-				if !l.ReduceOnly && n.Cmp(minUSD) < 0 {
-					l.Reason = "低于最低名义额"
-					q.SetInt64(0)
-				} else {
-					l.Limit = show(px)
-					l.Notional = show(n)
-					l.BookMS = spec.BookMS
-				}
 			} else {
-				l.Reason = "该方向的 Maker 参考价待核"
-				q.SetInt64(0)
+				l.Limit = show(px)
+				l.Notional = show(new(big.Rat).Mul(absRat(q), px))
+				l.BookMS = charges[i].spec.BookMS
 			}
 		}
 		if original.Sign() != 0 {
