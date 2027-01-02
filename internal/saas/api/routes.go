@@ -82,6 +82,7 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 		authed.DELETE("/trash/strategies/:id", strategyHandler.PermanentDelete)
 
 		authed.GET("/dashboard", dashboardHandler.Get)
+		registerPositionBasis(authed, deps.WebSocketHub, ".")
 		authed.GET("/dashboard/equity-snapshots", dashboardHandler.GetEquitySnapshots)
 		authed.GET("/agents/status", agentsHandler.Status)
 		authed.GET("/system/status", systemHandler.Get)
