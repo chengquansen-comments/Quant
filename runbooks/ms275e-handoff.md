@@ -34,6 +34,6 @@ python -B -m tools.soxs_template.z8_ms275e_handoff net $path
 python -B -m tools.soxs_template.z8_ms275e_preview $path
 ```
 
-直接报告实仓、未成交、目标、净差额、价格和预计金额。成交额、现有挂单和新差额分开。只读检阅禁止下单、改单、撤单或划拨。[专项测试](../tools/soxs_template/test_z8_ms275e_handoff.py)使用合成输入，运行 `python -B -m unittest tools.soxs_template.test_z8_ms275e_handoff tools.soxs_template.test_z8_ms275e_official tools.soxs_template.test_z8_official_review`。
+直接报告实仓、未成交、目标、净差额、价格和预计金额。加密单预览按当日挂出估算次日北京时间 08:00 到期。执行后按币安订单的创建时间重算，每天 08:00 只处理昨天挂出的本批加密单，创建时间待核时保留。参见[统一检阅手册](official-portfolio-review.md)。成交额、现有挂单和新差额分开。只读检阅禁止下单、改单、撤单或划拨。[专项测试](../tools/soxs_template/test_z8_ms275e_handoff.py)使用合成输入，运行 `python -B -m unittest tools.soxs_template.test_z8_ms275e_handoff tools.soxs_template.test_z8_ms275e_official tools.soxs_template.test_z8_official_review`。
 
 本增量依赖本机冻结的原始研究、登记、共用计算和受保护的账户接口。账户、订单、成本、成交凭证和实仓目标不随代码发布。

@@ -8,6 +8,13 @@ import json
 from . import z8_ms275e_handoff as h, z3_shadow84 as market, z3_execution_v18 as ref
 from .z8_ms185em_preview import depth
 from .z8_official_review import verify
+from .manual_crypto_expiry import crypto_expiry
+
+
+def preview_expiry(sleeve, proposed_ms, model_expiry):
+    if sleeve == "crypto":
+        return crypto_expiry(proposed_ms).isoformat(timespec="minutes")
+    return model_expiry
 
 
 def preview(path):
@@ -31,6 +38,7 @@ def preview(path):
         prev=h.read_json(old)["body"]["approval"]["core"]
     targets=dict(weights=b["approval"]["core"],prior=prev)
     market.proxy()
+    proposed_ms=market.now()
     specs={s["symbol"]:{f["filterType"]:f for f in s["filters"]}for s in market.public("exchangeInfo")["symbols"]
            if s["status"]=="TRADING" and s["marginAsset"]=="USDT" and "GTX" in s["timeInForce"]}
     def prepare(i):
@@ -43,12 +51,14 @@ def preview(path):
         side="BUY" if q>0 else "SELL"
         order=dict(symbol=s,quantity=str(abs(q)),side=side,signal_date=day,
                    reduce_only=q*pos<0,position_quantity=str(pos))
-        base=market.q.advise(order,market.now(),specs)
+        base=market.q.advise(order,proposed_ms,specs)
         category,rate=market.grade(s,side,order["reduce_only"],targets)
         out=dict(**order,mark=str(raw["marks"][s][0]),tick=tick,lot=lot["stepSize"],rate=str(rate),
                  target=str(D(str(targets["weights"][i]))*eq),
                  after=str(pos+(legs[s].opening-legs[s].reducing)*legs[s].direction+q),
-                 expires=base.get("expires"),advisory=base["status"])
+                 model_expires=base.get("expires"),advisory=base["status"],
+                 expires=preview_expiry(base["sleeve"],proposed_ms,base.get("expires"))
+                         if base.get("planned_limit") else None)
         if not base.get("planned_limit") or "低于" in base["status"]:return out
         if i<4 and side=="BUY":
             category={"first":"首次建仓","raise":"主动加仓","drift":"漂移补仓"}[b["approval"]["crypto_buy_class"][i]]
