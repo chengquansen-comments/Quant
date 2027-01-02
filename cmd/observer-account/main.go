@@ -1,8 +1,11 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"quantsaas/internal/agent/config"
@@ -20,10 +23,27 @@ func (t readOnly) RoundTrip(req *http.Request) (*http.Response, error) {
 	}
 	if req.URL.Path == "/api/v3/time" {
 		req = req.Clone(req.Context())
-		q := req.URL.Query()
-		q.Set("_", fmt.Sprint(time.Now().UnixMilli()))
-		req.URL.RawQuery = q.Encode()
-		req.Header.Set("Cache-Control", "no-cache")
+		// The spot time endpoint requires zero query parameters. Check the
+		// reply itself for staleness before allowing any signed account read.
+		req.URL.RawQuery = ""
+		req.Header.Set("Cache-Control", "no-cache, no-store")
+		start := time.Now().UnixMilli()
+		resp, err := t.upstream.RoundTrip(req)
+		if err != nil {
+			return nil, err
+		}
+		defer resp.Body.Close()
+		data, err := io.ReadAll(io.LimitReader(resp.Body, 4097))
+		end := time.Now().UnixMilli()
+		var clock struct {
+			Server int64 `json:"serverTime"`
+		}
+		if err != nil || resp.StatusCode != 200 || len(data) > 4096 || json.Unmarshal(data, &clock) != nil ||
+			end < start || clock.Server <= (start+end)/2-30000 || clock.Server >= (start+end)/2+30000 {
+			return nil, errors.New("time request failed verification")
+		}
+		resp.Body = io.NopCloser(bytes.NewReader(data))
+		return resp, nil
 	}
 	return t.upstream.RoundTrip(req)
 }

@@ -3,6 +3,8 @@ import time
 import os
 from pathlib import Path
 import subprocess
+from types import SimpleNamespace, FunctionType
+import requests
 import yaml
 
 from .fees import check, canonical
@@ -10,6 +12,42 @@ from .fees import check, canonical
 ROOT = Path(__file__).resolve().parents[2]
 BINS = ROOT / "data/local/portfolio-live-development/bridge"
 PROFILE = ROOT / "config.agent.binance.yaml"
+
+
+def public_clock(get=requests.get, now=lambda: int(time.time() * 1000)):
+    # Both endpoints support a parameterless public GET. Explicitly reject
+    # cached, malformed and future clocks. Never substitute the workstation time.
+    for host in ("https://fapi.binance.com/fapi/v1/time", "https://api.binance.com/api/v3/time") * 2:
+        before = now()
+        try:
+            response = get(
+                host, headers={"Cache-Control": "no-cache, no-store"}, timeout=5, allow_redirects=False
+            )
+            if response.status_code != 200:
+                continue
+            stamp = response.json()["serverTime"]
+            after = now()
+            if type(stamp) is int and after >= before and abs(stamp - (before + after) // 2) < 30000:
+                return {"serverTime": stamp}
+        except (requests.RequestException, ValueError, KeyError, TypeError):
+            continue
+    raise ValueError("public clock unavailable")
+
+
+def bound(fn, **changes):
+    return FunctionType(
+        fn.__code__, dict(fn.__globals__, **changes), fn.__name__, fn.__defaults__, fn.__closure__
+    )
+
+
+def capture_adapter(rv):
+    # Keep the official collection, identity and completeness checks. Scope
+    # the public clock adapter locally without changing the registry or modules.
+    original = rv.guard.source
+    reader = bound(original.synced_get, server_clock=public_clock)
+    source = SimpleNamespace(**dict(vars(original), synced_get=reader))
+    guard = SimpleNamespace(**dict(vars(rv.guard), source=source))
+    return SimpleNamespace(**dict(vars(rv), guard=guard, capture=bound(rv.capture, guard=guard)))
 
 
 def pipe(name, request=b"", timeout=60, env=None):

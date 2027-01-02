@@ -9,7 +9,7 @@ import argparse
 import json
 import sys
 
-from .agent import BINS, PROFILE, binding, pipe
+from .agent import BINS, PROFILE, binding, pipe, bound, capture_adapter
 from .fees import canonical, check, normalize, recheck, read_minute
 
 TAG = "ms275e-observer@1.0.0"
@@ -49,10 +49,11 @@ def collect():
         z8_ms275e_cost as cost,
     )
 
-    raw = h.rv.capture()
+    agent = capture_adapter(h.rv)
+    raw = agent.capture()
     h.rv.snapshot(raw, h.rv.account.now())
-    inputs.shared(inputs.age.trace, rv=h.rv)(raw)
-    cost.bind_cost(raw)
+    inputs.shared(inputs.age.trace, rv=agent)(raw)
+    bound(cost.bind_cost, rv=agent)(raw)
     return raw
 
 

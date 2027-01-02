@@ -1,6 +1,6 @@
 # QuantSaaS 实盘开发循环
 
-最新一轮见[只读观察与 PostgreSQL 预演](observer.md)。早期验收基线保留，当前本机观察单独核对，不计为生产实盘通过。
+最新一轮见[当前时刻直接触发](current-clock.md)及[只读观察与 PostgreSQL 预演](observer.md)。可立即复核，早期验收基线保留。本机观察和正式生产验收分别记录。
 
 ## 本轮约定
 

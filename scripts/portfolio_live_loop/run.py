@@ -60,6 +60,8 @@ def snapshot():
     paths = [
         POLICY,
         ROOT / "scripts/ms275e-readonly-observer.ps1",
+        ROOT / "scripts/check-portfolio-now.ps1",
+        ROOT / "scripts/observe_pg_rehearsal.py",
         ROOT / "AGENTS.md",
         ROOT / "scripts/check-portfolio-live.ps1",
         registry.ROLE,
@@ -272,7 +274,18 @@ def local_observations():
 
 def observation_digest():
     h = hashlib.sha256()
-    for pat in ("bridge/observation-*.json", "bridge/scheduled/attempt-*.json"):
+    # A console log in the working folder must not invalidate its own check.
+    # Bind only immutable observation evidence, including each one-use claim.
+    for pat in (
+        "bridge/observation-*.json",
+        "bridge/scheduled/attempt-*.json",
+        "bridge/now/request-*.json",
+        "bridge/now/claim-*",
+        "bridge/now/result-*.json",
+        "bridge/now/scheduler-*.json",
+        "bridge/paired-observation-*.json",
+        "bridge/pg-observation-*.json",
+    ):
         for p in sorted(HOME.glob(pat)):
             h.update(p.name.encode() + b"\0" + p.read_bytes())
     return h.hexdigest()
@@ -501,6 +514,8 @@ def output(r, action):
                 "仅本机只读观察",
                 "手动",
                 a["manual"],
+                "当前触发",
+                a["task_now"],
                 "定时",
                 a["scheduled"],
                 "共同日",

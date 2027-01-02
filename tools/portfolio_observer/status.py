@@ -2,10 +2,41 @@
 from datetime import datetime
 from decimal import Decimal as D
 import json
+from hashlib import sha256
 from .agent import BINS
 from .daily import ZONE, eligible
 from .fees import check, canonical, recheck
 from .observe import TAG
+
+
+def verify_now(f):
+    stamp = int(f.stem.split("-")[1])
+    check(f.name == f"scheduler-{stamp}.json", "job id")
+    scheduler = json.loads(f.read_bytes().decode("utf-8-sig"))
+    request = json.loads((f.parent / f"request-{stamp}.json").read_bytes().decode("utf-8-sig"))
+    payload = (f.parent / f"result-{stamp}.json").read_bytes()
+    record = json.loads(payload)
+    check(
+        scheduler["task"] == "QuantSaaS-MS275E-ReadOnly-Observer"
+        and scheduler["exit_code"] == 0
+        and scheduler["proof"] == sha256(payload).hexdigest()
+        and record["status"] == "RECORDED"
+        and request["requested_ms"] == scheduler["requested_ms"] == record["requested_ms"] == stamp
+        and record["kind"] == "task_now"
+        and record["orders_enabled"] is False
+        and request["orders_enabled"] is False,
+        "job receipt",
+    )
+    fired = record["trigger_ms"]
+    check(
+        int((f.parent / f"claim-{stamp}").read_text()) == fired
+        and stamp - 2000 <= scheduler["start_ms"] <= fired
+        and stamp <= fired <= stamp + 90000
+        and fired <= record["start_ms"] < record["end_ms"]
+        and not eligible(datetime.fromtimestamp(fired / 1000, ZONE)),
+        "invalid request time",
+    )
+    return record
 
 
 def schedule_refs():
@@ -26,6 +57,10 @@ def schedule_refs():
             "trigger provenance",
         )
         out[row["record"]] = row
+    for f in sorted((BINS / "now").glob("scheduler-*.json")):
+        row = verify_now(f)
+        check(row["record"] not in out, "duplicate trigger")
+        out[row["record"]] = row
     return out
 
 
@@ -42,17 +77,18 @@ def audit_observation(p, task, chain):
         and doc["source_type"] == "authenticated_local_read_only"
         and doc["registration"] == h.REGISTRATION
         and doc["strategy"] == h.reg.ID
-        and doc["trigger"] in ("manual", "05:20"),
+        and doc["trigger"] in ("manual", "05:20", "task_now"),
         "observation source",
     )
     req = doc["request"]
     day = req["Frame"]["day"]
     at = req["EndMS"]
     check(p.name == f"observation-{at}.json", "observation name")
-    if doc["trigger"] == "05:20":
+    if doc["trigger"] in ("05:20", "task_now"):
         ev = task[p.name]
         check(
-            ev["checksum"] == h.digest(p)
+            ev.get("kind", "05:20") == doc["trigger"]
+            and ev["checksum"] == h.digest(p)
             and ev["start_ms"] <= req["BeginMS"]
             and doc["checked_ms"] <= ev["end_ms"],
             "trigger binding",
@@ -168,6 +204,7 @@ def progress():
         scope="local_read_only",
         manual=sum(o[0] == "manual" for o in observations),
         scheduled=sum(o[0] == "05:20" for o in observations),
+        task_now=sum(o[0] == "task_now" for o in observations),
         distinct_days=len({o[1] for o in observations}),
         latest_held=observations[-1][3] if observations else None,
         missing_provenance=unbound,

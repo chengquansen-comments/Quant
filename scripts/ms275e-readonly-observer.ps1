@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Build','Read','Install','Check','Daily','Status','Remove')]
+    [ValidateSet('Build','Read','Install','Check','Daily','Status','Remove','Now')]
     [string]$Action='Status'
 )
 $ErrorActionPreference='Stop'
@@ -66,6 +66,38 @@ try {
         return
     }
     if($Action -eq 'Check'){Write-Output 'Read-only manifest verified';return}
+    if($Action -eq 'Now'){
+        $t=Get-ScheduledTask -TaskName $job
+        $entry=Join-Path $root 'tools/portfolio_observer/daily.py'
+        $exe=Join-Path (Split-Path -Parent $settings.python) 'pythonw.exe'
+        if($t.State -ne 'Ready' -or $t.Actions.Count -ne 1 -or $t.Actions[0].Execute -ne $exe -or
+            $t.Actions[0].WorkingDirectory -ne $root -or $t.Actions[0].Arguments -ne ('-I -B -X utf8 "'+$entry+'"')){
+            throw 'Task is busy or binding changed'
+        }
+        $now=[DateTimeOffset]::Now
+        if($now.Hour -eq 5 -and $now.Minute -in 19,20){throw 'Daily trigger has priority'}
+        $id=$now.ToUnixTimeMilliseconds()
+        $folder=Join-Path $out 'now'
+        New-Item -ItemType Directory -Path $folder -Force | Out-Null
+        $file=Join-Path $folder "request-$id.json"
+        $result=Join-Path $folder "result-$id.json"
+        @{requested_ms=$id;orders_enabled=$false}|ConvertTo-Json -Compress|Set-Content -LiteralPath $file -Encoding utf8 -NoNewline
+        Start-ScheduledTask -TaskName $job
+        $deadline=$now.AddMinutes(5)
+        do {
+            Start-Sleep -Seconds 2
+            $info=Get-ScheduledTaskInfo -TaskName $job
+            $started=[DateTimeOffset]$info.LastRunTime
+            if($started -ge $now.AddSeconds(-2) -and (Get-ScheduledTask -TaskName $job).State -eq 'Ready'){break}
+        }while([DateTimeOffset]::Now -lt $deadline)
+        if($info.LastTaskResult -ne 0 -or !(Test-Path -LiteralPath $result)){throw "Immediate observation failed. Task result $($info.LastTaskResult)"}
+        $r=Get-Content -Raw -Encoding utf8 -LiteralPath $result|ConvertFrom-Json
+        if($r.status -ne 'RECORDED' -or $r.requested_ms -ne $id -or $r.orders_enabled -ne $false){throw 'Invalid receipt'}
+        $receipt=Join-Path $folder "scheduler-$id.json"
+        @{requested_ms=$id;start_ms=$started.ToUnixTimeMilliseconds();exit_code=$info.LastTaskResult;task=$job;proof=(Get-FileHash -LiteralPath $result).Hash.ToLowerInvariant()}|ConvertTo-Json -Compress|Set-Content -LiteralPath $receipt -Encoding utf8 -NoNewline
+        Write-Output "Worker receipt verified. Triggered at $($started.ToString('o')). No orders."
+        return
+    }
     $module=if($Action -eq 'Daily'){'tools.portfolio_observer.daily'}else{'tools.portfolio_observer.observe'}
     & $settings.python -B -X utf8 -m $module
     if($LASTEXITCODE -ne 0){throw 'Independent observation blocked'}

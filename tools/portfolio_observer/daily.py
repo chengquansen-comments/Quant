@@ -31,6 +31,7 @@ if __name__ == "__main__" and not __package__:
     __package__ = "tools.portfolio_observer"
     if sys.argv[1:] == ["--check"]:
         from tools.portfolio_observer.observe import identified
+
         identified()
         print("Observer hashes, runtime and registration verified")
         raise SystemExit(0)
@@ -51,9 +52,68 @@ def checkpoint(folder, record):
         f.write(canonical(record))
 
 
+def take_request(folder, now_ms):
+    # Only a recent, single-use local trigger is valid. Neither the clock nor
+    # account/market inputs are accepted from the requesting process.
+    pending = []
+    if not folder.exists():
+        return None
+    for p in sorted(folder.glob("request-*.json")):
+        if p.is_symlink() or p.stat().st_size > 512:
+            raise ValueError("invalid observer request")
+        raw = json.loads(p.read_bytes().decode("utf-8-sig"))
+        stamp = raw["requested_ms"]
+        check(
+            set(raw) == {"requested_ms", "orders_enabled"}
+            and type(stamp) is int
+            and p.name == f"request-{stamp}.json"
+            and raw["orders_enabled"] is False,
+            "read-only request required",
+        )
+        if (folder / f"claim-{stamp}").exists() or now_ms - stamp > 90000:
+            continue
+        check(now_ms >= stamp, "future request")
+        pending.append(stamp)
+    if not pending:
+        return None
+    check(len(pending) == 1, "ambiguous request")
+    token = pending[0]
+    with (folder / f"claim-{token}").open("xb") as f:
+        f.write(str(now_ms).encode())
+    return token
+
+
+def immediate(start):
+    folder = BINS / "now"
+    trigger = int(start.timestamp() * 1000)
+    token = take_request(folder, trigger)
+    check(token is not None, "missing one-use request")
+    event = dict(
+        requested_ms=token,
+        trigger_ms=trigger,
+        start_ms=int(time.time() * 1000),
+        kind="task_now",
+        orders_enabled=False,
+    )
+    try:
+        from .observe import observe
+
+        p = observe(trigger="task_now")
+        event.update(
+            status="RECORDED", record=p.name, checksum=hashlib.sha256(p.read_bytes()).hexdigest()
+        )
+    except Exception as exc:
+        event.update(status="BLOCKED", reason=type(exc).__name__)
+    event["end_ms"] = int(time.time() * 1000)
+    with (folder / f"result-{token}.json").open("xb") as f:
+        f.write(canonical(event))
+    return 0 if event["status"] == "RECORDED" else 2
+
+
 def daily():
     start = datetime.now(ZONE)
-    check(eligible(start), "outside 05:20")
+    if not eligible(start):
+        return immediate(start)
     journal = BINS / "scheduled"
     journal.mkdir(exist_ok=True, parents=True)
     day = start.strftime("%Y-%m-%d")

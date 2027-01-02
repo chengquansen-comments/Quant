@@ -1,0 +1,41 @@
+{
+  "run": "20270102T043524.693208Z",
+  "version": "ms275e-current-clock@1.0.0",
+  "policy_sha256": "3faece8950a7c5d2e64e50a313d6150a54f7edf8c24d8268f08a4ab29ffb008f",
+  "code": "dbe350a4f422a7d971ecdeea82594cc2b697acbac0be9ea326b4f08dbc903718",
+  "mode": "read_only",
+  "verified_task_invocations": 2,
+  "calendar_days": 1,
+  "daily_0520_count": 0,
+  "immediate_trigger_verified": true,
+  "first_trigger_bj": "2027-01-02 12:20:24",
+  "daily_trigger_retained": true,
+  "same_signal": true,
+  "trades_deduplicated": true,
+  "inventory_matched": true,
+  "isolated_postgres_controls": true,
+  "changed_exchange_state": false,
+  "live_approved": false,
+  "official_writes": false,
+  "production_pass": false,
+  "strict_live_exit": 2,
+  "next": "L1",
+  "gates": {
+    "L0": "pass",
+    "L1": "pending",
+    "L2": "blocked",
+    "L3": "blocked",
+    "L4": "blocked",
+    "L5": "blocked",
+    "L6": "blocked"
+  },
+  "checks": {
+    "python": 54,
+    "go_packages": 226,
+    "clock_and_transport_retested": true
+  },
+  "excluded": [
+    "incomplete account age check on a later refresh",
+    "initial stale observer log diagnosis"
+  ]
+}
