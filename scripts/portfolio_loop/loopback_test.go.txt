@@ -71,7 +71,15 @@ func TestWorkbenchBrowserLoopback(t *testing.T) {
 	write("runbooks/official-portfolio-review.json", map[string]string{"strategy": f.Strategy, "registration": f.Registration})
 	write("data/local/soxs_template/private/position-basis/15-9.json", basisEnvelope{Owner: 15, Account: 9, Frame: f})
 	g.NoRoute(gin.WrapH(http.FileServer(http.Dir(filepath.Join(root, "dist")))))
-	s := httptest.NewServer(g)
+	paper := fixture(t)
+	paper.now = time.Date(2027, 1, 5, 21, 20, 0, 0, time.UTC)
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("X-Paper-Fixture") == "isolated" && len(r.URL.Path) > 5 && r.URL.Path[:5] == "/api/" {
+			paper.api.ServeHTTP(w, r)
+			return
+		}
+		g.ServeHTTP(w, r)
+	}))
 	defer s.Close()
 	if e = os.WriteFile(filepath.Join(root, "url"), []byte(s.URL), 0600); e != nil {
 		t.Fatal(e)

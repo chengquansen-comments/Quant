@@ -1,0 +1,184 @@
+{
+  "run": "20270102T020023.543649Z",
+  "version": "portfolio-dev-loop@1.0.0",
+  "criteria_sha": "4a79cdd6acc7fc71b61d4ee026718be2b0e45136cda27ed6a901ee929475654b",
+  "source": "58baa3ac5e3252821498cc26597eb3a017e298216dbca1fd21009c381dbb12a5",
+  "profile": "full",
+  "dev_pass": true,
+  "system_pass": false,
+  "next": "S01",
+  "orders_enabled": false,
+  "live_authorized": false,
+  "development": [
+    {
+      "id": "D01",
+      "title": "指定日空仓重演",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D02",
+      "title": "同日资金承接与版本隔离",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D03",
+      "title": "真实风险审批",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D04",
+      "title": "非策略保留仓",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D05",
+      "title": "部分调仓与在途",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D06",
+      "title": "人工审批隔离",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D07",
+      "title": "收盘时钟及原生一致性",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D08",
+      "title": "Maker 与到期保护",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D09",
+      "title": "工作台端到端",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    },
+    {
+      "id": "D10",
+      "title": "工程回归",
+      "status": "pass",
+      "failed": [],
+      "missing": []
+    }
+  ],
+  "system": [
+    {
+      "id": "S01",
+      "title": "平台独立同步与每日检阅",
+      "status": "pending",
+      "failed": [],
+      "missing": [
+        "system:TestPortfolioSystemDailyWithoutChat",
+        "system:TestPortfolioSystemAgentOfflineAndRestart",
+        "system:TestPortfolioSystemShortCloseAndHoliday"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "独立入市整段数据生产",
+      "status": "pending",
+      "failed": [],
+      "missing": [
+        "system:TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "system:TestPortfolioSystemMissingSettlementStops"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "模拟 Agent 的完整订单生命周期",
+      "status": "pending",
+      "failed": [],
+      "missing": [
+        "system:TestPortfolioSystemFourLegPaperLifecycle",
+        "system:TestPortfolioSystemUnknownOrderRecovery",
+        "system:TestPortfolioSystemConcurrentManualConfirm"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "无人值守核销与故障恢复",
+      "status": "pending",
+      "failed": [],
+      "missing": [
+        "system:TestPortfolioSystemExpiryByExchangeCreation",
+        "system:TestPortfolioSystemReplacementAndRestart",
+        "system:TestPortfolioSystemCoverageAndNoDoubleCount"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "第三仓及完整工具覆盖",
+      "status": "pending",
+      "failed": [],
+      "missing": [
+        "system:TestPortfolioSystemDisabledThirdAndObligations",
+        "system:TestPortfolioSystemCrossSleeveRecall"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "干净环境交付与平台验收",
+      "status": "pending",
+      "failed": [],
+      "missing": [
+        "system:TestPortfolioSystemIsolatedInstall",
+        "system:TestPortfolioSystemNoChatEndToEnd",
+        "system:TestPortfolioSystemOneWriterRecovery"
+      ]
+    }
+  ],
+  "failed_checks": [],
+  "stats": {
+    "native:sealed": {
+      "checks": 74,
+      "failures": 0,
+      "costs": [
+        "main",
+        "stress"
+      ],
+      "calendar_points_each": 2048,
+      "common_closes_each": 1410,
+      "scope": "sealed_offline_only",
+      "through": "2026-12-10"
+    },
+    "suite:go": {
+      "tests": 24,
+      "system_cases_run": 0
+    },
+    "suite:python": {
+      "tests": 43,
+      "skipped": 0
+    },
+    "web:contract": {
+      "contracts": 3
+    },
+    "ui:loopback": {
+      "desktop": 1360,
+      "mobile": 390,
+      "scope": "simulated_loopback"
+    },
+    "full:test": {
+      "packages": 220
+    }
+  }
+}

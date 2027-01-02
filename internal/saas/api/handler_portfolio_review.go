@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -120,6 +121,12 @@ func (a portfolioOwner) paper(tx *gorm.DB, key, preview string) (*positionbasis.
 	return &p, nil
 }
 
+// Explicitly injected isolated services must never fall back to a disk projection.
+type portfolioSource interface {
+	StagePaper(*gorm.DB, store.PortfolioPaperBatch, positionbasis.Review) error
+	ReviewFrame(context.Context, *gorm.DB, uint, int64, positionbasis.Selection) (positionbasis.Frame, error)
+}
+
 func registerPortfolioReview(parent *gin.RouterGroup, db *store.DB, hub any, root string) {
 	g := parent.Group("/portfolio-review", AppRoleRequired(config.AppRoleSaaS))
 	handler := func(action string) gin.HandlerFunc {
@@ -179,7 +186,13 @@ func registerPortfolioReview(parent *gin.RouterGroup, db *store.DB, hub any, roo
 					return
 				}
 			}
-			f, err := basisFrame(root, user, uid, time.Now())
+			readFrame := func(conn *gorm.DB) (positionbasis.Frame, error) {
+				if source, ok := hub.(portfolioSource); ok {
+					return source.ReviewFrame(c.Request.Context(), conn, user, uid, cmd.Policy.Selection)
+				}
+				return basisFrame(root, user, uid, time.Now())
+			}
+			f, err := readFrame(tx)
 			if err != nil {
 				fail(409, err.Error())
 				return
@@ -231,7 +244,7 @@ func registerPortfolioReview(parent *gin.RouterGroup, db *store.DB, hub any, roo
 				if e != nil || again != uid {
 					return reject("Agent 绑定变化，请重新检阅")
 				}
-				fresh, e := basisFrame(root, user, uid, time.Now())
+				fresh, e := readFrame(t)
 				if e != nil {
 					return reject("快照已过期，请刷新")
 				}
@@ -286,6 +299,11 @@ func registerPortfolioReview(parent *gin.RouterGroup, db *store.DB, hub any, roo
 					}
 					result = gin.H{"status": "SIMULATED", "duplicate": true, "review": old}
 					return nil
+				}
+				if source, ok := hub.(portfolioSource); ok {
+					if e := source.StagePaper(t, trial, p); e != nil {
+						return reject("模拟逐单登记失败，整批回滚")
+					}
 				}
 				result = gin.H{"status": "SIMULATED", "duplicate": false, "review": p}
 				return nil

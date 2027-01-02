@@ -1,0 +1,264 @@
+{
+  "criteria_sha": "4a79cdd6acc7fc71b61d4ee026718be2b0e45136cda27ed6a901ee929475654b",
+  "scope": "isolated_simulation",
+  "runs": [
+    {
+      "iteration": 1,
+      "run": "20270102T020958.078134Z",
+      "profile": "dev",
+      "source": "d9d64e28d254d3910175511a655e026bed1cd1b4efc4af3873040c5cb81335ea",
+      "first_failing_cases": [
+        "TestPortfolioLoopDecisionClock"
+      ],
+      "red_sha256": "ed8c7a6da32fadfcb2a8b824b2f13795df86c0feef6bee084109166165b95593",
+      "targeted_pass_sha256": "3e76866fa1b03f7545ccc69ddef4d39431b757ec3fb499d3225064898debc14b",
+      "result_sha256": "a98dfa68132d846f40bac9197de37e3b866d6f5ad708668cd1f760e9a1d66aee",
+      "focused": [
+        "TestPortfolioLoopDecisionClock"
+      ],
+      "system_passed": [],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 2,
+      "run": "20270102T021111.541891Z",
+      "profile": "dev",
+      "source": "896aa505fffdc60ec00e34bbda600b979969ee8a13d647793ef74e81a3e65967",
+      "first_failing_cases": [
+        "TestPortfolioLoopAccount"
+      ],
+      "red_sha256": "880ccd2c3cb32932188abc9e62c768ec99d60c1ec33ff049dc4a953d34302a1d",
+      "targeted_pass_sha256": "7be28faf99d618f0e28616dc78cf034fa0f9b8e3a11bd24bae83d4b53a565007",
+      "result_sha256": "e5be7f2a7d0f5bdbeb73a63e6b63e16bfdedd67e31f96e30a7b9a62275d9250f",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock"
+      ],
+      "system_passed": [],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 3,
+      "run": "20270102T021526.584490Z",
+      "profile": "dev",
+      "source": "be6b3bc889fb270e217299f515028de844b5d373081671c1f2d7b11924715d78",
+      "first_failing_cases": [
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "red_sha256": "ff7ca7acf1df9ccad07a4911e1d329f46e1d9034f2e4ef86b69408b81b30c023",
+      "targeted_pass_sha256": "83238a79a5ea82328a401b2d17264f8aa7bdb63b2a06e775e29d1dfa4747f133",
+      "result_sha256": "a7a614f7d082d76ba80d93ef601f8413f188e5b3e372c8e4b285a10bb9408606",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_passed": [],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 4,
+      "run": "20270102T021752.806083Z",
+      "profile": "dev",
+      "source": "64932d408cfe95296a54f598b67bbb0645a575805f9ad5df76bf43ae2d7da08f",
+      "first_failing_cases": [
+        "TestPortfolioSystemDailyWithoutChat"
+      ],
+      "red_sha256": "c1752e4430f9224426faa56e4b2b7fede2507aeaff68dea5d407ecfb03626f2b",
+      "targeted_pass_sha256": "d14352e1273844671e31b1e86afe5627a5c2761e4c424a5c337ab948e2b1c2d1",
+      "result_sha256": "2f121dce66c9fd0403648a90ad2b1b8bc7f0c787a19c7d6fbc15c64c58761b21",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_passed": [
+        "TestPortfolioSystemDailyWithoutChat"
+      ],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 5,
+      "run": "20270102T022004.479643Z",
+      "profile": "dev",
+      "source": "6398703fec753764a210d8e1c1fb1d03484a4975697d0bc5bc2131ebf39a45e4",
+      "first_failing_cases": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemShortCloseAndHoliday"
+      ],
+      "red_sha256": "16abab748debb3b57212754e83f662a3ec547c9b9d66663e3db419eb8726b8b3",
+      "targeted_pass_sha256": "714862c8b7ea50a05d0804e6fabdcd43af02c3d940cd9867530c6e37c9e7c87f",
+      "result_sha256": "578e9e55293c91170f0199d15c65730da41391fed64886f9be1ea57357c4bd75",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_passed": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemDailyWithoutChat",
+        "TestPortfolioSystemShortCloseAndHoliday"
+      ],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 6,
+      "run": "20270102T022308.705395Z",
+      "profile": "dev",
+      "source": "caba701b4c35c131d89147b34e5646962b92788dec2a68acc9aac01d2c3b62ce",
+      "first_failing_cases": [
+        "TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "TestPortfolioSystemMissingSettlementStops"
+      ],
+      "red_sha256": "48b950daa41c23e18c145fb37db69ae24f94dc3d4c2e6641f53c2cf434150c04",
+      "targeted_pass_sha256": "b00865f305602f90785d05a7f0a10f7a47b5799f18d206f69997c854d3849741",
+      "result_sha256": "b1bbfe57c6459ffa71df7f6d4bff325a1b528aee4fd1eaaccb64967c7a2aac03",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_passed": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemDailyWithoutChat",
+        "TestPortfolioSystemMissingSettlementStops",
+        "TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "TestPortfolioSystemShortCloseAndHoliday"
+      ],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 7,
+      "run": "20270102T022518.812355Z",
+      "profile": "dev",
+      "source": "08b412dec0ecd1b91c9ea8d8c4abb28fc07095464150608e3b86114e27092c2c",
+      "first_failing_cases": [
+        "TestPortfolioSystemConcurrentManualConfirm"
+      ],
+      "red_sha256": "d20014196e4b6c78ec0fdb098cc4c6670ed816f66f8413cfd2ad74c882cf392f",
+      "targeted_pass_sha256": "82482b4fb2c18ca0372e31bcf4b6892f3e3eb28c95db5ce00943cf44e19280cf",
+      "result_sha256": "1bd8c09f5b05d186b1a9f16844d05f74bf2d33df699db45be947fd054ef8dd75",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_passed": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemConcurrentManualConfirm",
+        "TestPortfolioSystemDailyWithoutChat",
+        "TestPortfolioSystemMissingSettlementStops",
+        "TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "TestPortfolioSystemShortCloseAndHoliday"
+      ],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 8,
+      "run": "20270102T022747.556124Z",
+      "profile": "dev",
+      "source": "60de9a152265e625595e88d2addb470559a16b4aa0c5893e32272ae2028d6967",
+      "first_failing_cases": [
+        "TestPortfolioSystemFourLegPaperLifecycle",
+        "TestPortfolioSystemUnknownOrderRecovery"
+      ],
+      "red_sha256": "e954698c512919fca04a1c459fd4de8c36814ce6bc1a1e23b5ef685184a80907",
+      "targeted_pass_sha256": "1647cefd07750391f5c5850218592ebc116d2e976b94e3d24720191ab4f11569",
+      "result_sha256": "322c54b8f0b7eecba4dd184dbccf87a0ed623c3cb2aac51bc86fbcc9f3e06936",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_passed": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemConcurrentManualConfirm",
+        "TestPortfolioSystemDailyWithoutChat",
+        "TestPortfolioSystemFourLegPaperLifecycle",
+        "TestPortfolioSystemMissingSettlementStops",
+        "TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "TestPortfolioSystemShortCloseAndHoliday",
+        "TestPortfolioSystemUnknownOrderRecovery"
+      ],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 9,
+      "run": "20270102T023059.402054Z",
+      "profile": "dev",
+      "source": "babd3afcb0e9d64ef1877796eb749195e60e076ecf4581da1186971a1961df56",
+      "first_failing_cases": [
+        "TestPortfolioSystemExpiryByExchangeCreation",
+        "TestPortfolioSystemReplacementAndRestart",
+        "TestPortfolioSystemCoverageAndNoDoubleCount"
+      ],
+      "red_sha256": "b116325a95ce6392e542881e41c62bc2be1ef5de181f873bd0047e58f765c117",
+      "targeted_pass_sha256": "67a402ac83d97fcefd6460f1f54803c16f165f0661fce30af62c363329fe5a2d",
+      "result_sha256": "fb9e5f529c2aefda7270cde53156df4d65300cd70e1d834fe0c8414dc7d08128",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_passed": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemConcurrentManualConfirm",
+        "TestPortfolioSystemCoverageAndNoDoubleCount",
+        "TestPortfolioSystemDailyWithoutChat",
+        "TestPortfolioSystemExpiryByExchangeCreation",
+        "TestPortfolioSystemFourLegPaperLifecycle",
+        "TestPortfolioSystemMissingSettlementStops",
+        "TestPortfolioSystemReplacementAndRestart",
+        "TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "TestPortfolioSystemShortCloseAndHoliday",
+        "TestPortfolioSystemUnknownOrderRecovery"
+      ],
+      "full_go": null,
+      "browser": "pass"
+    },
+    {
+      "iteration": 10,
+      "run": "20270102T023349.072569Z",
+      "profile": "full",
+      "source": "06a0840d58ffc7a8227bcc973574ae9ead8063765654112eeef93cce863a9625",
+      "first_failing_cases": [
+        "TestPortfolioSystemNoChatEndToEnd"
+      ],
+      "red_sha256": "84d39432716597440ffc856fa82c8263bb1a1e323bd74367d9e5c49e386c48d0",
+      "targeted_pass_sha256": "e7db6a7975470d79dbde749b833cd02a1a346b5786300c2034661d1a297927a8",
+      "result_sha256": "56694dc0aea3b61fc49c8ba496cdf950d4f638eef0b9ee9f678f417ce11b3fb2",
+      "focused": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_passed": [
+        "TestPortfolioSystemAgentOfflineAndRestart",
+        "TestPortfolioSystemConcurrentManualConfirm",
+        "TestPortfolioSystemCoverageAndNoDoubleCount",
+        "TestPortfolioSystemDailyWithoutChat",
+        "TestPortfolioSystemDisabledThirdAndObligations",
+        "TestPortfolioSystemExpiryByExchangeCreation",
+        "TestPortfolioSystemFourLegPaperLifecycle",
+        "TestPortfolioSystemMissingSettlementStops",
+        "TestPortfolioSystemNoChatEndToEnd",
+        "TestPortfolioSystemReplacementAndRestart",
+        "TestPortfolioSystemReplayFromFlatTwoSeeds",
+        "TestPortfolioSystemShortCloseAndHoliday",
+        "TestPortfolioSystemUnknownOrderRecovery"
+      ],
+      "full_go": {
+        "packages": 221
+      },
+      "browser": "pass"
+    }
+  ]
+}

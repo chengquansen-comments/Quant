@@ -1,12 +1,12 @@
 {
-  "run": "20270102T020023.543649Z",
+  "run": "20270102T023349.072569Z",
   "version": "portfolio-dev-loop@1.0.0",
   "criteria_sha": "4a79cdd6acc7fc71b61d4ee026718be2b0e45136cda27ed6a901ee929475654b",
-  "source": "58baa3ac5e3252821498cc26597eb3a017e298216dbca1fd21009c381dbb12a5",
+  "source": "06a0840d58ffc7a8227bcc973574ae9ead8063765654112eeef93cce863a9625",
   "profile": "full",
   "dev_pass": true,
   "system_pass": false,
-  "next": "S01",
+  "next": "S05",
   "orders_enabled": false,
   "live_authorized": false,
   "development": [
@@ -85,45 +85,30 @@
     {
       "id": "S01",
       "title": "平台独立同步与每日检阅",
-      "status": "pending",
+      "status": "pass",
       "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemDailyWithoutChat",
-        "system:TestPortfolioSystemAgentOfflineAndRestart",
-        "system:TestPortfolioSystemShortCloseAndHoliday"
-      ]
+      "missing": []
     },
     {
       "id": "S02",
       "title": "独立入市整段数据生产",
-      "status": "pending",
+      "status": "pass",
       "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemReplayFromFlatTwoSeeds",
-        "system:TestPortfolioSystemMissingSettlementStops"
-      ]
+      "missing": []
     },
     {
       "id": "S03",
       "title": "模拟 Agent 的完整订单生命周期",
-      "status": "pending",
+      "status": "pass",
       "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemFourLegPaperLifecycle",
-        "system:TestPortfolioSystemUnknownOrderRecovery",
-        "system:TestPortfolioSystemConcurrentManualConfirm"
-      ]
+      "missing": []
     },
     {
       "id": "S04",
       "title": "无人值守核销与故障恢复",
-      "status": "pending",
+      "status": "pass",
       "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemExpiryByExchangeCreation",
-        "system:TestPortfolioSystemReplacementAndRestart",
-        "system:TestPortfolioSystemCoverageAndNoDoubleCount"
-      ]
+      "missing": []
     },
     {
       "id": "S05",
@@ -131,7 +116,6 @@
       "status": "pending",
       "failed": [],
       "missing": [
-        "system:TestPortfolioSystemDisabledThirdAndObligations",
         "system:TestPortfolioSystemCrossSleeveRecall"
       ]
     },
@@ -142,7 +126,6 @@
       "failed": [],
       "missing": [
         "system:TestPortfolioSystemIsolatedInstall",
-        "system:TestPortfolioSystemNoChatEndToEnd",
         "system:TestPortfolioSystemOneWriterRecovery"
       ]
     }
@@ -163,7 +146,12 @@
     },
     "suite:go": {
       "tests": 24,
-      "system_cases_run": 0
+      "loop_cases": [
+        "TestPortfolioLoopAccount",
+        "TestPortfolioLoopDecisionClock",
+        "TestPortfolioLoopNativeReceipt"
+      ],
+      "system_cases_run": 13
     },
     "suite:python": {
       "tests": 43,
@@ -178,7 +166,7 @@
       "scope": "simulated_loopback"
     },
     "full:test": {
-      "packages": 220
+      "packages": 221
     }
   }
 }

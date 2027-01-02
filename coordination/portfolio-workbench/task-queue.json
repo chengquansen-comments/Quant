@@ -1,60 +1,16 @@
 {
-  "run": "20270102T020023.543649Z",
-  "source": "58baa3ac5e3252821498cc26597eb3a017e298216dbca1fd21009c381dbb12a5",
+  "run": "20270102T023349.072569Z",
+  "source": "06a0840d58ffc7a8227bcc973574ae9ead8063765654112eeef93cce863a9625",
   "objective": "关闭对话后平台独立检阅、人工确认、模拟委托和到期对账。只在隔离环境验收，实盘单独授权。",
-  "current": "S01 · 平台独立同步与每日检阅 · 用模拟 Agent 取代手工投影文件同步。冷启动后从已有授权收据恢复，05:20 和手动刷新使用同一服务。 · 无对话、无人工导出下完成连续两次新共同日、一次休市、一次重启；零重复入账。离线、错账户、漏页、旧数据与过期必须阻断。",
-  "active": "S01",
+  "current": "S05 · 第三仓及完整工具覆盖 · 验证双核与第三仓的资金义务，对暂未开放标的明确阻断；第三仓单独验收后才允许模拟新开。 · 三仓测试覆盖旧仓未退、在途、双核同时缺口和已禁用标的；BZ 不得擅自新开，已存在的义务继续受控。",
+  "active": "S05",
   "remaining": [
-    {
-      "id": "S01",
-      "title": "平台独立同步与每日检阅",
-      "status": "pending",
-      "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemDailyWithoutChat",
-        "system:TestPortfolioSystemAgentOfflineAndRestart",
-        "system:TestPortfolioSystemShortCloseAndHoliday"
-      ]
-    },
-    {
-      "id": "S02",
-      "title": "独立入市整段数据生产",
-      "status": "pending",
-      "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemReplayFromFlatTwoSeeds",
-        "system:TestPortfolioSystemMissingSettlementStops"
-      ]
-    },
-    {
-      "id": "S03",
-      "title": "模拟 Agent 的完整订单生命周期",
-      "status": "pending",
-      "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemFourLegPaperLifecycle",
-        "system:TestPortfolioSystemUnknownOrderRecovery",
-        "system:TestPortfolioSystemConcurrentManualConfirm"
-      ]
-    },
-    {
-      "id": "S04",
-      "title": "无人值守核销与故障恢复",
-      "status": "pending",
-      "failed": [],
-      "missing": [
-        "system:TestPortfolioSystemExpiryByExchangeCreation",
-        "system:TestPortfolioSystemReplacementAndRestart",
-        "system:TestPortfolioSystemCoverageAndNoDoubleCount"
-      ]
-    },
     {
       "id": "S05",
       "title": "第三仓及完整工具覆盖",
       "status": "pending",
       "failed": [],
       "missing": [
-        "system:TestPortfolioSystemDisabledThirdAndObligations",
         "system:TestPortfolioSystemCrossSleeveRecall"
       ]
     },
@@ -65,7 +21,6 @@
       "failed": [],
       "missing": [
         "system:TestPortfolioSystemIsolatedInstall",
-        "system:TestPortfolioSystemNoChatEndToEnd",
         "system:TestPortfolioSystemOneWriterRecovery"
       ]
     }

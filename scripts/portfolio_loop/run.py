@@ -27,6 +27,7 @@ PACKAGES = [
         "saas/strategyregistry",
         "adapters/backtest",
         "saas/api",
+        "saas/portfoliopaper",
         "saas/instance",
         "saas/ws",
         "agent/exchange",
@@ -294,12 +295,15 @@ class Round:
         scenarios = {k.split(":", 1)[1] for k in self.must if k.startswith("system:")}
         require(all(re.fullmatch(r"Test[A-Za-z0-9_]+", n) for n in names), "invalid test selector")
         rc, out = self.run(
-            "go", self.gocmd + ["-json", *PACKAGES, "-run", "^(" + "|".join(sorted(names | scenarios)) + ")$"]
+            "go", self.gocmd + ["-json", *PACKAGES, "-run", "^(TestPortfolioLoop.*|" + "|".join(sorted(names | scenarios)) + ")$"]
         )
         self.events.update(consume_go(out, self.must))
+        extra = [json.loads(line) for line in out.splitlines() if line.startswith("{") and "TestPortfolioLoop" in line]
+        loop_cases = {r["Test"] for r in extra if r.get("Test", "").startswith("TestPortfolioLoop") and r["Action"] == "pass" and "/" not in r["Test"]}
+        require(loop_cases and not any(r["Action"] == "skip" for r in extra), "portfolio loop case absent or skipped")
         require(rc == 0, "targeted go tests failed")
         require({k for k in self.must if k.startswith("go:")} <= self.events.keys(), "missing Go tests")
-        return dict(tests=len(names), system_cases_run=sum(k.startswith("system:") for k in self.events))
+        return dict(tests=len(names), loop_cases=sorted(loop_cases), system_cases_run=sum(k.startswith("system:") for k in self.events))
 
     def python(self):
         import unittest
