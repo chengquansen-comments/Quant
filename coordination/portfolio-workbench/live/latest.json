@@ -1,0 +1,95 @@
+{
+  "run": "20270102T033402.868718Z",
+  "protocol": "portfolio-live-loop@1.0.0",
+  "policy_sha256": "3faece8950a7c5d2e64e50a313d6150a54f7edf8c24d8268f08a4ab29ffb008f",
+  "source": "2ebaf50fb94def59cc5f53be1c332b715513a4cbc5d182bd23da7c68f68f3fe2",
+  "strategy": "Z8.MS275E@0.1.0",
+  "mode": "per_batch",
+  "goal": "每日由平台自动检阅。用户逐批确认后由 QuantSaaS 经绑定的 LocalAgent 执行实盘，平台自动跟踪、处理到期、逐笔对账，并在下一轮复核。",
+  "local_checks": 33,
+  "baseline": {
+    "s06": "20270102T031232.176757Z",
+    "day": "2026-12-31",
+    "native_receipts": 1,
+    "guard_checks": 15
+  },
+  "gates": [
+    {
+      "id": "L0",
+      "title": "正式基线与隔离验收",
+      "status": "pass",
+      "reason": "VERIFIED",
+      "unverified": []
+    },
+    {
+      "id": "L1",
+      "title": "真实只读输入与独立调度",
+      "status": "pending",
+      "reason": "NO_PLATFORM_EVIDENCE",
+      "unverified": [
+        "TestPortfolioLiveReadOnlySource",
+        "TestPortfolioLiveScheduleAndNoProjection",
+        "TestPortfolioLiveHistoryCoverage"
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "同源独立复算和前后端对照",
+      "status": "blocked",
+      "reason": "PREREQUISITE",
+      "unverified": [
+        "TestPortfolioLivePairedReviews",
+        "TestPortfolioLiveDatedCapitalAndRisk",
+        "TestPortfolioLiveFrontendParity"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "生产链路断开下单后的预演",
+      "status": "blocked",
+      "reason": "PREREQUISITE",
+      "unverified": [
+        "TestPortfolioLiveProductionIsolation",
+        "TestPortfolioLiveCapabilityMatrix",
+        "TestPortfolioLivePostgresReservations",
+        "TestPortfolioLiveEmergencyStopAndRollback"
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "实盘准入和人工审批",
+      "status": "blocked",
+      "reason": "PREREQUISITE",
+      "unverified": [
+        "TestPortfolioLiveExplicitScope",
+        "TestPortfolioLiveStaleApprovalAndReplay"
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "已授权实盘委托与成交",
+      "status": "blocked",
+      "reason": "PREREQUISITE",
+      "unverified": [
+        "TestPortfolioLiveMakerAndUnknownOrder",
+        "TestPortfolioLiveActualFillsAndLimits"
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "实盘终态、资金与恢复",
+      "status": "blocked",
+      "reason": "PREREQUISITE",
+      "unverified": [
+        "TestPortfolioLiveTerminalSettlement",
+        "TestPortfolioLiveNextReviewNoDuplicate"
+      ]
+    }
+  ],
+  "remaining": 6,
+  "next": "L1",
+  "task": "先接通真实只读数据源和观察时钟。复现收盘后 20 分钟才取得的实仓快照，不倒填、不读手工目标，断页或错账户阻断。",
+  "final_pass": false,
+  "runner_orders_enabled": false,
+  "production_switch": false
+}

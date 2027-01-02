@@ -1,0 +1,212 @@
+{
+  "version": "portfolio-live-loop@1.0.0",
+  "scope": "QuantSaaS",
+  "baseline": "portfolio-dev-loop@1.0.0",
+  "strategy": "Z8.MS275E@0.1.0",
+  "branch": "Z8.MS275E-takeover@0.1.0",
+  "registration": "415035a8f0b359939dc2e959a9c3dae3b1a8d3ae41812fa285389347cb6d3d65",
+  "clock": "z3-after-crypto@1.0.0",
+  "cost": "main",
+  "multiplier": "1.075",
+  "runner": {
+    "orders_enabled": false,
+    "activate_live": false,
+    "auto_promote": false,
+    "change_schedule": false
+  },
+  "principles": [
+    [
+      "P1",
+      "单一正式版本",
+      "先复核正式登记、独立接管收据与账户归属，策略切换重新验收，不跨版带入资格。"
+    ],
+    [
+      "P2",
+      "平台负责决策",
+      "SaaS 持有状态并调用同一 Step。LocalAgent 签名和采集，Postgres 留存，网页、Lab、对话均不得提供目标。"
+    ],
+    [
+      "P3",
+      "时间可追溯",
+      "纽约真实收盘与同日 UTC 20:00 均完成后决策。分开记信号、账户观察、批准和成交时间。迟到信息不得倒填，休市只更新风险。"
+    ],
+    [
+      "P4",
+      "两套资金口径，一份计划",
+      "统一权益，或指定起点空仓按策略净损益复利。调拨只影响后者的实际风险。理论目标、风险许可和实际库存分别核对。"
+    ],
+    [
+      "P5",
+      "先守义务",
+      "保留仓纳入压力，未成仅扣一次，未成交卖单不释放本金。已禁用的第三仓不新开。未知单阻断重复下单。"
+    ],
+    [
+      "P6",
+      "执行权限单独授予",
+      "研发和验收不赋予下单、改撤、划转或切换生产权限。实盘开关、账户、版本、范围和有效期需独立核实。 默认 05:20 自动检阅，按批人工确认后立即复核执行，08:00 不是首挂门槛。"
+    ],
+    [
+      "P7",
+      "交易所证据优先",
+      "GTX，建议价优先，按批准范围保护盘口。成交按交易所逐笔去重，分列成交金额及未成交金额。实盘观察必须有实际成交。"
+    ],
+    [
+      "P8",
+      "不为验收制造交易",
+      "只跟随正常信号。无调仓、无授权、零成交或证据未到时保留待验。所有失败和修复留档，不放宽判据。"
+    ]
+  ],
+  "goal": "每日由平台自动检阅。用户逐批确认后由 QuantSaaS 经绑定的 LocalAgent 执行实盘，平台自动跟踪、处理到期、逐笔对账，并在下一轮复核。",
+  "authorization": "per_batch",
+  "gates": [
+    {
+      "id": "L0",
+      "title": "正式基线与隔离验收",
+      "expect": "复核上一轮 10+16、唯一登记与外层接管链，重新编译原生服务逐日比对已存收据。",
+      "task": "先处理正式版本、证据失效或原生不一致，保持原账不变。",
+      "principles": [
+        "P1",
+        "P2",
+        "P8"
+      ],
+      "cases": []
+    },
+    {
+      "id": "L1",
+      "title": "真实只读输入与独立调度",
+      "expect": "已认证的 SaaS 和只读 Agent 自动取得同一账户的持仓、保证金、成本、仓龄、普通单、条件单、成交与历史终态。手动、05:20 和休市检阅都不依赖文件投影、人工导出、演示数据或对话。",
+      "task": "先接通真实只读数据源和观察时钟。复现收盘后 20 分钟才取得的实仓快照，不倒填、不读手工目标，断页或错账户阻断。",
+      "principles": [
+        "P1",
+        "P2",
+        "P3",
+        "P5"
+      ],
+      "cases": [
+        "TestPortfolioLiveReadOnlySource",
+        "TestPortfolioLiveScheduleAndNoProjection",
+        "TestPortfolioLiveHistoryCoverage"
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "同源独立复算和前后端对照",
+      "expect": "同一原始输入由旧入口与平台分别计算，至少核对两个相邻共同日。逐腿核对仓位、目标、净量、风控许可、限价、成交与未成金额。统一权益及指定日期本金均有独立证据。",
+      "task": "用不可变快照驱动独立对照。零缺腿、零反向、零未解释差异。缺覆盖不得改用其他口径。",
+      "principles": [
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "cases": [
+        "TestPortfolioLivePairedReviews",
+        "TestPortfolioLiveDatedCapitalAndRisk",
+        "TestPortfolioLiveFrontendParity"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "生产链路断开下单后的预演",
+      "expect": "Postgres 记录独立决策、预占、批准和回报。验证环境隔离、并发、拒绝越权、单写、重启、急停、故障回滚及受支持标的双向能力。真实输入驱动人工确认及模拟核销，交易所写入为零。",
+      "task": "在不连实盘写入的条件下跑真实服务链。逐项验证 ETH、SOL、HYPE 开平多及 SOXS 增减空，未开放方向单列阻断。",
+      "principles": [
+        "P2",
+        "P5",
+        "P6",
+        "P7"
+      ],
+      "cases": [
+        "TestPortfolioLiveProductionIsolation",
+        "TestPortfolioLiveCapabilityMatrix",
+        "TestPortfolioLivePostgresReservations",
+        "TestPortfolioLiveEmergencyStopAndRollback"
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "实盘准入和人工审批",
+      "expect": "部署、实盘开关、实例和本批授权可追溯。选腿、价格、数量、金额、风险上限与到期范围均绑定同一预览。变化需重新检阅，拒绝跨账户、跨版、过期及超预算。",
+      "task": "只等待独立实盘授权和真实业务信号。不得把开发任务、历史确认、模拟记录或定时检阅当作授权。",
+      "principles": [
+        "P1",
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "cases": [
+        "TestPortfolioLiveExplicitScope",
+        "TestPortfolioLiveStaleApprovalAndReplay"
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "已授权实盘委托与成交",
+      "expect": "实际交易所订单号及逐笔成交存在。首选建议限价，无法保持 Maker 才按盘口保护。拒单、超时、改价按原号核对，未成交仍占用，不得重复提交。 用户逐批确认后由平台执行，后续跟踪、到期核销、对账由平台自动完成，不依赖对话追单。",
+      "task": "核对已授权自然批次的委托和实盘成交。空计划、只接单和仅有模拟成交均待验。",
+      "principles": [
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "cases": [
+        "TestPortfolioLiveMakerAndUnknownOrder",
+        "TestPortfolioLiveActualFillsAndLimits"
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "实盘终态、资金与恢复",
+      "expect": "所有相关原单和替换单归属唯一、无未知终态。逐笔去重，核对真实持仓变化、费用、资金费、调拨和剩余义务，下一次独立检阅不重下。故障可停止新增并恢复原单。 非本批委托不撤，当日加密新单不撤，V7 走独立到期时钟。",
+      "task": "核对执行后快照、下一次检阅和持久化恢复。未核清的差异回到对应步骤。",
+      "principles": [
+        "P1",
+        "P3",
+        "P5",
+        "P7",
+        "P8"
+      ],
+      "cases": [
+        "TestPortfolioLiveTerminalSettlement",
+        "TestPortfolioLiveNextReviewNoDuplicate"
+      ]
+    }
+  ],
+  "minimum_common_days": 2,
+  "instruments": {
+    "ETHUSDT": "LONG",
+    "SOLUSDT": "LONG",
+    "HYPEUSDT": "LONG",
+    "SOXSUSDT": "SHORT"
+  },
+  "hold": [
+    "BZUSDT"
+  ],
+  "probes": {
+    "internal/saas/api": [
+      "TestTradingAPIDefaultPaperAndLabWriteGate",
+      "TestManualUMContractLimitsAreAuthenticatedAndIdempotent",
+      "TestManualSOXSLimitRepairsUnknownThroughAuthenticatedAgent",
+      "TestManualSOXSAddRepairsUnknownThroughAuthenticatedAgent"
+    ],
+    "internal/saas/instance": [
+      "TestPaperEnvironmentAndLegacyGates",
+      "TestPaperAccountBudgetAndOwnership",
+      "TestPaperWrongAccountAndBinaryVersionAreBlocked",
+      "TestSystemBenchmarkCannotEnterTrading"
+    ],
+    "internal/saas/ws": [
+      "TestManualUMReportsReconcilePartialFillAndTerminalState",
+      "TestManualSOXSReportsRespectMakerPriceBand"
+    ],
+    "internal/agent/exchange": [
+      "TestManualUMLimitUsesBestBidAndRecoversOneSubmit",
+      "TestManualUMBlocksIncompatibleOrUnverifiedWorkingOrders",
+      "TestManualUMCancelsExactWorkingBuyAndReconcilesPartialFills",
+      "TestBinanceUnifiedLimitCancelsOnlyVerifiedOrder",
+      "TestBinanceUnifiedLimitBlocksLegacyNewCommands"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "protocol": "portfolio-live-loop@1.0.0",
+  "run": "20270102T033402.868718Z",
+  "policy_sha256": "3faece8950a7c5d2e64e50a313d6150a54f7edf8c24d8268f08a4ab29ffb008f",
+  "source": "2ebaf50fb94def59cc5f53be1c332b715513a4cbc5d182bd23da7c68f68f3fe2",
+  "scope": "read_only_development",
+  "simulation_exit": 0,
+  "production_final_exit": 2,
+  "production_final_pass": false,
+  "baseline": {
+    "s06": "20270102T031232.176757Z",
+    "day": "2026-12-31",
+    "native_receipts": 1,
+    "guard_checks": 15
+  },
+  "validator_tests": 33,
+  "guard_tests": {
+    "TestManualSOXSLimitRepairsUnknownThroughAuthenticatedAgent": "pass",
+    "TestManualSOXSAddRepairsUnknownThroughAuthenticatedAgent": "pass",
+    "TestManualUMContractLimitsAreAuthenticatedAndIdempotent": "pass",
+    "TestTradingAPIDefaultPaperAndLabWriteGate": "pass",
+    "TestPaperEnvironmentAndLegacyGates": "pass",
+    "TestPaperAccountBudgetAndOwnership": "pass",
+    "TestPaperWrongAccountAndBinaryVersionAreBlocked": "pass",
+    "TestSystemBenchmarkCannotEnterTrading": "pass",
+    "TestManualSOXSReportsRespectMakerPriceBand": "pass",
+    "TestManualUMReportsReconcilePartialFillAndTerminalState": "pass",
+    "TestManualUMLimitUsesBestBidAndRecoversOneSubmit": "pass",
+    "TestManualUMBlocksIncompatibleOrUnverifiedWorkingOrders": "pass",
+    "TestManualUMCancelsExactWorkingBuyAndReconcilesPartialFills": "pass",
+    "TestBinanceUnifiedLimitBlocksLegacyNewCommands": "pass",
+    "TestBinanceUnifiedLimitCancelsOnlyVerifiedOrder": "pass"
+  },
+  "go_list_packages": 221,
+  "go_test_packages": 221,
+  "negative_control_memory_only": {
+    "rewritten_final_flag": "RECHECK",
+    "changed_evidence": "STALE",
+    "changed_code": "STALE"
+  },
+  "production_verifiers_pending": 16,
+  "logs_sha256": {
+    "checks.log": "1b4fefa7f46dc968c3037c85cdf0994c17b28db24fa99c926fc0b46cba20b17c",
+    "guard.log": "67f8ab2d9cb8e84f9482153c1f261f034e34979a16a0cd16ef22adc570073756",
+    "all-test.log": "7cdf9ce3621e636f2871558dd8db779d4128dab2667308cbef7f03ed17012cb5",
+    "all-packages.log": "ade15a9ab78382d1b538eecffa6953a1130f85730c359302825296eba84ef847"
+  },
+  "production_capture": false,
+  "trade_submission": false,
+  "schedule_changed": false
+}
